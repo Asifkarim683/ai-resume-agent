@@ -2,4 +2,4 @@ venv/
 .env
 __pycache__/
 *.pyc
-git rm --cached my_resume.pdf
+my_resume.pdf
