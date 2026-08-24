@@ -1,63 +1,110 @@
+import json
 import os
+from typing import Optional
 from dotenv import load_dotenv
 from groq import Groq
+from pydantic import BaseModel, Field, ValidationError
 
 load_dotenv()
-client = Groq(api_key=os.getenv("GROQ_API_KEY"))
 
 
-def generate_outputs(resume_text: str, job_description: str, skill_gaps: str) -> dict:
+class TailoredOutput(BaseModel):
+    tailored_resume: str = Field(
+        ...,
+        description="A tailored, ATS-friendly version of the resume in structured plain text with standard headers."
+    )
+    outreach_message: str = Field(
+        ...,
+        description="A short, personalized outreach email (~150 words) to a hiring manager."
+    )
+
+
+def get_groq_client() -> Groq:
+    api_key = os.getenv("GROQ_API_KEY")
+    if not api_key:
+        raise ValueError("GROQ_API_KEY environment variable is missing. Please set it in your .env file.")
+    return Groq(api_key=api_key)
+
+
+def generate_outputs(
+    resume_text: str,
+    job_description: str,
+    skill_gaps: str,
+    user_feedback: Optional[str] = None,
+) -> dict:
     """
-    Generates a tailored, ATS-friendly resume and a custom outreach message,
-    based on the original resume, job description, and skill-gap analysis.
+    Generates a tailored, ATS-friendly resume and a custom outreach message
+    using Groq with guaranteed JSON structured output (response_format).
     """
-    prompt = f"""You are an expert career coach and resume writer.
+    client = get_groq_client()
 
-ORIGINAL RESUME:
+    feedback_instruction = ""
+    if user_feedback and user_feedback.strip():
+        feedback_instruction = f"""
+USER REFINEMENT INSTRUCTIONS (The user requested these specific adjustments to the previous draft):
+{user_feedback}
+Please strictly apply these user requested adjustments while following all other guidelines.
+"""
+
+    prompt = f"""You are an expert career coach, ATS specialist, and executive resume writer.
+
+ORIGINAL CANDIDATE RESUME:
 {resume_text}
 
-JOB DESCRIPTION:
+TARGET JOB DESCRIPTION:
 {job_description}
 
 SKILL GAP ANALYSIS:
 {skill_gaps}
+{feedback_instruction}
+Using the above information, generate two production-quality outputs:
 
-Using the above, produce two things:
+1. 'tailored_resume': A tailored, ATS-friendly version of the resume.
+   Rules:
+   - Plain text formatting with clear standard section headers: SUMMARY, TECHNICAL SKILLS, EXPERIENCE, EDUCATION, and PROJECTS/CERTIFICATIONS if applicable.
+   - Reframe existing experience to highlight keywords and competencies from the job description where honestly possible.
+   - Quantify achievements and use strong action verbs.
+   - Do NOT fabricate companies, degrees, dates, or skills the candidate clearly does not possess.
 
-1. A tailored, ATS-friendly version of the resume. Rules: plain text only,
-no tables or columns, standard section headers (Summary, Skills, Experience,
-Education), reframe existing experience to emphasize relevance to this job
-where honestly possible. Do NOT invent skills or experience the candidate
-doesn't have.
+2. 'outreach_message': A compelling, personalized outreach message (~150 words) tailored to a hiring manager or recruiter.
+   - Reference specific relevant achievements that solve the company's stated needs.
+   - Maintain a professional, confident, and engaging tone.
 
-2. A short, personalized outreach message (email length, ~150 words) to a
-hiring manager, referencing specific relevant experience and expressing
-genuine interest in this specific role.
-
-Format your response EXACTLY like this, with these exact markers:
-
-===RESUME===
-(tailored resume content here)
-
-===OUTREACH===
-(outreach message here)
+You MUST respond strictly with a valid JSON object matching this schema:
+{{
+  "tailored_resume": "string containing the full tailored ATS resume",
+  "outreach_message": "string containing the personalized outreach email"
+}}
 """
 
+    model_name = os.getenv("GROQ_MODEL", "openai/gpt-oss-120b")
     response = client.chat.completions.create(
-        model="llama-3.3-70b-versatile",
-        messages=[{"role": "user", "content": prompt}],
+        model=model_name,
+        messages=[
+            {
+                "role": "system",
+                "content": "You are a professional resume optimization AI. Always respond strictly in valid JSON format adhering to the requested schema.",
+            },
+            {"role": "user", "content": prompt},
+        ],
+        response_format={"type": "json_object"},
+        temperature=0.3,
     )
 
-    full_text = response.choices[0].message.content
+    raw_content = response.choices[0].message.content
+    if not raw_content:
+        raise ValueError("Groq returned an empty response.")
 
-    # Split the response using our markers
-    resume_part = full_text.split("===RESUME===")[1].split("===OUTREACH===")[0].strip()
-    outreach_part = full_text.split("===OUTREACH===")[1].strip()
-
-    return {
-        "tailored_resume": resume_part,
-        "outreach_message": outreach_part,
-    }
+    try:
+        data = json.loads(raw_content)
+        validated = TailoredOutput(**data)
+        return {
+            "tailored_resume": validated.tailored_resume,
+            "outreach_message": validated.outreach_message,
+        }
+    except (json.JSONDecodeError, ValidationError) as err:
+        # Fallback in the rare event of malformed JSON
+        raise ValueError(f"Failed to parse structured LLM response into schema: {err}\nRaw content: {raw_content[:200]}")
 
 
 if __name__ == "__main__":
@@ -65,12 +112,15 @@ if __name__ == "__main__":
     from job_scraper import scrape_job_description
     from reasoning import analyze_skill_gaps
 
-    resume_text = extract_resume_text("my_resume.pdf")
-    job_description = scrape_job_description("https://www.hirist.tech/j/detect-technologies-web-design-and-development-engineer-1654876?ref=cl_br_prm&pref=google&jobPos=1")
-    skill_gaps = analyze_skill_gaps(resume_text, job_description)
+    if os.path.exists("my_resume.pdf"):
+        resume_text = extract_resume_text("my_resume.pdf")
+        job_description = scrape_job_description(
+            "https://apna.co/job/jabalpur/human-resources-executive-552301528"
+        )
+        skill_gaps = analyze_skill_gaps(resume_text, job_description)
 
-    result = generate_outputs(resume_text, job_description, skill_gaps)
-    print("=== TAILORED RESUME ===")
-    print(result["tailored_resume"])
-    print("\n=== OUTREACH MESSAGE ===")
-    print(result["outreach_message"])
+        result = generate_outputs(resume_text, job_description, skill_gaps)
+        print("=== TAILORED RESUME ===")
+        print(result["tailored_resume"][:400] + "...\n")
+        print("=== OUTREACH MESSAGE ===")
+        print(result["outreach_message"])
