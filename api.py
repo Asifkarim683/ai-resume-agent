@@ -78,8 +78,8 @@ def save_or_update_history(
 
 
 app = FastAPI(
-    title="AI Resume & Outreach Agent API",
-    description="LangGraph-powered agent for resume parsing, job scraping, skill-gap analysis, ATS optimization, and human-in-the-loop approval.",
+    title="ResuForge AI — ATS Optimization & Interviewer Studio API",
+    description="LangGraph-powered autonomous agent for ATS compliance scoring, recruiter-eye-catching STAR resume tailoring, hiring manager 6-second triage simulation, and human-in-the-loop approval.",
     version="1.0.0",
 )
 
@@ -123,7 +123,7 @@ def health_check():
     groq_key_set = bool(os.getenv("GROQ_API_KEY"))
     return {
         "status": "healthy",
-        "service": "AI Resume Matcher & Outreach Agent",
+        "service": "ResuForge AI Studio",
         "version": "1.0.0",
         "groq_configured": groq_key_set,
         "database_connected": os.path.exists(DB_PATH),

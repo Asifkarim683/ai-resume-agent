@@ -1,6 +1,6 @@
-﻿<div align="center">
+<div align="center">
 
-# 🚀 AI Resume Matcher, ATS Checker & Interviewer Studio
+# ⚡ ResuForge AI — Autonomous ATS Optimization & Interviewer Studio
 
 [![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg?logo=python&logoColor=white)](https://www.python.org/)
 [![LangGraph](https://img.shields.io/badge/Orchestration-LangGraph-orange.svg?logo=langchain&logoColor=white)](https://langchain-ai.github.io/langgraph/)

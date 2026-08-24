@@ -10,8 +10,8 @@ load_dotenv()
 
 # Set Streamlit page config
 st.set_page_config(
-    page_title="AI Resume & Outreach Agent • ATS & Interviewer Studio",
-    page_icon="📄",
+    page_title="ResuForge AI • Autonomous ATS & Interviewer Studio",
+    page_icon="⚡",
     layout="wide",
     initial_sidebar_state="expanded",
 )
@@ -20,8 +20,8 @@ st.set_page_config(
 st.markdown("""
 <style>
     .main-header {
-        font-size: 2.2rem;
-        font-weight: 700;
+        font-size: 2.3rem;
+        font-weight: 800;
         background: linear-gradient(90deg, #1E88E5, #7E57C2);
         -webkit-background-clip: text;
         -webkit-text-fill-color: transparent;
@@ -104,7 +104,7 @@ def check_api_health():
 
 # Sidebar
 with st.sidebar:
-    st.markdown("### ⚙️ System Status")
+    st.markdown("### ⚡ ResuForge AI")
     health = check_api_health()
     if health:
         st.success(f"🟢 **FastAPI Backend:** Connected ({API_BASE_URL})")
@@ -154,14 +154,15 @@ if "batch_scores" not in st.session_state:
     st.session_state.batch_scores = None
 
 # Main Header
-st.markdown("<div class='main-header'>AI Resume Matcher, ATS Checker & Interviewer Studio</div>", unsafe_allow_html=True)
+st.markdown("<div class='main-header'>⚡ ResuForge AI Studio</div>", unsafe_allow_html=True)
 st.markdown(
-    "<div class='sub-header'>Autonomous agent that checks ATS compliance, optimizes resumes using the STAR method to catch the interviewer's eye, and generates recruiter outreach.</div>",
+    "<div class='sub-header'>Autonomous agent that checks ATS compliance, optimizes resumes using the STAR method to catch the interviewer's eye, and crafts personalized outreach messages.</div>",
     unsafe_allow_html=True
 )
 
 st.markdown("""
 <div class="badge-container">
+    <span class="agent-badge">⚡ ResuForge Core</span>
     <span class="agent-badge">📊 ATS Scoring Engine</span>
     <span class="agent-badge">💼 Interviewer 6-Sec Scan</span>
     <span class="agent-badge">🦜 LangGraph Workflow</span>
@@ -640,5 +641,5 @@ if st.session_state.current_result:
 
 # Footer
 st.markdown("---")
-st.caption("AI Resume & Outreach Agent • ATS & Interviewer Studio • Built with LangGraph, Groq Llama 3.3, FastAPI & Streamlit.")
+st.caption("⚡ ResuForge AI • Autonomous ATS & Interviewer Studio • Built with LangGraph, Groq Llama 3.3, FastAPI & Streamlit.")
 
