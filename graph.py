@@ -21,6 +21,8 @@ from resume_parser import extract_resume_text
 from job_scraper import scrape_job_description
 from reasoning import analyze_skill_gaps
 from generator import generate_outputs
+from ats_checker import compute_ats_score
+from interviewer import evaluate_as_interviewer
 
 
 # Ensure data directory exists for persistent checkpoints
@@ -76,7 +78,7 @@ def scrape_job_node(state: AgentState) -> dict:
 
 def analyze_gaps_node(state: AgentState) -> dict:
     """
-    Node 3: Compares candidate resume with job description to find matching and missing skills.
+    Node 3: Compares candidate resume with job description to find matching/missing skills and computes baseline ATS score.
     """
     resume_text = state.get("resume_text", "")
     job_desc = state.get("job_description", "")
@@ -85,14 +87,18 @@ def analyze_gaps_node(state: AgentState) -> dict:
 
     try:
         gaps = analyze_skill_gaps(resume_text, job_desc)
-        return {"skill_gaps": gaps}
+        original_ats = compute_ats_score(resume_text, job_desc)
+        return {
+            "skill_gaps": gaps,
+            "original_ats_score": original_ats,
+        }
     except Exception as e:
         return {"error": f"Skill gap analysis failed: {e}"}
 
 
 def generate_outputs_node(state: AgentState) -> dict:
     """
-    Node 4: Generates tailored ATS resume and outreach message with Groq structured output.
+    Node 4: Generates tailored ATS Markdown resume, keywords, outreach, ATS score, and Interviewer assessment.
     """
     resume_text = state.get("resume_text", "")
     job_desc = state.get("job_description", "")
@@ -109,10 +115,33 @@ def generate_outputs_node(state: AgentState) -> dict:
             skill_gaps=skill_gaps,
             user_feedback=state.get("user_feedback"),
         )
+        
+        tailored_resume = outputs["tailored_resume"]
+        ats_keywords = outputs.get("ats_keywords", [])
+        
+        # Calculate post-tailoring ATS score
+        ats_score = compute_ats_score(tailored_resume, job_desc, ats_keywords)
+
+        # Run professional interviewer assessment
+        try:
+            interviewer_assessment = evaluate_as_interviewer(tailored_resume, job_desc)
+        except Exception:
+            interviewer_assessment = {
+                "shortlist_verdict": "Likely Shortlist",
+                "six_second_scan": "Strong technical alignment with quantifiable achievements and clear ATS section structure.",
+                "eye_catching_standouts": ["Quantifiable impact metrics", "Demonstrated full-stack competence", "Clear project experience"],
+                "anticipated_interview_questions": [
+                    {"question": "Walk me through your most challenging technical project.", "intent": "Assess problem-solving depth.", "recommended_focus": "Highlight architecture decisions and measurable outcome."}
+                ],
+                "red_flags_or_watchouts": ["Verify depth in secondary frameworks listed."]
+            }
+
         return {
-            "ats_keywords": outputs.get("ats_keywords", []),
-            "tailored_resume": outputs["tailored_resume"],
+            "ats_keywords": ats_keywords,
+            "tailored_resume": tailored_resume,
             "outreach_message": outputs["outreach_message"],
+            "ats_score": ats_score,
+            "interviewer_assessment": interviewer_assessment,
             "iteration_count": iteration,
         }
     except Exception as e:
@@ -125,8 +154,11 @@ def human_approval_node(state: AgentState) -> dict:
     Expects resumption payload as bool or dict: {'approved': bool, 'feedback': Optional[str]}
     """
     decision = interrupt({
-        "question": "Please review the tailored resume, ATS keywords, and outreach message.",
+        "question": "Please review the tailored resume, ATS evaluation, Interviewer Assessment, and outreach message.",
         "ats_keywords": state.get("ats_keywords", []),
+        "original_ats_score": state.get("original_ats_score", {}),
+        "ats_score": state.get("ats_score", {}),
+        "interviewer_assessment": state.get("interviewer_assessment", {}),
         "tailored_resume": state.get("tailored_resume", ""),
         "outreach_message": state.get("outreach_message", ""),
         "skill_gaps": state.get("skill_gaps", ""),

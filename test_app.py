@@ -14,8 +14,11 @@ if sys.platform == "win32":
 from agent_state import AgentState
 from resume_parser import extract_resume_text
 from generator import TailoredOutput
-from graph import graph, create_state_graph
+from ats_checker import compute_ats_score
+from interviewer import InterviewerAssessment, InterviewQuestion
+from graph import graph
 from api import app
+
 
 class TestAIResumeAgent(unittest.TestCase):
     def test_resume_parser_with_sample(self):
@@ -37,6 +40,35 @@ class TestAIResumeAgent(unittest.TestCase):
         self.assertEqual(sample.outreach_message, "Dear Hiring Manager, I am thrilled to apply...")
         print("✅ Pydantic Schema Validation Test Passed (with ATS keywords and Markdown resume).")
 
+    def test_ats_checker_scoring(self):
+        sample_resume = "# Developer\n## Summary\nEngineered React apps with Python, reducing load times by 30%."
+        job_text = "Looking for a Python and React Developer who can optimize performance."
+        res = compute_ats_score(sample_resume, job_text, ["Python", "React", "Docker"])
+        self.assertIn("overall_score", res)
+        self.assertIn("breakdown", res)
+        self.assertIn("checklist", res)
+        self.assertGreaterEqual(res["overall_score"], 0)
+        self.assertLessEqual(res["overall_score"], 100)
+        print(f"✅ ATS Scoring Engine Test Passed: Score={res['overall_score']}, Grade={res['grade']}")
+
+    def test_interviewer_schema(self):
+        assessment = InterviewerAssessment(
+            shortlist_verdict="Strong Yes (Top 5%)",
+            six_second_scan="Standout candidate with quantifiable metric impact.",
+            eye_catching_standouts=["-30% load time optimization", "Lead hackathon prototypes"],
+            anticipated_interview_questions=[
+                InterviewQuestion(
+                    question="How did you achieve a 30% latency reduction?",
+                    intent="Assess technical optimization skills",
+                    recommended_focus="Explain profiling tools and asset compression"
+                )
+            ],
+            red_flags_or_watchouts=["Verify cloud architecture experience"]
+        )
+        self.assertEqual(assessment.shortlist_verdict, "Strong Yes (Top 5%)")
+        self.assertEqual(len(assessment.anticipated_interview_questions), 1)
+        print("✅ Interviewer Assessment Schema Validation Test Passed.")
+
     def test_graph_nodes(self):
         nodes = list(graph.nodes.keys())
         expected = ["__start__", "parse_resume", "scrape_job", "analyze_gaps", "generate_outputs", "human_approval", "handle_error"]
@@ -51,6 +83,20 @@ class TestAIResumeAgent(unittest.TestCase):
         data = response.json()
         self.assertEqual(data["status"], "healthy")
         print("✅ FastAPI Health Check Test Passed:", data)
+
+    def test_api_ats_check_endpoint(self):
+        client = TestClient(app)
+        response = client.post(
+            "/api/ats-check",
+            data={
+                "job_description": "We need a Senior Python Developer with FastAPI and Docker.",
+                "resume_text": "Experienced Python Developer with FastAPI and Docker experience."
+            }
+        )
+        self.assertEqual(response.status_code, 200)
+        data = response.json()
+        self.assertIn("ats_score", data)
+        print(f"✅ FastAPI /api/ats-check Endpoint Test Passed: Score={data['ats_score']['overall_score']}")
 
     def test_api_history_endpoint(self):
         client = TestClient(app)

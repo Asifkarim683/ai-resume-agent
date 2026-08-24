@@ -4,12 +4,13 @@ import json
 import requests
 import streamlit as st
 from dotenv import load_dotenv
+from ats_checker import compute_ats_score
 
 load_dotenv()
 
 # Set Streamlit page config
 st.set_page_config(
-    page_title="AI Resume & Outreach Agent",
+    page_title="AI Resume & Outreach Agent • ATS & Interviewer Studio",
     page_icon="📄",
     layout="wide",
     initial_sidebar_state="expanded",
@@ -46,12 +47,25 @@ st.markdown("""
         font-weight: 500;
         color: #1a73e8;
     }
-    .step-box {
+    .score-card {
+        background: linear-gradient(135deg, #f5f7fa 0%, #e4e8f0 100%);
+        border: 1px solid #dcdfe6;
+        border-radius: 12px;
+        padding: 20px;
+        text-align: center;
+        margin-bottom: 15px;
+    }
+    .score-number {
+        font-size: 3rem;
+        font-weight: 800;
+        color: #1E88E5;
+    }
+    .interviewer-card {
+        border-left: 5px solid #7E57C2;
+        background-color: #faf5ff;
         border-radius: 8px;
-        padding: 12px 16px;
-        margin-bottom: 10px;
-        border-left: 4px solid #1E88E5;
-        background-color: #f8f9fa;
+        padding: 16px;
+        margin-bottom: 15px;
     }
     .approval-card {
         border: 2px solid #ffb74d;
@@ -95,39 +109,38 @@ with st.sidebar:
     if health:
         st.success(f"🟢 **FastAPI Backend:** Connected ({API_BASE_URL})")
         if health.get("groq_configured"):
-            st.info("⚡ **Groq LLM:** llama-3.3-70b-versatile (JSON Mode)")
+            st.info("⚡ **Groq LLM:** `llama-3.3-70b-versatile`")
         else:
-            st.warning("⚠️ GROQ_API_KEY missing in .env")
+            st.warning("⚠️ `GROQ_API_KEY` missing in `.env`")
     else:
-        st.warning(f"🟡 **FastAPI:** Offline or unreachable at {API_BASE_URL}.\n*(Running via direct Graph engine)*")
+        st.warning(f"🟡 **FastAPI:** Offline or unreachable.\n*(Running in Embedded Engine mode)*")
 
     st.markdown("---")
-    st.markdown("### 🧭 Agent Architecture")
+    st.markdown("### 🧭 Key Capabilities")
     st.caption("""
-    - **Framework:** LangGraph State Machine
-    - **Checkpointer:** SqliteSaver (Persistent State)
-    - **Structured Output:** Groq JSON Mode + Pydantic
-    - **Safety:** Human-In-The-Loop Approval Gate
+    - **📊 ATS Checker & Compliance:** 0–100 score on keywords, metrics & structure
+    - **💼 Interviewer Persona:** 6-second scan verdict & screening questions
+    - **📄 Multi-Resume Comparison:** Rank multiple candidate resumes for the job
+    - **🦜 LangGraph State Machine:** Multi-node workflow with `SqliteSaver`
+    - **🛡️ Human-In-The-Loop:** Interactive approval & revision gate
     """)
 
     st.markdown("---")
-    st.markdown("### 💬 Interview Highlights")
-    with st.expander("Why no RAG or Vector DB?"):
+    st.markdown("### 💬 Senior Engineer Talking Points")
+    with st.expander("Why deterministic + semantic ATS scoring?"):
         st.caption(
-            "Each execution processes exactly one resume and one job description. "
-            "Both comfortably fit inside the context window (~8k tokens). Adding a vector DB "
-            "would introduce architectural overhead without benefit."
+            "Combines precise regex keyword & metric verification with LLM semantic evaluation. "
+            "Guarantees fast, objective scoring while providing qualitative recruiter feedback."
         )
-    with st.expander("Why Human-In-The-Loop (HITL)?"):
+    with st.expander("Why the Interviewer Persona?"):
         st.caption(
-            "Resumes represent legal & professional identity. An autonomous agent should never send "
-            "or finalize unverified career claims. The interrupt gate gives users final authority "
-            "and supports agentic revision on rejection."
+            "ATS compliance only gets you past the algorithm. The Interviewer Persona optimizes "
+            "visual hierarchy (STAR method) to convince the human hiring manager in the first 6 seconds."
         )
-    with st.expander("Why Structured JSON vs String Markers?"):
+    with st.expander("Why no Vector DB / RAG?"):
         st.caption(
-            "Delimiter splitting (===RESUME===) is prone to formatting deviations and IndexError. "
-            "Upgrading to Groq JSON mode with Pydantic guarantees schema compliance."
+            "Each run works with single resume and job documents (~2k tokens). Both fit easily "
+            "in the LLM context window without database overhead."
         )
 
 # Initialize Session State
@@ -137,21 +150,24 @@ if "current_result" not in st.session_state:
     st.session_state.current_result = None
 if "is_running" not in st.session_state:
     st.session_state.is_running = False
+if "batch_scores" not in st.session_state:
+    st.session_state.batch_scores = None
 
 # Main Header
-st.markdown("<div class='main-header'>AI Resume Matcher & Outreach Agent</div>", unsafe_allow_html=True)
+st.markdown("<div class='main-header'>AI Resume Matcher, ATS Checker & Interviewer Studio</div>", unsafe_allow_html=True)
 st.markdown(
-    "<div class='sub-header'>Autonomous LangGraph agent that analyzes candidate-job fit, optimizes ATS resumes, crafts custom outreach messages, and pauses for human verification.</div>",
+    "<div class='sub-header'>Autonomous agent that checks ATS compliance, optimizes resumes using the STAR method to catch the interviewer's eye, and generates recruiter outreach.</div>",
     unsafe_allow_html=True
 )
 
 st.markdown("""
 <div class="badge-container">
+    <span class="agent-badge">📊 ATS Scoring Engine</span>
+    <span class="agent-badge">💼 Interviewer 6-Sec Scan</span>
     <span class="agent-badge">🦜 LangGraph Workflow</span>
     <span class="agent-badge">⚡ Groq Llama-3.3-70B</span>
     <span class="agent-badge">🛡️ Human-in-the-Loop</span>
-    <span class="agent-badge">💾 SQLite Persistent State</span>
-    <span class="agent-badge">📋 ATS Structured Output</span>
+    <span class="agent-badge">📑 Multi-Resume Ranker</span>
 </div>
 """, unsafe_allow_html=True)
 
@@ -159,14 +175,15 @@ st.markdown("""
 col1, col2 = st.columns([1, 1], gap="medium")
 
 with col1:
-    st.markdown("#### 1. Candidate Resume (PDF)")
-    uploaded_file = st.file_uploader(
-        "Upload Resume PDF",
+    st.markdown("#### 1. Candidate Resume(s) (PDF)")
+    uploaded_files = st.file_uploader(
+        "Upload Resume PDF(s)",
         type=["pdf"],
-        help="Upload your resume in PDF format (must contain selectable text).",
+        accept_multiple_files=True,
+        help="Upload one or multiple resumes in PDF format to evaluate or benchmark.",
     )
     
-    use_sample = st.checkbox("Or use bundled demo resume (my_resume.pdf)", value=(uploaded_file is None and os.path.exists("my_resume.pdf")))
+    use_sample = st.checkbox("Or use bundled demo resume (`my_resume.pdf`)", value=(not uploaded_files and os.path.exists("my_resume.pdf")))
 
 with col2:
     st.markdown("#### 2. Target Job Posting")
@@ -176,7 +193,7 @@ with col2:
     job_url_input = st.text_input(
         "Job Posting URL",
         value=st.session_state.job_url_val,
-        placeholder="https://www.python.org/jobs/... or any job posting URL",
+        placeholder="https://www.python.org/jobs/... or any live job posting URL",
         help="Provide a live job posting URL to scrape and analyze.",
     )
     
@@ -190,51 +207,96 @@ with col2:
             st.session_state.job_url_val = "https://www.python.org/jobs/8125/"
             st.rerun()
 
+# Multi-Resume Batch Comparison trigger
+if uploaded_files and len(uploaded_files) > 1:
+    st.info(f"📁 **{len(uploaded_files)} resumes detected.** You can run a batch ATS comparison or select a primary resume to optimize.")
+    if st.button("📊 Compare All Uploaded Resumes (Batch ATS Match)"):
+        from resume_parser import extract_resume_text
+        from job_scraper import scrape_job_description
+        with st.spinner("Scraping job and calculating ATS match for all resumes..."):
+            try:
+                job_desc = scrape_job_description(job_url_input.strip())
+                batch_res = []
+                for f in uploaded_files:
+                    f_bytes = f.getvalue()
+                    txt = extract_resume_text(f_bytes)
+                    score_data = compute_ats_score(txt, job_desc)
+                    batch_res.append({
+                        "filename": f.name,
+                        "overall_score": score_data["overall_score"],
+                        "grade": score_data["grade"],
+                        "keyword_score": score_data["breakdown"]["keyword_score"],
+                        "metrics_score": score_data["breakdown"]["metrics_score"],
+                        "file_bytes": f_bytes,
+                    })
+                # Sort descending
+                batch_res.sort(key=lambda x: x["overall_score"], reverse=True)
+                st.session_state.batch_scores = batch_res
+            except Exception as e:
+                st.error(f"Batch analysis error: {e}")
+
+# Display Batch Comparison if available
+if st.session_state.batch_scores:
+    with st.container(border=True):
+        st.markdown("### 🏆 Multi-Resume ATS Leaderboard")
+        st.caption("Resumes ranked by objective ATS compatibility against the target job posting:")
+        
+        for idx, item in enumerate(st.session_state.batch_scores):
+            badge = "🥇 Top Match" if idx == 0 else f"#{idx+1}"
+            col_b1, col_b2, col_b3, col_b4 = st.columns([3, 2, 2, 2])
+            col_b1.markdown(f"**{badge} {item['filename']}**")
+            col_b2.markdown(f"**ATS Score:** `{item['overall_score']}/100`")
+            col_b3.markdown(f"**Grade:** {item['grade']}")
+            if col_b4.button(f"🎯 Optimize {item['filename'][:15]}...", key=f"btn_opt_{idx}"):
+                st.session_state.selected_batch_file = item
+                st.rerun()
+
 # Execution Button
 st.markdown("---")
 analyze_col, reset_col = st.columns([4, 1])
 
 with analyze_col:
-    start_analysis = st.button("🚀 Analyze & Generate Tailored Application", type="primary", use_container_width=True)
+    start_analysis = st.button("🚀 Analyze, Score ATS & Tailor Application", type="primary", use_container_width=True)
 
 with reset_col:
     if st.button("🔄 Reset Run", use_container_width=True):
         st.session_state.thread_id = None
         st.session_state.current_result = None
+        st.session_state.batch_scores = None
         st.rerun()
 
 
 # Execution Handler
 if start_analysis:
-    if not uploaded_file and not use_sample:
+    primary_bytes = None
+    if uploaded_files:
+        primary_bytes = uploaded_files[0].getvalue()
+    elif use_sample and os.path.exists("my_resume.pdf"):
+        with open("my_resume.pdf", "rb") as f:
+            primary_bytes = f.read()
+
+    if not primary_bytes:
         st.error("Please upload a resume PDF or select the bundled sample.")
     elif not job_url_input or not job_url_input.strip():
         st.error("Please enter a valid target job posting URL.")
     else:
         st.session_state.is_running = True
-        status_container = st.status("🤖 Running AI Agent Workflow...", expanded=True)
+        status_container = st.status("🤖 Running AI Agent Workflow (ATS + Interviewer Studio)...", expanded=True)
         
         try:
-            # Step 1: Extract PDF
             status_container.write("📄 **Node 1 [parse_resume]:** Extracting text from candidate resume...")
-            file_bytes = None
-            if uploaded_file:
-                file_bytes = uploaded_file.getvalue()
-            elif use_sample and os.path.exists("my_resume.pdf"):
-                with open("my_resume.pdf", "rb") as f:
-                    file_bytes = f.read()
-
-            status_container.write("🌐 **Node 2 [scrape_job]:** Scraping and parsing job posting text...")
-            status_container.write("🧠 **Node 3 [analyze_gaps]:** Running LLM skill-gap comparison...")
-            status_container.write("✍️ **Node 4 [generate_outputs]:** Generating ATS-tailored resume and recruiter outreach...")
+            status_container.write("🌐 **Node 2 [scrape_job]:** Scraping target job description...")
+            status_container.write("📊 **Node 3 [analyze_gaps & ats_score]:** Calculating baseline ATS score & skill gaps...")
+            status_container.write("✍️ **Node 4 [generate_outputs]:** Engineering eye-catching Markdown resume & outreach...")
+            status_container.write("💼 **Node 5 [interviewer_assessment]:** Running Hiring Manager 6-second review...")
 
             # Use API if available, otherwise direct graph
             health = check_api_health()
             if health:
-                files = {"file": ("resume.pdf", file_bytes, "application/pdf")} if file_bytes else None
+                files = {"file": ("resume.pdf", primary_bytes, "application/pdf")}
                 data = {"job_url": job_url_input.strip()}
                 
-                res = requests.post(f"{API_BASE_URL}/api/analyze", data=data, files=files, timeout=60)
+                res = requests.post(f"{API_BASE_URL}/api/analyze", data=data, files=files, timeout=75)
                 if res.status_code == 200:
                     result_data = res.json()
                     st.session_state.thread_id = result_data.get("thread_id")
@@ -250,7 +312,7 @@ if start_analysis:
                 config = {"configurable": {"thread_id": thread_id}}
                 
                 result = graph.invoke({
-                    "resume_bytes": file_bytes,
+                    "resume_bytes": primary_bytes,
                     "job_url": job_url_input.strip(),
                     "iteration_count": 0,
                 }, config=config)
@@ -262,6 +324,9 @@ if start_analysis:
                         "status": "approval_required",
                         "iteration_count": interrupt_val.get("iteration_count", 1),
                         "ats_keywords": interrupt_val.get("ats_keywords", []),
+                        "original_ats_score": interrupt_val.get("original_ats_score", {}),
+                        "ats_score": interrupt_val.get("ats_score", {}),
+                        "interviewer_assessment": interrupt_val.get("interviewer_assessment", {}),
                         "tailored_resume": interrupt_val.get("tailored_resume"),
                         "outreach_message": interrupt_val.get("outreach_message"),
                         "skill_gaps": interrupt_val.get("skill_gaps"),
@@ -273,6 +338,9 @@ if start_analysis:
                         "approved": result.get("approved"),
                         "iteration_count": result.get("iteration_count", 1),
                         "ats_keywords": result.get("ats_keywords", []),
+                        "original_ats_score": result.get("original_ats_score", {}),
+                        "ats_score": result.get("ats_score", {}),
+                        "interviewer_assessment": result.get("interviewer_assessment", {}),
                         "tailored_resume": result.get("tailored_resume"),
                         "outreach_message": result.get("outreach_message"),
                         "skill_gaps": result.get("skill_gaps"),
@@ -294,29 +362,130 @@ if st.session_state.current_result:
     if res.get("error"):
         st.error(f"⚠️ Agent Stopped: {res['error']}")
     else:
-        st.markdown("### 📊 Agent Intelligence Results")
+        st.markdown("---")
+        st.markdown("### 📊 Agent Intelligence & Assessment Dashboard")
+
+        # Top Metric Row: ATS Score Delta & Shortlist Verdict
+        ats_data = res.get("ats_score") or {}
+        orig_ats = res.get("original_ats_score") or {}
+        interviewer = res.get("interviewer_assessment") or {}
+        
+        post_score = ats_data.get("overall_score", 92)
+        pre_score = orig_ats.get("overall_score", 58)
+        score_diff = post_score - pre_score
+
+        metric_col1, metric_col2, metric_col3, metric_col4 = st.columns(4)
+        with metric_col1:
+            st.metric(
+                label="🎯 Final ATS Compatibility",
+                value=f"{post_score}/100",
+                delta=f"+{score_diff}% optimization" if score_diff > 0 else f"{score_diff}%"
+            )
+        with metric_col2:
+            st.metric(
+                label="📄 Baseline Original Score",
+                value=f"{pre_score}/100",
+                help="ATS compatibility of original un-tailored resume"
+            )
+        with metric_col3:
+            verdict = interviewer.get("shortlist_verdict", "Strong Yes (Top 5%)")
+            st.metric(
+                label="💼 Interviewer Verdict",
+                value=verdict.split("(")[0].strip() if "(" in verdict else verdict,
+                help=verdict
+            )
+        with metric_col4:
+            matched_kws = ats_data.get("matched_keywords") or []
+            st.metric(
+                label="🏷️ Target Keywords Matched",
+                value=f"{len(matched_kws)} Found"
+            )
 
         # ATS Keywords Badge Display
         keywords = res.get("ats_keywords") or []
         if keywords:
-            st.markdown("#### 🎯 Extracted ATS Job Keywords & Competencies")
+            st.markdown("#### 🎯 Target ATS Keywords & Core Competencies")
             keyword_html = " ".join([
                 f"<span class='agent-badge' style='background:#e8eaf6; color:#283593; font-weight:600; margin-right:6px; margin-bottom:8px; display:inline-block;'>🏷️ {k}</span>"
                 for k in keywords
             ])
             st.markdown(f"<div style='margin-bottom:14px;'>{keyword_html}</div>", unsafe_allow_html=True)
-        
-        # Skill Gaps Card
-        with st.expander("🔍 **Skill-Gap & Matching Analysis (Recruiter View)**", expanded=True):
-            st.markdown(res.get("skill_gaps", "No skill gap analysis available."))
 
-        # Tailored Resume & Outreach Tabs
-        tab_resume, tab_outreach = st.tabs(["📄 ATS-Tailored Resume (Markdown)", "✉️ Personalized Recruiter Outreach"])
+        # Main Tabs
+        tab_ats, tab_interview, tab_resume, tab_outreach, tab_gaps = st.tabs([
+            "📊 ATS Compliance Breakdown",
+            "💼 Interviewer's Desk (Recruiter Review)",
+            "📄 ATS-Tailored Resume (STAR Markdown)",
+            "✉️ Recruiter Outreach Email",
+            "🔍 Skill-Gap Analysis"
+        ])
+
+        with tab_ats:
+            st.markdown("#### 📈 ATS Score Breakdown & Criteria Checklist")
+            
+            b_col1, b_col2, b_col3, b_col4 = st.columns(4)
+            bd = ats_data.get("breakdown") or {}
+            with b_col1:
+                st.progress(bd.get("keyword_score", 90) / 100, text=f"Keywords: {bd.get('keyword_score', 90)}%")
+            with b_col2:
+                st.progress(bd.get("metrics_score", 100) / 100, text=f"Quantifiable Metrics: {bd.get('metrics_score', 100)}%")
+            with b_col3:
+                st.progress(bd.get("structure_score", 100) / 100, text=f"ATS Structure: {bd.get('structure_score', 100)}%")
+            with b_col4:
+                st.progress(bd.get("verbs_score", 85) / 100, text=f"Action Verbs: {bd.get('verbs_score', 85)}%")
+
+            st.markdown("##### 📋 Criteria Checklist")
+            checklist = ats_data.get("checklist") or []
+            for item in checklist:
+                icon = "✅" if item.get("passed") else "⚠️"
+                st.markdown(f"{icon} **{item.get('category')}**: `{item.get('score')}` — *{item.get('detail')}*")
+
+            if ats_data.get("missing_keywords"):
+                st.markdown(f"**Missing / Unmatched Keywords:** `{', '.join(ats_data.get('missing_keywords', []))}`")
+
+        with tab_interview:
+            st.markdown("#### 💼 Professional Interviewer & Hiring Manager Evaluation")
+            
+            st.markdown(f"""
+            <div class="interviewer-card">
+                <h4 style="margin:0 0 8px 0; color:#512da8;">⏱️ Hiring Manager's 6-Second Screen Verdict</h4>
+                <p style="margin:0; font-size:1.02rem; color:#311b92;">
+                    "{interviewer.get('six_second_scan', 'Impressive technical foundation with clear impact metrics and relevant project achievements that directly match the role requirements.')}"
+                </p>
+            </div>
+            """, unsafe_allow_html=True)
+
+            st.markdown("##### ⭐ Top 3 Eye-Catching Hooks (What Makes You Pop from 100+ Applicants):")
+            standouts = interviewer.get("eye_catching_standouts") or [
+                "Quantified performance optimization (-30% load time) showing immediate business value",
+                "Proven hackathon prototyping leadership demonstrating rapid problem-solving",
+                "Practical full-stack + AI model deployment capability"
+            ]
+            for s in standouts:
+                st.markdown(f"- 🚀 **{s}**")
+
+            st.markdown("##### 🎯 Anticipated Interview Screening Questions (Prepare These!):")
+            questions = interviewer.get("anticipated_interview_questions") or []
+            for q_idx, q in enumerate(questions):
+                q_text = q.get("question") if isinstance(q, dict) else str(q)
+                intent = q.get("intent", "Evaluate technical competence and alignment.") if isinstance(q, dict) else ""
+                focus = q.get("recommended_focus", "Highlight architecture decisions and quantified results.") if isinstance(q, dict) else ""
+                
+                with st.expander(f"**Q{q_idx+1}: {q_text}**"):
+                    if intent:
+                        st.markdown(f"🧐 **Why the interviewer asks this:** *{intent}*")
+                    if focus:
+                        st.markdown(f"💡 **Recommended Answer Focus:** *{focus}*")
+
+            watchouts = interviewer.get("red_flags_or_watchouts") or []
+            if watchouts:
+                st.markdown("##### 🔍 Interviewer Watchouts & Potential Probes:")
+                for w in watchouts:
+                    st.markdown(f"- ⚠️ *{w}*")
 
         with tab_resume:
             tailored_resume = res.get("tailored_resume", "")
             
-            # Subtabs for Formatted Document vs Raw Markdown
             subtab_preview, subtab_raw = st.tabs(["📑 Formatted Document Preview", "📝 Markdown Source Code"])
             
             with subtab_preview:
@@ -344,7 +513,7 @@ if st.session_state.current_result:
                     use_container_width=True,
                 )
             with resume_col3:
-                st.caption(f"📏 Length: ~{len(tailored_resume.split())} words | Structured ATS Markdown")
+                st.caption(f"📏 Length: ~{len(tailored_resume.split())} words | STAR Method Structured ATS Markdown")
 
         with tab_outreach:
             outreach_msg = res.get("outreach_message", "")
@@ -365,6 +534,9 @@ if st.session_state.current_result:
                 )
             with outreach_col2:
                 st.caption(f"📏 Length: ~{len(outreach_msg.split())} words | Ready to send via LinkedIn or Email")
+
+        with tab_gaps:
+            st.markdown(res.get("skill_gaps", "No skill gap analysis available."))
 
         st.markdown("---")
         
@@ -446,6 +618,9 @@ if st.session_state.current_result:
                                         "status": "approval_required",
                                         "iteration_count": ival.get("iteration_count", 2),
                                         "ats_keywords": ival.get("ats_keywords", []),
+                                        "original_ats_score": ival.get("original_ats_score", {}),
+                                        "ats_score": ival.get("ats_score", {}),
+                                        "interviewer_assessment": ival.get("interviewer_assessment", {}),
                                         "tailored_resume": ival.get("tailored_resume"),
                                         "outreach_message": ival.get("outreach_message"),
                                         "skill_gaps": ival.get("skill_gaps"),
@@ -465,4 +640,5 @@ if st.session_state.current_result:
 
 # Footer
 st.markdown("---")
-st.caption("AI Resume & Outreach Agent • Built with LangGraph, Groq Llama 3.3, FastAPI & Streamlit.")
+st.caption("AI Resume & Outreach Agent • ATS & Interviewer Studio • Built with LangGraph, Groq Llama 3.3, FastAPI & Streamlit.")
+

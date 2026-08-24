@@ -98,11 +98,19 @@ class ApprovalRequest(BaseModel):
     feedback: Optional[str] = Field(None, description="Optional refinement feedback if rejected")
 
 
+from ats_checker import compute_ats_score
+from interviewer import evaluate_as_interviewer
+from resume_parser import extract_resume_text
+
+
 class WorkflowResponse(BaseModel):
     thread_id: str
     status: str  # 'approval_required' | 'completed' | 'error'
     iteration_count: int = 1
     ats_keywords: Optional[List[str]] = None
+    original_ats_score: Optional[Dict[str, Any]] = None
+    ats_score: Optional[Dict[str, Any]] = None
+    interviewer_assessment: Optional[Dict[str, Any]] = None
     skill_gaps: Optional[str] = None
     tailored_resume: Optional[str] = None
     outreach_message: Optional[str] = None
@@ -207,6 +215,9 @@ async def run_analysis(
             status="approval_required",
             iteration_count=interrupt_val.get("iteration_count", 1),
             ats_keywords=interrupt_val.get("ats_keywords", []),
+            original_ats_score=interrupt_val.get("original_ats_score"),
+            ats_score=interrupt_val.get("ats_score"),
+            interviewer_assessment=interrupt_val.get("interviewer_assessment"),
             tailored_resume=interrupt_val.get("tailored_resume"),
             outreach_message=interrupt_val.get("outreach_message"),
             skill_gaps=interrupt_val.get("skill_gaps"),
@@ -227,6 +238,9 @@ async def run_analysis(
         status="completed",
         iteration_count=state_values.get("iteration_count", 1),
         ats_keywords=state_values.get("ats_keywords", []),
+        original_ats_score=state_values.get("original_ats_score"),
+        ats_score=state_values.get("ats_score"),
+        interviewer_assessment=state_values.get("interviewer_assessment"),
         tailored_resume=state_values.get("tailored_resume"),
         outreach_message=state_values.get("outreach_message"),
         skill_gaps=state_values.get("skill_gaps"),
@@ -277,6 +291,9 @@ def submit_approval(req: ApprovalRequest):
             status="approval_required",
             iteration_count=interrupt_val.get("iteration_count", 1),
             ats_keywords=interrupt_val.get("ats_keywords", []),
+            original_ats_score=interrupt_val.get("original_ats_score"),
+            ats_score=interrupt_val.get("ats_score"),
+            interviewer_assessment=interrupt_val.get("interviewer_assessment"),
             tailored_resume=interrupt_val.get("tailored_resume"),
             outreach_message=interrupt_val.get("outreach_message"),
             skill_gaps=interrupt_val.get("skill_gaps"),
@@ -301,11 +318,50 @@ def submit_approval(req: ApprovalRequest):
         status="completed",
         iteration_count=latest_state.get("iteration_count", 1),
         ats_keywords=latest_state.get("ats_keywords", []),
+        original_ats_score=latest_state.get("original_ats_score"),
+        ats_score=latest_state.get("ats_score"),
+        interviewer_assessment=latest_state.get("interviewer_assessment"),
         tailored_resume=latest_state.get("tailored_resume"),
         outreach_message=latest_state.get("outreach_message"),
         skill_gaps=latest_state.get("skill_gaps"),
         approved=is_approved,
     )
+
+
+@app.post("/api/ats-check", tags=["ATS Checker"])
+async def check_ats_endpoint(
+    job_description: str = Form(..., description="Target job description"),
+    file: Optional[UploadFile] = File(None, description="Resume PDF file"),
+    resume_text: Optional[str] = Form(None, description="Raw resume text")
+):
+    if file:
+        file_bytes = await file.read()
+        extracted = extract_resume_text(file_bytes)
+    elif resume_text:
+        extracted = resume_text.strip()
+    else:
+        raise HTTPException(status_code=400, detail="Provide a resume PDF file or resume text.")
+
+    score = compute_ats_score(extracted, job_description)
+    return {"ats_score": score}
+
+
+@app.post("/api/interviewer-review", tags=["Interviewer Persona"])
+async def interviewer_review_endpoint(
+    job_description: str = Form(...),
+    file: Optional[UploadFile] = File(None),
+    resume_text: Optional[str] = Form(None)
+):
+    if file:
+        file_bytes = await file.read()
+        extracted = extract_resume_text(file_bytes)
+    elif resume_text:
+        extracted = resume_text.strip()
+    else:
+        raise HTTPException(status_code=400, detail="Provide a resume PDF file or resume text.")
+
+    review = evaluate_as_interviewer(extracted, job_description)
+    return {"interviewer_assessment": review}
 
 
 @app.get("/api/state/{thread_id}", tags=["Agent"])

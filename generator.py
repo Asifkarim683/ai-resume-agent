@@ -65,18 +65,18 @@ Using the above information, generate three production-quality outputs:
 
 1. 'ats_keywords': A list of 10 to 15 high-impact keywords, skills, tools, and domain terms extracted from the job posting that ATS systems and recruiters scan for.
 
-2. 'tailored_resume': A tailored, ATS-friendly resume formatted in clean, professional GitHub-flavored MARKDOWN.
-   Formatting Rules:
+2. 'tailored_resume': A tailored, ATS-friendly resume formatted in clean, professional GitHub-flavored MARKDOWN designed to catch the hiring manager's eye immediately.
+   Formatting & Content Rules:
    - Use standard Markdown headings:
      # [CANDIDATE NAME]
      **Email:** [Email] | **Phone:** [Phone] | **LinkedIn:** [URL] | **GitHub / Portfolio:** [URL]
-     ## PROFESSIONAL SUMMARY
-     ## TECHNICAL SKILLS (categorize into Languages, Frameworks, Cloud/DevOps, AI/ML, Tools)
-     ## PROFESSIONAL EXPERIENCE (use bold titles, company, dates, and bullet points with bold impact metrics)
-     ## PROJECTS (project name, tech stack in bold, bullet points with results)
+     ## PROFESSIONAL SUMMARY (2-3 concise sentences highlighting core strengths, major achievements, and direct value to this role)
+     ## TECHNICAL SKILLS (categorized: **Languages:**, **Frameworks/Libraries:**, **Cloud & DevOps:**, **AI/ML & Databases:**, **Developer Tools:**)
+     ## PROFESSIONAL EXPERIENCE (Job Title, Company, Dates; use STAR method for each bullet point: **Action Verb + Context + Result**)
+     ## KEY PROJECTS (Project Name, **Tech Stack:** in bold, 2-3 result-oriented bullet points with GitHub links if available)
      ## EDUCATION & CERTIFICATIONS
-   - Reframe existing experience to highlight keywords and competencies from the job description where honestly possible.
-   - Use bold markdown for key metrics (e.g., **30% reduction in load time**, **5 hackathons**).
+   - Make every bullet point eye-catching and quantifiable: bold key technologies and measurable results (e.g. **-30% page load time**, **5 hackathon prototypes**, **85% test coverage**).
+   - Use strong power action verbs (*Architected, Engineered, Automated, Spearheaded, Accelerated, Scaled*).
    - Do NOT fabricate companies, degrees, dates, or skills the candidate does not possess.
 
 3. 'outreach_message': A compelling, personalized outreach email (~150 words) formatted in clean text/markdown for a hiring manager or recruiter.
