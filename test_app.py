@@ -28,12 +28,14 @@ class TestAIResumeAgent(unittest.TestCase):
 
     def test_pydantic_schema(self):
         sample = TailoredOutput(
-            tailored_resume="SUMMARY\nExperienced Software Engineer...",
+            ats_keywords=["Python", "FastAPI", "React", "Docker", "Machine Learning"],
+            tailored_resume="# ASIF KARIM\n\n## PROFESSIONAL SUMMARY\nExperienced Software Engineer...",
             outreach_message="Dear Hiring Manager, I am thrilled to apply..."
         )
-        self.assertEqual(sample.tailored_resume, "SUMMARY\nExperienced Software Engineer...")
+        self.assertEqual(len(sample.ats_keywords), 5)
+        self.assertTrue(sample.tailored_resume.startswith("# ASIF KARIM"))
         self.assertEqual(sample.outreach_message, "Dear Hiring Manager, I am thrilled to apply...")
-        print("✅ Pydantic Schema Validation Test Passed.")
+        print("✅ Pydantic Schema Validation Test Passed (with ATS keywords and Markdown resume).")
 
     def test_graph_nodes(self):
         nodes = list(graph.nodes.keys())

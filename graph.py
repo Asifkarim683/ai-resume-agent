@@ -110,6 +110,7 @@ def generate_outputs_node(state: AgentState) -> dict:
             user_feedback=state.get("user_feedback"),
         )
         return {
+            "ats_keywords": outputs.get("ats_keywords", []),
             "tailored_resume": outputs["tailored_resume"],
             "outreach_message": outputs["outreach_message"],
             "iteration_count": iteration,
@@ -124,7 +125,8 @@ def human_approval_node(state: AgentState) -> dict:
     Expects resumption payload as bool or dict: {'approved': bool, 'feedback': Optional[str]}
     """
     decision = interrupt({
-        "question": "Please review the tailored resume and outreach message.",
+        "question": "Please review the tailored resume, ATS keywords, and outreach message.",
+        "ats_keywords": state.get("ats_keywords", []),
         "tailored_resume": state.get("tailored_resume", ""),
         "outreach_message": state.get("outreach_message", ""),
         "skill_gaps": state.get("skill_gaps", ""),

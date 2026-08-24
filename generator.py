@@ -9,9 +9,13 @@ load_dotenv()
 
 
 class TailoredOutput(BaseModel):
+    ats_keywords: list[str] = Field(
+        default_factory=list,
+        description="Top 10-15 high-impact ATS keywords, technologies, domain terms, and core competencies extracted from the target job posting."
+    )
     tailored_resume: str = Field(
         ...,
-        description="A tailored, ATS-friendly version of the resume in structured plain text with standard headers."
+        description="A tailored, ATS-friendly resume formatted in clean, professional GitHub-flavored Markdown."
     )
     outreach_message: str = Field(
         ...,
@@ -33,8 +37,8 @@ def generate_outputs(
     user_feedback: Optional[str] = None,
 ) -> dict:
     """
-    Generates a tailored, ATS-friendly resume and a custom outreach message
-    using Groq with guaranteed JSON structured output (response_format).
+    Generates high-impact ATS keywords, a tailored Markdown-formatted ATS resume,
+    and a custom recruiter outreach message using Groq with JSON structured output.
     """
     client = get_groq_client()
 
@@ -46,7 +50,7 @@ USER REFINEMENT INSTRUCTIONS (The user requested these specific adjustments to t
 Please strictly apply these user requested adjustments while following all other guidelines.
 """
 
-    prompt = f"""You are an expert career coach, ATS specialist, and executive resume writer.
+    prompt = f"""You are an expert career coach, ATS algorithm specialist, and executive resume writer.
 
 ORIGINAL CANDIDATE RESUME:
 {resume_text}
@@ -57,22 +61,32 @@ TARGET JOB DESCRIPTION:
 SKILL GAP ANALYSIS:
 {skill_gaps}
 {feedback_instruction}
-Using the above information, generate two production-quality outputs:
+Using the above information, generate three production-quality outputs:
 
-1. 'tailored_resume': A tailored, ATS-friendly version of the resume.
-   Rules:
-   - Plain text formatting with clear standard section headers: SUMMARY, TECHNICAL SKILLS, EXPERIENCE, EDUCATION, and PROJECTS/CERTIFICATIONS if applicable.
+1. 'ats_keywords': A list of 10 to 15 high-impact keywords, skills, tools, and domain terms extracted from the job posting that ATS systems and recruiters scan for.
+
+2. 'tailored_resume': A tailored, ATS-friendly resume formatted in clean, professional GitHub-flavored MARKDOWN.
+   Formatting Rules:
+   - Use standard Markdown headings:
+     # [CANDIDATE NAME]
+     **Email:** [Email] | **Phone:** [Phone] | **LinkedIn:** [URL] | **GitHub / Portfolio:** [URL]
+     ## PROFESSIONAL SUMMARY
+     ## TECHNICAL SKILLS (categorize into Languages, Frameworks, Cloud/DevOps, AI/ML, Tools)
+     ## PROFESSIONAL EXPERIENCE (use bold titles, company, dates, and bullet points with bold impact metrics)
+     ## PROJECTS (project name, tech stack in bold, bullet points with results)
+     ## EDUCATION & CERTIFICATIONS
    - Reframe existing experience to highlight keywords and competencies from the job description where honestly possible.
-   - Quantify achievements and use strong action verbs.
-   - Do NOT fabricate companies, degrees, dates, or skills the candidate clearly does not possess.
+   - Use bold markdown for key metrics (e.g., **30% reduction in load time**, **5 hackathons**).
+   - Do NOT fabricate companies, degrees, dates, or skills the candidate does not possess.
 
-2. 'outreach_message': A compelling, personalized outreach message (~150 words) tailored to a hiring manager or recruiter.
+3. 'outreach_message': A compelling, personalized outreach email (~150 words) formatted in clean text/markdown for a hiring manager or recruiter.
    - Reference specific relevant achievements that solve the company's stated needs.
    - Maintain a professional, confident, and engaging tone.
 
 You MUST respond strictly with a valid JSON object matching this schema:
 {{
-  "tailored_resume": "string containing the full tailored ATS resume",
+  "ats_keywords": ["keyword1", "keyword2", "keyword3", ...],
+  "tailored_resume": "string containing the full tailored ATS resume in Markdown format",
   "outreach_message": "string containing the personalized outreach email"
 }}
 """
@@ -99,12 +113,14 @@ You MUST respond strictly with a valid JSON object matching this schema:
         data = json.loads(raw_content)
         validated = TailoredOutput(**data)
         return {
+            "ats_keywords": validated.ats_keywords,
             "tailored_resume": validated.tailored_resume,
             "outreach_message": validated.outreach_message,
         }
     except (json.JSONDecodeError, ValidationError) as err:
         # Fallback in the rare event of malformed JSON
         raise ValueError(f"Failed to parse structured LLM response into schema: {err}\nRaw content: {raw_content[:200]}")
+
 
 
 if __name__ == "__main__":

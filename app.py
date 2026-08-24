@@ -261,6 +261,7 @@ if start_analysis:
                         "thread_id": thread_id,
                         "status": "approval_required",
                         "iteration_count": interrupt_val.get("iteration_count", 1),
+                        "ats_keywords": interrupt_val.get("ats_keywords", []),
                         "tailored_resume": interrupt_val.get("tailored_resume"),
                         "outreach_message": interrupt_val.get("outreach_message"),
                         "skill_gaps": interrupt_val.get("skill_gaps"),
@@ -271,6 +272,7 @@ if start_analysis:
                         "status": "completed",
                         "approved": result.get("approved"),
                         "iteration_count": result.get("iteration_count", 1),
+                        "ats_keywords": result.get("ats_keywords", []),
                         "tailored_resume": result.get("tailored_resume"),
                         "outreach_message": result.get("outreach_message"),
                         "skill_gaps": result.get("skill_gaps"),
@@ -293,35 +295,66 @@ if st.session_state.current_result:
         st.error(f"⚠️ Agent Stopped: {res['error']}")
     else:
         st.markdown("### 📊 Agent Intelligence Results")
+
+        # ATS Keywords Badge Display
+        keywords = res.get("ats_keywords") or []
+        if keywords:
+            st.markdown("#### 🎯 Extracted ATS Job Keywords & Competencies")
+            keyword_html = " ".join([
+                f"<span class='agent-badge' style='background:#e8eaf6; color:#283593; font-weight:600; margin-right:6px; margin-bottom:8px; display:inline-block;'>🏷️ {k}</span>"
+                for k in keywords
+            ])
+            st.markdown(f"<div style='margin-bottom:14px;'>{keyword_html}</div>", unsafe_allow_html=True)
         
         # Skill Gaps Card
         with st.expander("🔍 **Skill-Gap & Matching Analysis (Recruiter View)**", expanded=True):
             st.markdown(res.get("skill_gaps", "No skill gap analysis available."))
 
         # Tailored Resume & Outreach Tabs
-        tab_resume, tab_outreach = st.tabs(["📄 ATS-Tailored Resume", "✉️ Personalized Recruiter Outreach"])
+        tab_resume, tab_outreach = st.tabs(["📄 ATS-Tailored Resume (Markdown)", "✉️ Personalized Recruiter Outreach"])
 
         with tab_resume:
             tailored_resume = res.get("tailored_resume", "")
-            st.text_area("ATS-Friendly Plain Text Format", value=tailored_resume, height=360)
             
-            resume_col1, resume_col2 = st.columns([1, 4])
+            # Subtabs for Formatted Document vs Raw Markdown
+            subtab_preview, subtab_raw = st.tabs(["📑 Formatted Document Preview", "📝 Markdown Source Code"])
+            
+            with subtab_preview:
+                with st.container(border=True):
+                    st.markdown(tailored_resume)
+            
+            with subtab_raw:
+                st.code(tailored_resume, language="markdown")
+            
+            resume_col1, resume_col2, resume_col3 = st.columns([1.5, 1.5, 3])
             with resume_col1:
                 st.download_button(
-                    label="💾 Download Resume (.txt)",
+                    label="💾 Download Resume (.md)",
+                    data=tailored_resume,
+                    file_name="tailored_resume.md",
+                    mime="text/markdown",
+                    use_container_width=True,
+                )
+            with resume_col2:
+                st.download_button(
+                    label="💾 Download Plain Text (.txt)",
                     data=tailored_resume,
                     file_name="tailored_resume.txt",
                     mime="text/plain",
                     use_container_width=True,
                 )
-            with resume_col2:
-                st.caption(f"📏 Length: ~{len(tailored_resume.split())} words | Clean ATS header structure")
+            with resume_col3:
+                st.caption(f"📏 Length: ~{len(tailored_resume.split())} words | Structured ATS Markdown")
 
         with tab_outreach:
             outreach_msg = res.get("outreach_message", "")
-            st.text_area("Personalized Hiring Manager Outreach (~150 words)", value=outreach_msg, height=200)
             
-            outreach_col1, outreach_col2 = st.columns([1, 4])
+            with st.container(border=True):
+                st.markdown(f"**Subject:** Application for Software Engineer • Asif Karim\n\n---\n\n{outreach_msg}")
+            
+            st.text_area("Copy Message", value=outreach_msg, height=120)
+            
+            outreach_col1, outreach_col2 = st.columns([1.5, 4])
             with outreach_col1:
                 st.download_button(
                     label="💾 Download Email (.txt)",
@@ -412,6 +445,7 @@ if st.session_state.current_result:
                                         "thread_id": st.session_state.thread_id,
                                         "status": "approval_required",
                                         "iteration_count": ival.get("iteration_count", 2),
+                                        "ats_keywords": ival.get("ats_keywords", []),
                                         "tailored_resume": ival.get("tailored_resume"),
                                         "outreach_message": ival.get("outreach_message"),
                                         "skill_gaps": ival.get("skill_gaps"),

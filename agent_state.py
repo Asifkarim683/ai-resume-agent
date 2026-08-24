@@ -8,7 +8,8 @@ class AgentState(TypedDict, total=False):
     job_url: str              # URL of the job posting
     job_description: str      # scraped text of the job posting
     skill_gaps: str           # LLM's analysis of missing/matching skills
-    tailored_resume: str      # generated ATS-friendly resume
+    ats_keywords: list        # Top high-impact ATS keywords from job posting
+    tailored_resume: str      # generated ATS-friendly resume in Markdown format
     outreach_message: str     # generated outreach message
     approved: bool            # human-in-the-loop approval flag
     user_feedback: str        # optional feedback from user when rejecting/refining

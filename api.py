@@ -102,6 +102,7 @@ class WorkflowResponse(BaseModel):
     thread_id: str
     status: str  # 'approval_required' | 'completed' | 'error'
     iteration_count: int = 1
+    ats_keywords: Optional[List[str]] = None
     skill_gaps: Optional[str] = None
     tailored_resume: Optional[str] = None
     outreach_message: Optional[str] = None
@@ -205,6 +206,7 @@ async def run_analysis(
             thread_id=current_thread_id,
             status="approval_required",
             iteration_count=interrupt_val.get("iteration_count", 1),
+            ats_keywords=interrupt_val.get("ats_keywords", []),
             tailored_resume=interrupt_val.get("tailored_resume"),
             outreach_message=interrupt_val.get("outreach_message"),
             skill_gaps=interrupt_val.get("skill_gaps"),
@@ -224,6 +226,7 @@ async def run_analysis(
         thread_id=current_thread_id,
         status="completed",
         iteration_count=state_values.get("iteration_count", 1),
+        ats_keywords=state_values.get("ats_keywords", []),
         tailored_resume=state_values.get("tailored_resume"),
         outreach_message=state_values.get("outreach_message"),
         skill_gaps=state_values.get("skill_gaps"),
@@ -273,6 +276,7 @@ def submit_approval(req: ApprovalRequest):
             thread_id=req.thread_id,
             status="approval_required",
             iteration_count=interrupt_val.get("iteration_count", 1),
+            ats_keywords=interrupt_val.get("ats_keywords", []),
             tailored_resume=interrupt_val.get("tailored_resume"),
             outreach_message=interrupt_val.get("outreach_message"),
             skill_gaps=interrupt_val.get("skill_gaps"),
@@ -296,6 +300,7 @@ def submit_approval(req: ApprovalRequest):
         thread_id=req.thread_id,
         status="completed",
         iteration_count=latest_state.get("iteration_count", 1),
+        ats_keywords=latest_state.get("ats_keywords", []),
         tailored_resume=latest_state.get("tailored_resume"),
         outreach_message=latest_state.get("outreach_message"),
         skill_gaps=latest_state.get("skill_gaps"),
