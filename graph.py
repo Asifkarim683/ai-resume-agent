@@ -1,7 +1,16 @@
 import os
+import sys
 import sqlite3
 from typing import Any, Dict, Optional, Union
 import requests
+
+# Ensure UTF-8 encoding on Windows
+if sys.platform == "win32":
+    try:
+        sys.stdout.reconfigure(encoding="utf-8")
+        sys.stderr.reconfigure(encoding="utf-8")
+    except Exception:
+        pass
 
 from langgraph.graph import StateGraph, END
 from langgraph.checkpoint.sqlite import SqliteSaver
@@ -143,7 +152,7 @@ def handle_error_node(state: AgentState) -> dict:
     Terminal Node: Logs and cleanly surfaces upstream failure.
     """
     error_msg = state.get("error", "Unknown error encountered in workflow.")
-    print(f"\n⚠️  Agent workflow interrupted with error: {error_msg}")
+    print(f"[Agent Workflow Interrupted] Error: {error_msg}")
     return {}
 
 

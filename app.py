@@ -170,20 +170,24 @@ with col1:
 
 with col2:
     st.markdown("#### 2. Target Job Posting")
+    if "job_url_val" not in st.session_state:
+        st.session_state.job_url_val = "https://www.python.org/jobs/8126/"
+
     job_url_input = st.text_input(
         "Job Posting URL",
-        placeholder="https://apna.co/job/... or https://www.hirist.tech/j/...",
+        value=st.session_state.job_url_val,
+        placeholder="https://www.python.org/jobs/... or any job posting URL",
         help="Provide a live job posting URL to scrape and analyze.",
     )
     
     col_btn1, col_btn2 = st.columns(2)
     with col_btn1:
-        if st.button("📌 Example 1: HR Executive"):
-            job_url_input = "https://apna.co/job/jabalpur/human-resources-executive-552301528"
+        if st.button("📌 Example 1: Software Engineer"):
+            st.session_state.job_url_val = "https://www.python.org/jobs/8126/"
             st.rerun()
     with col_btn2:
-        if st.button("📌 Example 2: Web Engineer"):
-            job_url_input = "https://www.hirist.tech/j/detect-technologies-web-design-and-development-engineer-1654876"
+        if st.button("📌 Example 2: Backend Dev"):
+            st.session_state.job_url_val = "https://www.python.org/jobs/8125/"
             st.rerun()
 
 # Execution Button

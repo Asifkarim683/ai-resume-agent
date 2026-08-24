@@ -26,9 +26,22 @@ def scrape_job_description(url: str) -> str:
     for tag in soup(["script", "style", "nav", "header", "footer", "noscript", "svg", "button", "iframe"]):
         tag.decompose()
 
-    # Prefer main content containers if present
-    main_content = soup.find("main") or soup.find("article") or soup.find("div", class_=lambda c: c and any(k in c.lower() for k in ["job-desc", "job_description", "description", "job-details", "details"]))
-    target = main_content if main_content else soup.body or soup
+    # Prefer main content containers if present and containing substantial text
+    candidate_containers = [
+        soup.find("main"),
+        soup.find("article"),
+        soup.find("div", id=lambda i: i and any(k in i.lower() for k in ["job", "content", "posting", "description"])),
+        soup.find("div", class_=lambda c: c and any(k in str(c).lower() for k in ["job-desc", "job_description", "description", "job-details", "details", "listing-container", "posting-content"])),
+    ]
+
+    target = None
+    for container in candidate_containers:
+        if container and len(container.get_text().strip()) > 200:
+            target = container
+            break
+            
+    if not target:
+        target = soup.body if soup.body else soup
 
     text = target.get_text(separator="\n")
     
