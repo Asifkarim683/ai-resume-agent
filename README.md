@@ -1,231 +1,179 @@
-<div align="center">
+# ResuForge AI (ai-resume-agent)
 
-# ⚡ ResuForge AI — Autonomous ATS Optimization & Interviewer Studio
+LangGraph-based resume tailoring, deterministic ATS scoring, hiring-manager screening analysis, and recruiter outreach application built with Python, FastAPI, Streamlit, Pydantic v2, and Groq.
 
-[![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg?logo=python&logoColor=white)](https://www.python.org/)
-[![LangGraph](https://img.shields.io/badge/Orchestration-LangGraph-orange.svg?logo=langchain&logoColor=white)](https://langchain-ai.github.io/langgraph/)
-[![Groq Llama 3.3](https://img.shields.io/badge/LLM-Groq%20Llama%203.3%2070B-f55036.svg)](https://groq.com/)
-[![FastAPI](https://img.shields.io/badge/Backend-FastAPI-009688.svg?logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
-[![Streamlit](https://img.shields.io/badge/Frontend-Streamlit-FF4B4B.svg?logo=streamlit&logoColor=white)](https://streamlit.io/)
-[![Docker](https://img.shields.io/badge/Deployment-Docker-2496ED.svg?logo=docker&logoColor=white)](https://www.docker.com/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+## Features
 
-**An autonomous, production-grade AI agent that checks ATS compliance, optimizes resumes using the STAR method to catch the interviewer's eye, simulates a Hiring Manager's 6-second scan, generates recruiter outreach, and enables multi-resume benchmarking with Human-in-the-Loop verification.**
+1. **Multi-Node LangGraph Workflow (`graph.py`)**: Orchestrates PDF parsing (`parse_resume`), job URL scraping (`scrape_job`), skill-gap analysis plus baseline ATS scoring (`analyze_gaps`), tailored Markdown generation plus interviewer assessment (`generate_outputs`), and a Human-in-the-Loop approval gate (`human_approval`).
+2. **Deterministic ATS Scoring Engine (`ats_checker.py`)**: Computes a 0-100 weighted score across keyword match density (40%), quantifiable metrics (25%), standard section completeness (20%), and power action verbs (15%).
+3. **Tailored Markdown Resume and Outreach Generation (`generator.py`)**: Uses Groq JSON mode (`response_format={"type": "json_object"}`) validated with Pydantic (`TailoredOutput`) to produce ATS keywords, a GitHub-flavored Markdown resume, and a recruiter outreach draft. Supports `.md` and `.txt` downloads.
+4. **Interviewer Assessment Module (`interviewer.py`)**: Prompts the LLM for a shortlist verdict, 6-second triage scan, 3 standout points, anticipated screening questions, and watchouts (`InterviewerAssessment` Pydantic schema). See the Results and Limitations sections for measured schema failure rates on this node.
+5. **Persistent Checkpoints (`SqliteSaver`)**: Persists graph state in `data/checkpoints.db` (SQLite WAL mode) so interrupted runs can pause at `human_approval`, loop back to `generate_outputs` with user feedback (up to 3 revisions), or complete upon approval.
+6. **Multi-Resume Batch Comparison (`app.py`)**: Allows uploading multiple PDF resumes and ranking them by `compute_ats_score` against a target job URL.
+7. **REST API and Web UI (`api.py`, `app.py`, `run_app.py`)**: FastAPI backend on port 8000 and Streamlit UI on port 8501.
 
-[Features](#-key-features) • [Architecture](#-architecture--workflow) • [Design Decisions](#-senior-engineer-architectural-talking-points) • [Quickstart](#-quickstart--local-setup) • [API Docs](#-api-endpoints-overview) • [Docker](#-docker-deployment)
-
-</div>
-
----
-
-## 🌟 Key Features
-
-### 1. 📊 Deterministic + Semantic ATS Scoring Engine
-- **Weighted 0–100% Score Algorithm:**
-  - 🎯 **Keyword Match Density (40%):** Matches required technologies, frameworks, and domain terms against the resume text.
-  - 📈 **Quantifiable Impact & Metrics (25%):** Detects percentages (`-30% load time`), multipliers (`2x`), metrics (`10+ projects`), and revenue impact.
-  - 📋 **ATS Section Structure (20%):** Validates standard ATS headers (`Summary`, `Experience`, `Skills`, `Education`, `Projects`).
-  - ⚡ **Action Verb Power (15%):** Analyzes density of high-impact action verbs (*Architected, Engineered, Spearheaded, Accelerated*).
-- **Before vs After Score Delta:** Displays live before-and-after optimization comparison (e.g. `Baseline: 45/100 ➔ Tailored: 88/100 (+43%)`).
-- **Interactive Criteria Checklist:** Visual indicators for passed checks, warnings, and missing target keywords.
-
-### 2. 💼 Professional Interviewer & Recruiter Persona
-- **⏱️ 6-Second Executive Triage Scan:** Simulates the instant impression a senior engineering manager takes away in the first 6 seconds.
-- **⭐ Top 3 Eye-Catching Standouts:** Isolates the top hooks and metrics that make the candidate pop from a stack of 100+ applicants.
-- **🎯 Curated Interview Screening Questions:** 4–5 rigorous technical and behavioral questions tailored to the candidate's specific background vs the role, complete with:
-  - *Interviewer's Hidden Intent* (what they are really assessing).
-  - *Recommended Answer Focus* (how the candidate should frame their response).
-- **Interviewer Watchouts & Probing Areas:** Proactively highlights potential gaps or ambiguities for interview preparation.
-
-### 3. 📑 Multi-Resume Batch Comparison & Benchmarking
-- Upload multiple candidate PDF resumes simultaneously.
-- Ranks candidate resumes on a live **ATS Match Leaderboard** against the target job posting.
-- Select and tailor any candidate resume with a single click.
-
-### 4. 📄 Eye-Catching STAR-Method Markdown Tailoring
-- Generates resumes in clean, professional **GitHub-flavored Markdown**.
-- Experience and project bullet points strictly structured with the **STAR Method** (**Situation/Task ➔ Action Verb ➔ Measurable Result**).
-- Applies bold visual anchors to key technologies and performance metrics for maximum human readability.
-- Multi-format export: **💾 Download Resume (.md)** and **💾 Download Plain Text (.txt)**.
-
-### 5. 🦜 Stateful LangGraph Pipeline with Persistent Checkpoints
-- Multi-node state machine orchestrated via **LangGraph**.
-- State persistence powered by **`SqliteSaver`** (`data/checkpoints.db`) with WAL journal mode.
-- **Human-in-the-Loop (HITL) Interrupt Gate:** Pauses execution before finalization, allowing human review, instant approval, or agentic re-prompting with feedback on rejection.
-
-### 6. ⚡ Groq Llama 3.3 70B with Guaranteed JSON Schema
-- Native structured output (`response_format={"type": "json_object"}`) validated against **Pydantic v2** models.
-- Eliminates fragile delimiter splitting (`===RESUME===`) and avoids `IndexError` failure classes entirely.
-
----
-
-## 🏗️ Architecture & Workflow
+## Architecture
 
 ```mermaid
 flowchart TD
-    Start([🚀 Start Run]) --> Node1[📄 1. parse_resume<br/>Extract text from PDF]
-    Node1 -->|Success| Node2[🌐 2. scrape_job<br/>Scrape target job description]
-    Node1 -->|Error| ErrorNode[⚠️ handle_error]
-    
-    Node2 -->|Success| Node3[📊 3. analyze_gaps<br/>Skill Gaps & Baseline ATS Score]
+    Start([Start]) --> Node1[1. parse_resume]
+    Node1 -->|Success| Node2[2. scrape_job]
+    Node1 -->|Error| ErrorNode[handle_error]
+    Node2 -->|Success| Node3[3. analyze_gaps]
     Node2 -->|Error| ErrorNode
-    
-    Node3 --> Node4[✍️ 4. generate_outputs<br/>STAR Markdown Resume, ATS Score & Interviewer Review]
-    Node4 -->|Success| HITL[🛡️ 5. human_approval<br/>LangGraph Interrupt Gate]
+    Node3 --> Node4[4. generate_outputs]
+    Node4 -->|Success| HITL[5. human_approval Interrupt]
     Node4 -->|Error| ErrorNode
-    
-    HITL -->|👍 Approved| EndApproved([🎉 Application Finalized & Exportable])
-    HITL -->|🔄 Rejected with Feedback| Node4
-    HITL -->|❌ Rejected / Cancelled| EndCancelled([🛑 Cancelled])
+    HITL -->|Approved| EndApproved([Completed])
+    HITL -->|Rejected with Feedback| Node4
+    HITL -->|Rejected without Feedback| EndCancelled([Ended])
     ErrorNode --> EndError([Terminated])
 ```
 
----
-
-## 📂 Project Structure
+## Project Structure
 
 ```
 ai-resume-agent/
-├── ats_checker.py          # 📊 Deterministic + semantic ATS scoring engine (0-100 score)
-├── interviewer.py          # 💼 Professional Interviewer Persona (6-sec scan & interview questions)
-├── resume_parser.py        # 📄 PDF extraction with PyPDF (supports file path & raw bytes)
-├── job_scraper.py          # 🌐 Job posting scraper with BeautifulSoup & realistic browser headers
-├── reasoning.py            # 🔍 Recruiter-level skill-gap & competency analysis
-├── generator.py            # ✍️ STAR-method Markdown resume & outreach generator (Groq JSON mode)
-├── agent_state.py          # 🧠 LangGraph AgentState TypedDict definition
-├── graph.py                # 🦜 LangGraph state machine with SqliteSaver checkpointer & HITL
-├── api.py                  # 🚀 FastAPI backend endpoints (/api/analyze, /api/approval, /api/ats-check)
-├── app.py                  # 💻 Modern Streamlit frontend UI with ATS Gauge & Interviewer Studio
-├── run_app.py              # ⚡ Unified dual-server launcher (FastAPI :8000 & Streamlit :8501)
-├── test_app.py             # 🧪 Unit test suite covering all modules & endpoints
-├── test_e2e_ats.py         # 🔬 End-to-end test script for ATS scoring & Interviewer persona
-├── data/                   # 💾 SQLite database directory (checkpoints.db & history.db)
-├── Dockerfile              # 🐳 Production-ready container specification
-├── requirements.txt        # 📦 Python dependency specifications
-└── README.md               # 📖 Repository documentation
+├── agent_state.py          # TypedDict state definition for LangGraph
+├── api.py                  # FastAPI endpoints and SQLite run history
+├── app.py                  # Streamlit web frontend
+├── ats_checker.py          # Deterministic 0-100 ATS scorer
+├── generator.py            # Structured JSON resume/outreach generator
+├── graph.py                # LangGraph workflow and SqliteSaver checkpointer
+├── interviewer.py          # Hiring-manager review and screening questions
+├── job_scraper.py          # BeautifulSoup HTML job posting scraper
+├── reasoning.py            # Skill-gap analysis prompt
+├── resume_parser.py        # PyPDF text extraction (file path or bytes)
+├── run_app.py              # Dual-server launcher (FastAPI :8000, Streamlit :8501)
+├── test_app.py             # Unit tests (8 tests)
+├── test_e2e_ats.py         # End-to-end sample verification script
+├── evaluation/             # Evaluation dataset, checkpoint tests, and raw results
+├── .env.example            # Example environment configuration
+├── Dockerfile              # Container build definition
+├── LICENSE                 # MIT License
+└── requirements.txt        # Python dependencies
 ```
 
----
+## Setup and Local Run
 
-## 💬 Senior Engineer Architectural Talking Points
+### Prerequisites
+- Python 3.10+ (evaluated on Python 3.13.5)
+- A Groq API key (`GROQ_API_KEY`)
 
-### 1. Why Deterministic + Semantic ATS Scoring?
-> **Design Rationale:** Most commercial ATS platforms (Workday, Taleo, Greenhouse) rely on regex pattern matching and token indexing. Our ATS engine implements exact token and phrase boundary matching for keywords and quantifiable metrics, coupled with LLM semantic evaluation. This provides instant, objective grading alongside actionable recruiter feedback.
-
-### 2. Why No RAG or Vector Database?
-> **Design Rationale:** Each workflow execution processes exactly one candidate resume and one job description (~2,000–4,000 tokens combined). Both documents fit well within Llama 3.3's 128k context window. Introducing vector chunking, embedding generation, and vector retrieval would add unnecessary latency, operational costs, and retrieval error modes without any architectural benefit.
-
-### 3. Why Human-In-The-Loop (HITL)?
-> **Design Rationale:** Resumes represent legal identity and career credibility. An autonomous agent should never finalize or distribute unverified career claims. The LangGraph interrupt gate enforces human review while enabling a closed-loop iterative revision cycle when the candidate provides refinement feedback.
-
-### 4. Why Native JSON Mode + Pydantic Over String Markers?
-> **Design Rationale:** Traditional delimiter splitting (`===RESUME===`, `### OUTREACH ###`) is vulnerable to formatting deviations, LLM creativity, and `IndexError` runtime crashes. By enforcing Groq's native `response_format={"type": "json_object"}` and parsing directly into Pydantic models, we achieve guaranteed schema compliance and type safety.
-
----
-
-## 🚀 Quickstart & Local Setup
-
-### 1. Prerequisites
-- Python 3.10 or higher
-- A free [Groq API Key](https://console.groq.com/keys)
-
-### 2. Clone and Setup Environment
+### Installation
 
 ```bash
-# Clone the repository
 git clone https://github.com/Asifkarim683/ai-resume-agent.git
 cd ai-resume-agent
-
-# Create virtual environment
 python -m venv venv
-
-# Activate virtual environment
-# Windows (PowerShell):
+# Windows PowerShell:
 .\venv\Scripts\Activate.ps1
-# Windows (Command Prompt):
-.\venv\Scripts\activate.bat
-# Linux / macOS:
-source venv/bin/activate
-
-# Install dependencies
+# Linux/macOS:
+# source venv/bin/activate
 pip install -r requirements.txt
 ```
 
-### 3. Configure Environment Variables
-Create a `.env` file in the root directory:
+### Configuration
+
+Copy `.env.example` to `.env` and set your key:
 
 ```env
-GROQ_API_KEY=gsk_your_groq_api_key_here
+GROQ_API_KEY=your_groq_api_key_here
 GROQ_MODEL=openai/gpt-oss-120b
 API_BASE_URL=http://localhost:8000
 ```
 
-*(Supported Groq models: `openai/gpt-oss-120b`, `llama-3.3-70b-versatile`, `qwen/qwen3.6-27b`)*
+Note: The code defaults to `openai/gpt-oss-120b` when `GROQ_MODEL` is unset. Previous documentation referenced `llama-3.3-70b-versatile`; as verified on 2026-12-15, Groq returns HTTP `404 model_not_found` for `llama-3.3-70b-versatile`. Active Groq models tested include `openai/gpt-oss-120b`, `openai/gpt-oss-20b`, and `qwen/qwen3.8-27b`.
 
-### 4. Launch the Application
+### Launch
 
 ```bash
 python run_app.py
 ```
 
-- 🌐 **Streamlit Web Studio:** [http://localhost:8501](http://localhost:8501)
-- 📚 **FastAPI Interactive Swagger Docs:** [http://localhost:8000/docs](http://localhost:8000/docs)
+- Streamlit UI: `http://localhost:8501`
+- FastAPI Swagger docs: `http://localhost:8000/docs`
 
----
-
-## 🧪 Running Automated Tests
+### Unit and Sample Tests
 
 ```bash
-# Run unit tests
 python test_app.py
-
-# Run live end-to-end ATS and Interviewer persona verification
 python test_e2e_ats.py
 ```
 
----
-
-## 📡 API Endpoints Overview
+## API Endpoints
 
 | Method | Endpoint | Description |
 |---|---|---|
-| `GET` | `/api/health` | System health check and Groq API configuration status |
-| `POST` | `/api/analyze` | Scrapes job, calculates baseline ATS score, tailors resume, and pauses at HITL gate |
-| `POST` | `/api/approval` | Resumes LangGraph workflow with approval or feedback refinement |
-| `POST` | `/api/ats-check` | Standalone endpoint to compute 0–100% ATS score for any resume & job |
-| `POST` | `/api/interviewer-review` | Standalone endpoint to generate hiring manager 6-sec scan and interview questions |
-| `GET` | `/api/state/{thread_id}` | Retrieves snapshot state for an active session thread |
-| `GET` | `/api/history` | Fetches recent application run history from SQLite database |
+| `GET` | `/api/health` | Service health check and Groq configuration flag |
+| `POST` | `/api/analyze` | Parses resume, scrapes job URL, runs workflow to HITL interrupt |
+| `POST` | `/api/approval` | Resumes interrupted thread with approval or revision feedback |
+| `POST` | `/api/ats-check` | Computes standalone ATS score for a resume and job description |
+| `POST` | `/api/interviewer-review` | Runs standalone `evaluate_as_interviewer` |
+| `GET` | `/api/state/{thread_id}` | Reads current LangGraph state snapshot |
+| `GET` | `/api/history` | Lists up to 50 recent runs from `data/history.db` |
 
----
-
-## 🐳 Docker Deployment
-
-### Local Docker Run:
+## Docker
 
 ```bash
-# Build Docker image
 docker build -t ai-resume-agent .
-
-# Run container with environment file
 docker run -p 8501:8501 -p 8000:8000 --env-file .env ai-resume-agent
 ```
 
-### Cloud Deployment (Render / Railway / Fly.io):
-1. Push your repository to GitHub.
-2. In **Render** or **Railway**, create a new **Web Service** pointing to your repository.
-3. Choose **Docker** as the runtime environment.
-4. Set `GROQ_API_KEY` in the service's Environment Variables.
-5. Deploy!
+Note: Docker build and container execution were not verified in the 2026-12-15 evaluation because Docker CLI / Docker Desktop is not installed on the evaluation host.
 
 ---
 
-## 📜 License
+## Results
 
-Distributed under the **MIT License**. See `LICENSE` for more information.
+All metrics below were collected on 2026-12-15 on Windows 11 (12th Gen Intel Core i5-12450H, 12 logical CPUs, 16 GB RAM, Python 3.13.5, `langgraph==1.2.9`, `pydantic==2.13.4`, `groq==1.6.0`) against baseline commit `e9003f0dff6b3f96e9ffaf07053855dbd0bb727a`. Temperatures were fixed (`analyze_gaps=0.2`, `generate_outputs=0.3`, `interviewer=0.3`) with `seed=42`.
 
----
+| Metric | Value | Sample Size | Date and Commit | Source File |
+|---|---|---|---|---|
+| Unit test suite (`test_app.py`) | 8 / 8 passed (0.125s local; 0.127s clean clone) | 8 tests | 2026-12-15 (`e9003f0`) | [unit_tests_output.txt](evaluation/results/unit_tests_output.txt) |
+| Checkpoint pause / SQLite reload / feedback loop / approve | 4 / 4 steps passed (`live` on `qwen/qwen3.8-27b`; `mock` 0-call) | 1 thread each | 2026-12-15 (`e9003f0`) | [checkpoint_live.json](evaluation/results/checkpoint_live.json) |
+| `parse_resume` schema-valid rate (`openai/gpt-oss-120b`) | 100.0% (30/30) | N=30 runs | 2026-12-15 (`e9003f0`) | [live_gpt_oss_120b_n30_r1_detailed.json](evaluation/results/live_gpt_oss_120b_n30_r1_detailed.json) |
+| `analyze_gaps` schema-valid rate (`openai/gpt-oss-120b`) | 100.0% (30/30) | N=30 runs | 2026-12-15 (`e9003f0`) | [live_gpt_oss_120b_n30_r1_detailed.json](evaluation/results/live_gpt_oss_120b_n30_r1_detailed.json) |
+| `generate_outputs` (`TailoredOutput`) schema-valid rate (`openai/gpt-oss-120b`) | 93.33% (28/30; 2 Groq 429 rate-limit failures) | N=30 runs | 2026-12-15 (`e9003f0`) | [live_gpt_oss_120b_n30_r1_detailed.json](evaluation/results/live_gpt_oss_120b_n30_r1_detailed.json) |
+| `interviewer` (`InterviewerAssessment`) schema-valid rate (`openai/gpt-oss-120b`, unmasked) | 7.14% (2/28; 26 `ValidationError`s) | N=28 calls | 2026-12-15 (`e9003f0`) | [live_gpt_oss_120b_n30_r1_detailed.json](evaluation/results/live_gpt_oss_120b_n30_r1_detailed.json) |
+| End-to-end 4-node pass rate without silent fallback (`openai/gpt-oss-120b`) | 6.67% (2/30; 93.33% failure rate) | N=30 runs | 2026-12-15 (`e9003f0`) | [live_gpt_oss_120b_n30_r1_detailed.json](evaluation/results/live_gpt_oss_120b_n30_r1_detailed.json) |
+| `generate_outputs` schema-valid rate (`openai/gpt-oss-20b` / `qwen/qwen3.8-27b`) | 54.55% (12/22) / 87.50% (14/16) | N=22 / N=16 | 2026-12-15 (`e9003f0`) | [live_gpt_oss_20b_n10_r3_detailed.json](evaluation/results/live_gpt_oss_20b_n10_r3_detailed.json) |
+| ATS overall score (before -> after, `openai/gpt-oss-120b`) | 60.0 (48-76) -> 74.04 (63-88), mean +14.04 | N=28 valid rewrites | 2026-12-15 (`e9003f0`) | [live_gpt_oss_120b_n30_r1_detailed.json](evaluation/results/live_gpt_oss_120b_n30_r1_detailed.json) |
+| JD keyword coverage (before -> after, `openai/gpt-oss-120b`) | 67.86% -> 82.50% (+14.64 pp, range -10 to +40 pp) | N=28 valid rewrites | 2026-12-15 (`e9003f0`) | [live_gpt_oss_120b_n30_r1_detailed.json](evaluation/results/live_gpt_oss_120b_n30_r1_detailed.json) |
+| Repeat variance across 3 repeats at fixed temp (`qwen/qwen3.8-27b`) | ATS score mean range 5.2 pts (max 16); keyword cov mean range 12.0 pp | N=5 pairs (>=2 valid repeats) | 2026-12-15 (`e9003f0`) | [live_qwen3_8_27b_n6_r3_detailed.json](evaluation/results/live_qwen3_8_27b_n6_r3_detailed.json) |
+| Automated omitted-JD-skill insertion rate (`openai/gpt-oss-120b`) | 85.71% (24/28 runs added absent JD skills) | N=28 valid rewrites | 2026-12-15 (`e9003f0`) | [live_gpt_oss_120b_n30_r1_detailed.json](evaluation/results/live_gpt_oss_120b_n30_r1_detailed.json) |
+| Manual fabricated-claim rate (`openai/gpt-oss-120b`) | 100.0% (12/12: 12 SKILL, 11 METRIC, 12 DUTY, 8 CRED) | N=12 stratified sample | 2026-12-15 (`e9003f0`) | [manual_fabrication_audit.json](evaluation/results/manual_fabrication_audit.json) |
+| Latency excluding rate-limit pacing (`openai/gpt-oss-120b`, 3 LLM calls) | p50: 9.22 s, p95: 11.15 s, mean: 9.53 s (7.73-17.70 s) | N=28 3-call runs | 2026-12-15 (`e9003f0`) | [live_gpt_oss_120b_n30_r1_detailed.json](evaluation/results/live_gpt_oss_120b_n30_r1_detailed.json) |
+| Tokens and approx. cost per run (`openai/gpt-oss-120b`) | 7,000.96 tokens (3,212.64 in / 3,788.32 out); ~$0.00375 on-demand ($0.00 Free Tier) | N=28 3-call runs | 2026-12-15 (`e9003f0`) | [live_gpt_oss_120b_n30_r1_detailed.json](evaluation/results/live_gpt_oss_120b_n30_r1_detailed.json) |
+| API retry rate (`openai/gpt-oss-120b`) | 7.37% per call (7 retries / 95 calls; 0.2333 / run) | N=30 runs | 2026-12-15 (`e9003f0`) | [live_gpt_oss_120b_n30_r1_detailed.json](evaluation/results/live_gpt_oss_120b_n30_r1_detailed.json) |
 
-<div align="center">
-Built with ❤️ by <b>Asif Karim</b> • Powered by <b>LangGraph</b>, <b>Groq</b>, <b>FastAPI</b> & <b>Streamlit</b>
-</div>
+### Reproduce Evaluation
+
+```bash
+# 1. Zero-cost offline mocked baseline (0 API calls; labeled MOCKED)
+python evaluation/run_eval.py --mode mock --pairs 30 --repeats 3 --seed 42
+python evaluation/test_checkpoints.py --mode mock
+
+# 2. Live Groq evaluation (requires GROQ_API_KEY; ~90 calls for N=30, r=1)
+# Note: Free-tier Groq accounts cap at 100 RPD and 8,000 TPM per model;
+# running N=30 x 3 repeats (270 calls) on one model requires a paid Dev Tier key.
+python evaluation/run_eval.py --mode live --model openai/gpt-oss-120b --pairs 30 --repeats 1 --seed 42
+python evaluation/run_eval.py --mode live --model qwen/qwen3.8-27b --pairs 6 --repeats 3 --seed 42
+python evaluation/test_checkpoints.py --mode live
+```
+
+### Test Data
+
+`evaluation/dataset_30.json` contains **30 synthetic, anonymized resume and job description pairs** (`seed=42`, generated by `evaluation/dataset.py`) across 6 role families (5 pairs each): `python_backend`, `fullstack_js`, `ai_ml_engineer`, `java_spring`, `data_analyst`, and `devops_cloud`. Each synthetic resume uses fictional names/employers and intentionally omits 1-5 of the 10 target job keywords so baseline-vs-rewritten keyword coverage and omitted-skill fabrication can be measured without real personal data.
+
+### Limitations
+
+1. **Interviewer Node Schema Bug (`interviewer.py` / `graph.py`)**: `interviewer.py` omits the nested `InterviewQuestion` JSON field names (`intent`, `recommended_focus`) from its prompt, causing `InterviewerAssessment` Pydantic validation to fail on 26/28 calls (`openai/gpt-oss-120b`) and 100% of calls on `openai/gpt-oss-20b` and `qwen/qwen3.8-27b`. `graph.py` wraps this call in a `try/except` fallback returning hardcoded placeholder text, hiding the validation failure from end users.
+2. **High Hallucination / Fabrication Rate in Rewrites**: Despite an explicit prompt rule against fabrication, asking `generator.py` to make every bullet quantifiable with bold percentages causes the model to invent unverified metrics (e.g., 99.8% uptime, 85-100% test coverage), add omitted skills (`85.71%` automated rate), invent phone numbers/Coursera/AWS certifications, and relocate academic projects into internship experience (`12/12` manually audited resumes). Human review at the HITL gate is therefore strictly necessary.
+3. **Groq Model Availability and Free-Tier Quotas**: `llama-3.3-70b-versatile` returns `404 model_not_found`. Active free-tier models impose strict rate limits (`100` RPD and `8,000` TPM on `openai/gpt-oss-120b`; `200,000` TPD on `openai/gpt-oss-20b`; `1,000` OTPM on `qwen/qwen3.8-27b`), preventing `N=30 x 3` repeats (270 calls) on a single free-tier model in one day. `openai/gpt-oss-20b` also failed `7/22` `generate_outputs` calls with `400 json_validate_failed` due to reasoning token exhaustion.
+4. **Mock Interview Scope**: `interviewer.py` outputs a static JSON list of screening questions rather than conducting a multi-turn interactive mock interview.
+5. **External URL Fragility and Docker Unverified**: Hardcoded external job URLs (such as Python.org `#8126` and `#8125`) expire over time (`404 Not Found`), and `docker build`/`docker run` was not executed because Docker is not installed on the evaluation host.
+
+## License
+
+MIT License. See [LICENSE](LICENSE).

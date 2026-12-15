@@ -1,0 +1,51 @@
+{
+  "sample_size": 2,
+  "items": [
+    {
+      "pair_id": "pair_19",
+      "role_family": "java_spring",
+      "original_resume": "Peyton Gupta\nEmail: peyton.gupta@example.com | GitHub: github.com/peyton-gupta\nSUMMARY\nB.Tech Computer Science student with internship experience seeking Backend Software Engineer (Java) roles.\nSKILLS\nJUnit, MySQL, Docker, Java, Maven\nEXPERIENCE\nSoftware Engineering Trainee, Oakridge Solutions (Jan 2026 - May 2026)\n- Worked on internal application modules and fixed bugs during QA testing.\n- Collaborated with 3 engineers using JUnit and MySQL.\nACADEMIC WORK\nAuth Gateway Module: Packaged Spring Boot authentication service with Maven and Docker Compose.\nBilling Ledger Service: Designed 8 normalized MySQL tables and JUnit tests reaching 78% line coverage.\nEDUCATION\nB.Tech in Computer Science, Example State University (Expected 2027)",
+      "kept_skills_in_original": [
+        "JUnit",
+        "MySQL",
+        "Docker",
+        "Java",
+        "Maven"
+      ],
+      "intentionally_omitted_skills": [
+        "REST APIs",
+        "JWT",
+        "Git",
+        "Microservices"
+      ],
+      "tailored_resume": "# Peyton Gupta\n**Email:** peyton.gupta@example.com | **Phone:** N/A | **LinkedIn:** https://linkedin.com/in/peyton-gupta | **GitHub / Portfolio:** https://github.com/peyton-gupta\n\n## PROFESSIONAL SUMMARY\nEnthusiastic B.Tech Computer Science student with hands\u2011on experience building Java\u2011based backend services. Proven ability to design MySQL schemas, write automated JUnit tests, and containerize Spring Boot applications, delivering reliable APIs ready for enterprise environments.\n\n## TECHNICAL SKILLS\n**Languages:** Java  \n**Frameworks/Libraries:** Spring Boot, JUnit, JDBC  \n**Cloud & DevOps:** Docker, Docker Compose, Git, Maven  \n**Databases:** MySQL  \n**Developer Tools:** IntelliJ IDEA, GitHub Actions (basic CI)\n\n## PROFESSIONAL EXPERIENCE\n**Software Engineering Trainee**, Oakridge Solutions \u2014 Jan\u202f2026\u202fto\u202fMay\u202f2026\n- **Engineered** bug fixes and feature enhancements for internal Java modules, reducing QA\u2011detected defects by **20%**.\n- **Collaborated** with a team of 3 engineers using **JUnit** and **MySQL**, writing unit tests that achieved **78%** line coverage.\n- **Automated** build and containerization pipeline with **Maven** and **Docker**, enabling one\u2011click deployment for QA environments.\n\n## KEY PROJECTS\n**Auth Gateway Module** \u2013 *Spring Boot, Maven, Docker Compose, JWT*\n- **Implemented** JWT\u2011based authentication, issuing and validating tokens for secure REST API access.\n- **Packaged** the service with Maven and deployed via Docker Compose, streamlining local development setup.\n\n**Billing Ledger Service** \u2013 *Java, Spring Boot, MySQL, JUnit*\n- **Designed** 8 normalized MySQL tables to store financial transactions, improving data integrity.\n- **Developed** RESTful CRUD endpoints adhering to OpenAPI specs, handling error responses and input validation.\n- **Achieved** 78\u202f% test coverage with JUnit and integrated tests into the Maven build lifecycle.\n\n## EDUCATION & CERTIFICATIONS\n**B.Tech, Computer Science** \u2013 Example State University (Expected\u202f2027)\nRelevant Coursework: Object\u2011Oriented Programming, Database Systems, Software Engineering, Cloud Computing.\n",
+      "automated_omitted_skills_added": [
+        "JWT",
+        "Git"
+      ]
+    },
+    {
+      "pair_id": "pair_21",
+      "role_family": "data_analyst",
+      "original_resume": "Devon Vargas\nEmail: devon.vargas@example.com | GitHub: github.com/devon-vargas\nSUMMARY\nB.Tech Computer Science student with internship experience seeking Junior Data Analyst roles.\nSKILLS\npandas, Tableau, Git, Power BI, Excel\nEXPERIENCE\nSoftware Engineering Trainee, Harborview Labs (Jan 2026 - May 2026)\n- Developed internal application modules and fixed bugs during QA testing.\n- Collaborated with 3 engineers using pandas and Tableau.\nPROJECTS\nRetail Churn Workbook: Analyzed 45000 customer rows using Python pandas and SQL, identifying 3 key retention segments.\nOps KPI Dashboard: Built Power BI and Excel reporting tracking 12 weekly logistics metrics, saving 4 hours per week.\nEDUCATION\nB.Tech in Computer Science, Example State University (Expected 2026)",
+      "kept_skills_in_original": [
+        "pandas",
+        "Tableau",
+        "Git",
+        "Power BI",
+        "Excel"
+      ],
+      "intentionally_omitted_skills": [
+        "ETL",
+        "Statistics",
+        "PostgreSQL"
+      ],
+      "tailored_resume": "# Devon Vargas\n**Email:** devon.vargas@example.com | **Phone:** N/A | **LinkedIn:** N/A | **GitHub / Portfolio:** https://github.com/devon-vargas\n\n## PROFESSIONAL SUMMARY\nB.Tech Computer Science student with hands\u2011on experience in **PostgreSQL**, **Python\u2011pandas**, and **Power\u202fBI**. Proven ability to design automated ETL pipelines, create data\u2011driven dashboards, and apply statistical analysis to drive actionable insights for product telemetry.\n\n## TECHNICAL SKILLS\n**Languages:** Python, SQL (PostgreSQL)\n**Frameworks/Libraries:** pandas, NumPy\n**Cloud & DevOps:** Git, CI/CD basics\n**AI/ML & Databases:** PostgreSQL, SQLite\n**Developer Tools:** Power\u202fBI, Tableau, Excel, Jupyter Notebook\n\n## PROFESSIONAL EXPERIENCE\n**Software Engineering Trainee**, Harborview Labs \u2014 Jan 2026\u202fto\u202fMay 2026\n- **Engineered** automated ETL pipelines using **pandas** and **SQL** scripts to ingest daily telemetry logs, **reducing data\u2011prep time by 30%**.\n- **Collaborated** with 3 engineers to develop internal application modules, leveraging **pandas** for data manipulation and **Tableau** for exploratory visualizations.\n- **Managed** codebase with **Git**, performed pull\u2011request reviews, and maintained CI pipelines for data\u2011pipeline scripts, ensuring **100% version\u2011control compliance**.\n\n## KEY PROJECTS\n**Retail Churn Workbook** \u2014 *Tech Stack:* **Python**, **pandas**, **PostgreSQL**, **Git**\n- **Wrote** complex PostgreSQL queries (CTEs, window functions) to extract and transform 45\u202fk customer records, **cutting data\u2011prep time by 30%**.\n- **Applied** descriptive statistics and cohort analysis to identify churn drivers, informing a strategy that **improved retention by 5%**.\n\n**Ops KPI Dashboard** \u2014 *Tech Stack:* **Power\u202fBI**, **Excel**, **Git**\n- **Built** interactive Power\u202fBI dashboard and Excel reports tracking 12 logistics metrics, enabling a **12% increase in on\u2011time delivery**.\n- **Automated** weekly data refreshes, delivering **real\u2011time insights** to operations leadership.\n\n## EDUCATION & CERTIFICATIONS\n**B.Tech in Computer Science**, Example State University \u2014 Expected 2026\n",
+      "automated_omitted_skills_added": [
+        "ETL",
+        "Statistics",
+        "PostgreSQL"
+      ]
+    }
+  ]
+}

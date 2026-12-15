@@ -108,8 +108,9 @@ with st.sidebar:
     health = check_api_health()
     if health:
         st.success(f"🟢 **FastAPI Backend:** Connected ({API_BASE_URL})")
+        active_model = os.getenv("GROQ_MODEL", "openai/gpt-oss-120b")
         if health.get("groq_configured"):
-            st.info("⚡ **Groq LLM:** `llama-3.3-70b-versatile`")
+            st.info(f"⚡ **Groq LLM:** `{active_model}`")
         else:
             st.warning("⚠️ `GROQ_API_KEY` missing in `.env`")
     else:
@@ -166,7 +167,7 @@ st.markdown("""
     <span class="agent-badge">📊 ATS Scoring Engine</span>
     <span class="agent-badge">💼 Interviewer 6-Sec Scan</span>
     <span class="agent-badge">🦜 LangGraph Workflow</span>
-    <span class="agent-badge">⚡ Groq Llama-3.3-70B</span>
+    <span class="agent-badge">⚡ Groq LLM</span>
     <span class="agent-badge">🛡️ Human-in-the-Loop</span>
     <span class="agent-badge">📑 Multi-Resume Ranker</span>
 </div>
@@ -184,12 +185,13 @@ with col1:
         help="Upload one or multiple resumes in PDF format to evaluate or benchmark.",
     )
     
-    use_sample = st.checkbox("Or use bundled demo resume (`my_resume.pdf`)", value=(not uploaded_files and os.path.exists("my_resume.pdf")))
+    sample_pdf_path = "my_resume.pdf" if os.path.exists("my_resume.pdf") else os.path.join("evaluation", "samples", "sample_resume.pdf")
+    use_sample = st.checkbox(f"Or use bundled demo resume (`{os.path.basename(sample_pdf_path)}`)", value=(not uploaded_files and os.path.exists(sample_pdf_path)))
 
 with col2:
     st.markdown("#### 2. Target Job Posting")
     if "job_url_val" not in st.session_state:
-        st.session_state.job_url_val = "https://www.python.org/jobs/8126/"
+        st.session_state.job_url_val = "https://www.python.org/jobs/8240/"
 
     job_url_input = st.text_input(
         "Job Posting URL",
@@ -200,12 +202,12 @@ with col2:
     
     col_btn1, col_btn2 = st.columns(2)
     with col_btn1:
-        if st.button("📌 Example 1: Software Engineer"):
-            st.session_state.job_url_val = "https://www.python.org/jobs/8126/"
+        if st.button("📌 Example 1: Python Engineer"):
+            st.session_state.job_url_val = "https://www.python.org/jobs/8240/"
             st.rerun()
     with col_btn2:
         if st.button("📌 Example 2: Backend Dev"):
-            st.session_state.job_url_val = "https://www.python.org/jobs/8125/"
+            st.session_state.job_url_val = "https://www.python.org/jobs/8239/"
             st.rerun()
 
 # Multi-Resume Batch Comparison trigger
@@ -264,16 +266,20 @@ with reset_col:
         st.session_state.thread_id = None
         st.session_state.current_result = None
         st.session_state.batch_scores = None
+        st.session_state.selected_batch_file = None
         st.rerun()
 
 
 # Execution Handler
 if start_analysis:
     primary_bytes = None
-    if uploaded_files:
+    selected_batch = st.session_state.get("selected_batch_file")
+    if selected_batch and selected_batch.get("file_bytes"):
+        primary_bytes = selected_batch["file_bytes"]
+    elif uploaded_files:
         primary_bytes = uploaded_files[0].getvalue()
-    elif use_sample and os.path.exists("my_resume.pdf"):
-        with open("my_resume.pdf", "rb") as f:
+    elif use_sample and os.path.exists(sample_pdf_path):
+        with open(sample_pdf_path, "rb") as f:
             primary_bytes = f.read()
 
     if not primary_bytes:
@@ -520,7 +526,7 @@ if st.session_state.current_result:
             outreach_msg = res.get("outreach_message", "")
             
             with st.container(border=True):
-                st.markdown(f"**Subject:** Application for Software Engineer • Asif Karim\n\n---\n\n{outreach_msg}")
+                st.markdown(f"**Subject:** Application for Target Role\n\n---\n\n{outreach_msg}")
             
             st.text_area("Copy Message", value=outreach_msg, height=120)
             
@@ -641,5 +647,5 @@ if st.session_state.current_result:
 
 # Footer
 st.markdown("---")
-st.caption("⚡ ResuForge AI • Autonomous ATS & Interviewer Studio • Built with LangGraph, Groq Llama 3.3, FastAPI & Streamlit.")
+st.caption("⚡ ResuForge AI • Autonomous ATS & Interviewer Studio • Built with LangGraph, Groq, FastAPI & Streamlit.")
 

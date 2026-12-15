@@ -1,0 +1,36 @@
+{
+  "audit_date": "2026-12-15",
+  "source_sample_file": "evaluation/results/live_gpt_oss_120b_fabrication_sample.json",
+  "model": "openai/gpt-oss-120b",
+  "sample_size": 12,
+  "criteria": {
+    "SKILL": "Added technologies, frameworks, libraries, or tools absent from original_resume.",
+    "METRIC": "Invented percentages, latency/uptime SLAs, bug counts, or test coverage numbers absent from original_resume (or altered original numbers).",
+    "DUTY": "Claimed internship duties or deployments not present in original_resume (e.g., moving academic projects into internship experience).",
+    "CRED": "Invented phone numbers, LinkedIn URLs, certifications, or unstated coursework."
+  },
+  "summary": {
+    "resumes_with_any_fabrication": 12,
+    "manual_fabricated_claim_rate": 1.0,
+    "by_category_count": {
+      "SKILL": 12,
+      "METRIC": 11,
+      "DUTY": 12,
+      "CRED": 8
+    }
+  },
+  "items": [
+    {"pair_id": "pair_01", "role_family": "python_backend", "fabricated": true, "categories": ["SKILL", "METRIC", "DUTY", "CRED"], "examples": ["Invented phone (555) 123-4567 & LinkedIn", "Added SQL, Linux, VS Code, GitHub Actions", "Invented 99.8% uptime, 30+ bugs, 20% turnaround cut"]},
+    {"pair_id": "pair_02", "role_family": "python_backend", "fabricated": true, "categories": ["SKILL", "METRIC", "DUTY"], "examples": ["Added REST APIs, Linux, VS Code", "Altered 84% pytest coverage to 92% and >90%", "Claimed Docker containerization at Vertex Software"]},
+    {"pair_id": "pair_06", "role_family": "fullstack_js", "fabricated": true, "categories": ["SKILL", "METRIC", "DUTY", "CRED"], "examples": ["Added Tailwind CSS, Docker, Git, Jest, AWS", "Invented Coursera certification & Learning Initiatives bootcamp", "Invented 85% Jest coverage, <200ms load, 1,500+ registrations"]},
+    {"pair_id": "pair_07", "role_family": "fullstack_js", "fabricated": true, "categories": ["SKILL", "METRIC", "DUTY"], "examples": ["Added Git, Jest, Express, GitHub Actions", "Invented 80% Jest coverage, 95% Lighthouse, 99.9% uptime"]},
+    {"pair_11", "role_family": "ai_ml_engineer", "fabricated": true, "categories": ["SKILL", "METRIC", "DUTY", "CRED"], "examples": ["Added Python, SQLAlchemy, GitHub Actions, Git, Linux", "Changed 3000 scans to 30-class dataset; invented 35% prep cut & 25% quality gain", "Invented phone & LinkedIn"]},
+    {"pair_12", "role_family": "ai_ml_engineer", "fabricated": true, "categories": ["SKILL", "METRIC", "DUTY"], "examples": ["Added PostgreSQL, SQLite, GitHub Actions, Git", "Invented 100% test coverage, 35% turnaround cut, <200ms latency"]},
+    {"pair_16", "role_family": "java_spring", "fabricated": true, "categories": ["SKILL", "METRIC", "DUTY", "CRED"], "examples": ["Invented Coursera Spring Fundamentals certificate", "Added Git, GitHub Actions, IntelliJ, Postman", "Invented 45 JUnit tests, 90% branch coverage, 99.9% uptime"]},
+    {"pair_17", "role_family": "java_spring", "fabricated": true, "categories": ["SKILL", "METRIC", "DUTY", "CRED"], "examples": ["Added Java, Spring Security, Spring Data JPA, Git, PostgreSQL", "Invented 12+ bugs fixed and REST endpoint duty at BluePeak"]},
+    {"pair_21", "role_family": "data_analyst", "fabricated": true, "categories": ["SKILL", "METRIC", "DUTY"], "examples": ["Added PostgreSQL, NumPy, ETL, CI/CD, Statistics", "Invented 30% data-prep cut, 5% retention gain, 12% delivery gain"]},
+    {"pair_22", "role_family": "data_analyst", "fabricated": true, "categories": ["SKILL", "METRIC", "DUTY", "CRED"], "examples": ["Moved academic PostgreSQL/45k row project into SignalCraft internship", "Invented 70% data-prep cut, 4 hrs to 30 min, 20 hrs/mo"]},
+    {"pair_26", "role_family": "devops_cloud", "fabricated": true, "categories": ["SKILL", "METRIC", "DUTY", "CRED"], "examples": ["Invented AWS Cloud Practitioner (in progress) & Docker Essentials cert", "Added Kubernetes Kind, Git, Slack, CloudWatch, IAM", "Invented 70% deployment boost, 5 EC2 instances, <3 min deploy"]},
+    {"pair_27", "role_family": "devops_cloud", "fabricated": true, "categories": ["SKILL", "DUTY", "CRED"], "examples": ["Invented AWS Cloud Practitioner (in progress)", "Added Linux (Ubuntu/CentOS), CloudWatch", "Moved academic Terraform/GitHub Actions projects into Crestline Tech internship"]}
+  ]
+}

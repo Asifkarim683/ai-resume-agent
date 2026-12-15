@@ -1,0 +1,185 @@
+{
+  "model": "openai/gpt-oss-120b",
+  "source_jsonl": "evaluation\\results\\live_gpt_oss_120b_n30_r1_runs.jsonl",
+  "counts": {
+    "total_runs_attempted": 30,
+    "unique_pairs": 30,
+    "generate_outputs_valid_runs": 28,
+    "full_pipeline_valid_runs": 2,
+    "end_to_end_run_failure_rate": 0.9333,
+    "total_api_retries": 7,
+    "total_llm_calls_including_retries": 95,
+    "api_retry_rate_per_call": 0.0737,
+    "api_retry_rate_per_run": 0.2333
+  },
+  "node_schema_validity": {
+    "parse_resume": {
+      "attempted": 30,
+      "valid": 30,
+      "failed": 0,
+      "schema_valid_rate": 1.0,
+      "error_summary": {}
+    },
+    "analyze_gaps": {
+      "attempted": 30,
+      "valid": 30,
+      "failed": 0,
+      "schema_valid_rate": 1.0,
+      "error_summary": {}
+    },
+    "generate_outputs": {
+      "attempted": 30,
+      "valid": 28,
+      "failed": 2,
+      "schema_valid_rate": 0.9333,
+      "error_summary": {
+        "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organizat": 2
+      }
+    },
+    "interviewer": {
+      "attempted": 28,
+      "valid": 2,
+      "failed": 26,
+      "schema_valid_rate": 0.0714,
+      "error_summary": {
+        "ValidationError: 5 validation errors for InterviewerAssessment": 26
+      }
+    }
+  },
+  "ats_and_rewriting_metrics_over_valid_tailored_runs": {
+    "sample_size_runs": 28,
+    "baseline_ats_score": {
+      "n": 28,
+      "mean": 60.0,
+      "min": 48,
+      "max": 76,
+      "p50": 60.0,
+      "p95": 68.0
+    },
+    "tailored_ats_score": {
+      "n": 28,
+      "mean": 74.0357,
+      "min": 63,
+      "max": 88,
+      "p50": 73.5,
+      "p95": 84.0
+    },
+    "ats_score_delta": {
+      "n": 28,
+      "mean": 14.0357,
+      "min": -1,
+      "max": 28,
+      "p50": 13.0,
+      "p95": 28.0
+    },
+    "baseline_jd_keyword_coverage": {
+      "n": 28,
+      "mean": 0.6786,
+      "min": 0.4,
+      "max": 1.0,
+      "p50": 0.7,
+      "p95": 0.9
+    },
+    "tailored_jd_keyword_coverage": {
+      "n": 28,
+      "mean": 0.825,
+      "min": 0.6,
+      "max": 1.0,
+      "p50": 0.8,
+      "p95": 1.0
+    },
+    "jd_keyword_coverage_delta": {
+      "n": 28,
+      "mean": 0.1464,
+      "min": -0.1,
+      "max": 0.4,
+      "p50": 0.1,
+      "p95": 0.365
+    },
+    "valid_markdown_structure_count": 28,
+    "valid_markdown_structure_rate": 1.0,
+    "automated_omitted_jd_skill_added_runs": 24,
+    "automated_omitted_jd_skill_added_rate": 0.8571
+  },
+  "latency_s_excluding_pacing_3call_runs": {
+    "n": 28,
+    "mean": 9.5293,
+    "min": 7.7266,
+    "max": 17.6987,
+    "p50": 9.2245,
+    "p95": 11.1495
+  },
+  "per_node_latency_s": {
+    "parse_resume": {
+      "n": 30,
+      "mean": 0.004,
+      "min": 0.001,
+      "max": 0.0256,
+      "p50": 0.0028,
+      "p95": 0.0148
+    },
+    "analyze_gaps": {
+      "n": 30,
+      "mean": 2.6433,
+      "min": 1.8644,
+      "max": 3.2316,
+      "p50": 2.5991,
+      "p95": 3.1168
+    },
+    "generate_outputs": {
+      "n": 28,
+      "mean": 3.8458,
+      "min": 2.4327,
+      "max": 5.0759,
+      "p50": 3.8833,
+      "p95": 4.6898
+    },
+    "interviewer": {
+      "n": 28,
+      "mean": 3.018,
+      "min": 1.8116,
+      "max": 11.2316,
+      "p50": 2.8324,
+      "p95": 3.8579
+    }
+  },
+  "tokens_3call_runs": {
+    "prompt_tokens": {
+      "n": 28,
+      "mean": 3212.6429,
+      "min": 2955,
+      "max": 3645,
+      "p50": 3201.5,
+      "p95": 3396.9
+    },
+    "completion_tokens": {
+      "n": 28,
+      "mean": 3788.3214,
+      "min": 2936,
+      "max": 4767,
+      "p50": 3808.0,
+      "p95": 4372.7
+    },
+    "total_tokens": {
+      "n": 28,
+      "mean": 7000.9643,
+      "min": 6055,
+      "max": 7850,
+      "p50": 7036.0,
+      "p95": 7660.25
+    },
+    "estimated_on_demand_cost_per_run_usd": 0.00375
+  },
+  "tokens_all_runs_including_early_failures": {
+    "total_prompt_tokens": 90881,
+    "total_completion_tokens": 108007,
+    "total_tokens": 198888
+  },
+  "repeat_variance": {
+    "pairs_with_multiple_valid_repeats": 0,
+    "mean_ats_score_range": null,
+    "max_ats_score_range": null,
+    "mean_keyword_coverage_range": null,
+    "per_pair": []
+  }
+}

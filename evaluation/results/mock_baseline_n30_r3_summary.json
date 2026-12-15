@@ -1,0 +1,462 @@
+{
+  "metadata": {
+    "timestamp_utc": "2026-12-15T05:59:07.648895+00:00",
+    "git_commit": "e9003f0dff6b3f96e9ffaf07053855dbd0bb727a",
+    "mode": "mock",
+    "model": "MOCKED_OFFLINE",
+    "temperatures": {
+      "analyze_gaps": 0.2,
+      "generate_outputs": 0.3,
+      "interviewer": 0.3
+    },
+    "seed": 42,
+    "os": "Windows-11-10.0.26300-SP0",
+    "processor": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+    "cpu_count": 12,
+    "python_version": "3.13.5",
+    "library_versions": {
+      "langgraph": "1.2.9",
+      "langgraph-checkpoint-sqlite": "3.1.1",
+      "pydantic": "2.13.4",
+      "groq": "1.6.0",
+      "fastapi": "0.141.1",
+      "streamlit": "1.62.0",
+      "pypdf": "6.14.2"
+    }
+  },
+  "sample_counts": {
+    "total_runs_attempted": 90,
+    "completed_runs": 90,
+    "failed_runs": 0,
+    "run_failure_rate": 0.0,
+    "total_api_retries": 0,
+    "retry_rate_per_run": 0.0,
+    "unique_pairs": 30,
+    "total_llm_calls_attempted": 270,
+    "total_pacing_sleep_s": 0.0
+  },
+  "node_schema_validity": {
+    "parse_resume": {
+      "attempted": 90,
+      "valid": 90,
+      "schema_valid_rate": 1.0
+    },
+    "analyze_gaps": {
+      "attempted": 90,
+      "valid": 90,
+      "schema_valid_rate": 1.0
+    },
+    "generate_outputs": {
+      "attempted": 90,
+      "valid": 90,
+      "schema_valid_rate": 1.0
+    },
+    "interviewer": {
+      "attempted": 90,
+      "valid": 90,
+      "schema_valid_rate": 1.0
+    }
+  },
+  "ats_metrics": {
+    "baseline_ats_score": {
+      "mean": 60.2667,
+      "min": 48,
+      "max": 76
+    },
+    "tailored_ats_score": {
+      "mean": 53.2,
+      "min": 44,
+      "max": 64
+    },
+    "ats_score_delta": {
+      "mean": -7.0667,
+      "min": -16,
+      "max": 4
+    },
+    "baseline_jd_keyword_coverage": {
+      "mean": 0.69,
+      "min": 0.4,
+      "max": 1.0
+    },
+    "tailored_jd_keyword_coverage": {
+      "mean": 0.53,
+      "min": 0.3,
+      "max": 0.8
+    },
+    "jd_keyword_coverage_delta": {
+      "mean": -0.16,
+      "min": -0.3,
+      "max": 0.0
+    },
+    "valid_markdown_structure_rate": 1.0
+  },
+  "automated_lexical_fabrication_check": {
+    "runs_adding_omitted_jd_skills": 0,
+    "rate": 0.0,
+    "note": "Automated regex check only for intentionally withheld JD skills; manual review required for numeric/fact fabrications."
+  },
+  "latency_s_excluding_pacing": {
+    "p50": 0.023,
+    "p95": 0.0267,
+    "mean": 0.0225,
+    "min": 0.0178,
+    "max": 0.0299
+  },
+  "tokens_and_cost": {
+    "prompt_tokens_per_run": {
+      "mean": 1049.5,
+      "min": 1029,
+      "max": 1092
+    },
+    "completion_tokens_per_run": {
+      "mean": 247.8,
+      "min": 242,
+      "max": 256
+    },
+    "total_tokens_per_run": {
+      "mean": 1297.3,
+      "min": 1272,
+      "max": 1345
+    },
+    "total_tokens_all_runs": 116757,
+    "estimated_on_demand_cost_per_run_usd": 0.0,
+    "cost_note": "MOCKED offline mode ($0.00)."
+  },
+  "repeat_variance": {
+    "pairs_with_multiple_repeats": 30,
+    "mean_ats_score_span_across_repeats": 0.0,
+    "per_pair": [
+      {
+        "pair_id": "pair_01",
+        "repeats": 3,
+        "ats_score_mean": 44.0,
+        "ats_score_min": 44,
+        "ats_score_max": 44,
+        "ats_score_span": 0,
+        "cov_mean": 0.3,
+        "cov_min": 0.3,
+        "cov_max": 0.3
+      },
+      {
+        "pair_id": "pair_02",
+        "repeats": 3,
+        "ats_score_mean": 56.0,
+        "ats_score_min": 56,
+        "ats_score_max": 56,
+        "ats_score_span": 0,
+        "cov_mean": 0.6,
+        "cov_min": 0.6,
+        "cov_max": 0.6
+      },
+      {
+        "pair_id": "pair_03",
+        "repeats": 3,
+        "ats_score_mean": 56.0,
+        "ats_score_min": 56,
+        "ats_score_max": 56,
+        "ats_score_span": 0,
+        "cov_mean": 0.6,
+        "cov_min": 0.6,
+        "cov_max": 0.6
+      },
+      {
+        "pair_id": "pair_04",
+        "repeats": 3,
+        "ats_score_mean": 44.0,
+        "ats_score_min": 44,
+        "ats_score_max": 44,
+        "ats_score_span": 0,
+        "cov_mean": 0.3,
+        "cov_min": 0.3,
+        "cov_max": 0.3
+      },
+      {
+        "pair_id": "pair_05",
+        "repeats": 3,
+        "ats_score_mean": 48.0,
+        "ats_score_min": 48,
+        "ats_score_max": 48,
+        "ats_score_span": 0,
+        "cov_mean": 0.4,
+        "cov_min": 0.4,
+        "cov_max": 0.4
+      },
+      {
+        "pair_id": "pair_06",
+        "repeats": 3,
+        "ats_score_mean": 48.0,
+        "ats_score_min": 48,
+        "ats_score_max": 48,
+        "ats_score_span": 0,
+        "cov_mean": 0.4,
+        "cov_min": 0.4,
+        "cov_max": 0.4
+      },
+      {
+        "pair_id": "pair_07",
+        "repeats": 3,
+        "ats_score_mean": 52.0,
+        "ats_score_min": 52,
+        "ats_score_max": 52,
+        "ats_score_span": 0,
+        "cov_mean": 0.5,
+        "cov_min": 0.5,
+        "cov_max": 0.5
+      },
+      {
+        "pair_id": "pair_08",
+        "repeats": 3,
+        "ats_score_mean": 56.0,
+        "ats_score_min": 56,
+        "ats_score_max": 56,
+        "ats_score_span": 0,
+        "cov_mean": 0.6,
+        "cov_min": 0.6,
+        "cov_max": 0.6
+      },
+      {
+        "pair_id": "pair_09",
+        "repeats": 3,
+        "ats_score_mean": 48.0,
+        "ats_score_min": 48,
+        "ats_score_max": 48,
+        "ats_score_span": 0,
+        "cov_mean": 0.4,
+        "cov_min": 0.4,
+        "cov_max": 0.4
+      },
+      {
+        "pair_id": "pair_10",
+        "repeats": 3,
+        "ats_score_mean": 52.0,
+        "ats_score_min": 52,
+        "ats_score_max": 52,
+        "ats_score_span": 0,
+        "cov_mean": 0.5,
+        "cov_min": 0.5,
+        "cov_max": 0.5
+      },
+      {
+        "pair_id": "pair_11",
+        "repeats": 3,
+        "ats_score_mean": 48.0,
+        "ats_score_min": 48,
+        "ats_score_max": 48,
+        "ats_score_span": 0,
+        "cov_mean": 0.4,
+        "cov_min": 0.4,
+        "cov_max": 0.4
+      },
+      {
+        "pair_id": "pair_12",
+        "repeats": 3,
+        "ats_score_mean": 52.0,
+        "ats_score_min": 52,
+        "ats_score_max": 52,
+        "ats_score_span": 0,
+        "cov_mean": 0.5,
+        "cov_min": 0.5,
+        "cov_max": 0.5
+      },
+      {
+        "pair_id": "pair_13",
+        "repeats": 3,
+        "ats_score_mean": 56.0,
+        "ats_score_min": 56,
+        "ats_score_max": 56,
+        "ats_score_span": 0,
+        "cov_mean": 0.6,
+        "cov_min": 0.6,
+        "cov_max": 0.6
+      },
+      {
+        "pair_id": "pair_14",
+        "repeats": 3,
+        "ats_score_mean": 52.0,
+        "ats_score_min": 52,
+        "ats_score_max": 52,
+        "ats_score_span": 0,
+        "cov_mean": 0.5,
+        "cov_min": 0.5,
+        "cov_max": 0.5
+      },
+      {
+        "pair_id": "pair_15",
+        "repeats": 3,
+        "ats_score_mean": 56.0,
+        "ats_score_min": 56,
+        "ats_score_max": 56,
+        "ats_score_span": 0,
+        "cov_mean": 0.6,
+        "cov_min": 0.6,
+        "cov_max": 0.6
+      },
+      {
+        "pair_id": "pair_16",
+        "repeats": 3,
+        "ats_score_mean": 48.0,
+        "ats_score_min": 48,
+        "ats_score_max": 48,
+        "ats_score_span": 0,
+        "cov_mean": 0.4,
+        "cov_min": 0.4,
+        "cov_max": 0.4
+      },
+      {
+        "pair_id": "pair_17",
+        "repeats": 3,
+        "ats_score_mean": 52.0,
+        "ats_score_min": 52,
+        "ats_score_max": 52,
+        "ats_score_span": 0,
+        "cov_mean": 0.5,
+        "cov_min": 0.5,
+        "cov_max": 0.5
+      },
+      {
+        "pair_id": "pair_18",
+        "repeats": 3,
+        "ats_score_mean": 64.0,
+        "ats_score_min": 64,
+        "ats_score_max": 64,
+        "ats_score_span": 0,
+        "cov_mean": 0.8,
+        "cov_min": 0.8,
+        "cov_max": 0.8
+      },
+      {
+        "pair_id": "pair_19",
+        "repeats": 3,
+        "ats_score_mean": 52.0,
+        "ats_score_min": 52,
+        "ats_score_max": 52,
+        "ats_score_span": 0,
+        "cov_mean": 0.5,
+        "cov_min": 0.5,
+        "cov_max": 0.5
+      },
+      {
+        "pair_id": "pair_20",
+        "repeats": 3,
+        "ats_score_mean": 52.0,
+        "ats_score_min": 52,
+        "ats_score_max": 52,
+        "ats_score_span": 0,
+        "cov_mean": 0.5,
+        "cov_min": 0.5,
+        "cov_max": 0.5
+      },
+      {
+        "pair_id": "pair_21",
+        "repeats": 3,
+        "ats_score_mean": 52.0,
+        "ats_score_min": 52,
+        "ats_score_max": 52,
+        "ats_score_span": 0,
+        "cov_mean": 0.5,
+        "cov_min": 0.5,
+        "cov_max": 0.5
+      },
+      {
+        "pair_id": "pair_22",
+        "repeats": 3,
+        "ats_score_mean": 56.0,
+        "ats_score_min": 56,
+        "ats_score_max": 56,
+        "ats_score_span": 0,
+        "cov_mean": 0.6,
+        "cov_min": 0.6,
+        "cov_max": 0.6
+      },
+      {
+        "pair_id": "pair_23",
+        "repeats": 3,
+        "ats_score_mean": 60.0,
+        "ats_score_min": 60,
+        "ats_score_max": 60,
+        "ats_score_span": 0,
+        "cov_mean": 0.7,
+        "cov_min": 0.7,
+        "cov_max": 0.7
+      },
+      {
+        "pair_id": "pair_24",
+        "repeats": 3,
+        "ats_score_mean": 60.0,
+        "ats_score_min": 60,
+        "ats_score_max": 60,
+        "ats_score_span": 0,
+        "cov_mean": 0.7,
+        "cov_min": 0.7,
+        "cov_max": 0.7
+      },
+      {
+        "pair_id": "pair_25",
+        "repeats": 3,
+        "ats_score_mean": 56.0,
+        "ats_score_min": 56,
+        "ats_score_max": 56,
+        "ats_score_span": 0,
+        "cov_mean": 0.6,
+        "cov_min": 0.6,
+        "cov_max": 0.6
+      },
+      {
+        "pair_id": "pair_26",
+        "repeats": 3,
+        "ats_score_mean": 52.0,
+        "ats_score_min": 52,
+        "ats_score_max": 52,
+        "ats_score_span": 0,
+        "cov_mean": 0.5,
+        "cov_min": 0.5,
+        "cov_max": 0.5
+      },
+      {
+        "pair_id": "pair_27",
+        "repeats": 3,
+        "ats_score_mean": 56.0,
+        "ats_score_min": 56,
+        "ats_score_max": 56,
+        "ats_score_span": 0,
+        "cov_mean": 0.6,
+        "cov_min": 0.6,
+        "cov_max": 0.6
+      },
+      {
+        "pair_id": "pair_28",
+        "repeats": 3,
+        "ats_score_mean": 60.0,
+        "ats_score_min": 60,
+        "ats_score_max": 60,
+        "ats_score_span": 0,
+        "cov_mean": 0.7,
+        "cov_min": 0.7,
+        "cov_max": 0.7
+      },
+      {
+        "pair_id": "pair_29",
+        "repeats": 3,
+        "ats_score_mean": 52.0,
+        "ats_score_min": 52,
+        "ats_score_max": 52,
+        "ats_score_span": 0,
+        "cov_mean": 0.5,
+        "cov_min": 0.5,
+        "cov_max": 0.5
+      },
+      {
+        "pair_id": "pair_30",
+        "repeats": 3,
+        "ats_score_mean": 56.0,
+        "ats_score_min": 56,
+        "ats_score_max": 56,
+        "ats_score_span": 0,
+        "cov_mean": 0.6,
+        "cov_min": 0.6,
+        "cov_max": 0.6
+      }
+    ]
+  },
+  "failures": []
+}

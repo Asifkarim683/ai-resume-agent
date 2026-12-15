@@ -1,0 +1,1290 @@
+{
+  "seed": 42,
+  "count": 30,
+  "synthetic_note": "Generated deterministically for evaluation; all identities fictional.",
+  "pairs": [
+    {
+      "pair_id": "pair_01",
+      "synthetic": true,
+      "anonymized": true,
+      "role_family": "python_backend",
+      "job_title": "Junior Python Backend Engineer",
+      "target_keywords": [
+        "Python",
+        "FastAPI",
+        "PostgreSQL",
+        "Docker",
+        "REST APIs",
+        "pytest",
+        "Redis",
+        "SQL",
+        "Git",
+        "CI/CD"
+      ],
+      "kept_skills_in_original": [
+        "FastAPI",
+        "Python",
+        "SQLite",
+        "HTML",
+        "Git"
+      ],
+      "skills_present_in_original": [
+        "Python",
+        "FastAPI",
+        "Docker",
+        "pytest",
+        "Git"
+      ],
+      "intentionally_omitted_skills": [
+        "PostgreSQL",
+        "REST APIs",
+        "Redis",
+        "SQL",
+        "CI/CD"
+      ],
+      "resume_text": "Alex Rivera\nEmail: alex.rivera@example.com | GitHub: github.com/alex-rivera\nSUMMARY\nB.Tech Computer Science student with internship experience seeking Junior Python Backend Engineer roles.\nSKILLS\nFastAPI, Python, SQLite, HTML, Git\nEXPERIENCE\nSoftware Engineering Trainee, Northstar Digital (Jan 2026 - May 2026)\n- Developed internal application modules and fixed bugs during QA testing.\n- Collaborated with 3 engineers using FastAPI and Python.\nPROJECTS\nTaskFlow API: Built a REST API service with Python and FastAPI handling 1500 daily requests with 84% pytest coverage.\nOrder Webhook Worker: Implemented background job queues and Docker setup for local testing across 3 microservices.\nEDUCATION\nB.Tech in Computer Science, Example State University (Expected 2026)",
+      "job_description": "Junior Python Backend Engineer at FictionalTech Corp\nWe are hiring a Junior Python Backend Engineer to build scalable backend services.\nRequirements:\n- Strong proficiency in Python and REST APIs using FastAPI.\n- Relational database experience with PostgreSQL and SQL query tuning.\n- Containerization with Docker, caching with Redis, and CI/CD via GitHub Actions.\n- Automated unit and integration testing using pytest and Git workflows.\n"
+    },
+    {
+      "pair_id": "pair_02",
+      "synthetic": true,
+      "anonymized": true,
+      "role_family": "python_backend",
+      "job_title": "Associate Backend Developer (Python)",
+      "target_keywords": [
+        "Python",
+        "FastAPI",
+        "PostgreSQL",
+        "Docker",
+        "REST APIs",
+        "pytest",
+        "Redis",
+        "SQL",
+        "Git",
+        "CI/CD"
+      ],
+      "kept_skills_in_original": [
+        "pytest",
+        "FastAPI",
+        "Git",
+        "Python",
+        "Docker",
+        "PostgreSQL"
+      ],
+      "skills_present_in_original": [
+        "Python",
+        "FastAPI",
+        "PostgreSQL",
+        "Docker",
+        "pytest",
+        "Git"
+      ],
+      "intentionally_omitted_skills": [
+        "REST APIs",
+        "Redis",
+        "SQL",
+        "CI/CD"
+      ],
+      "resume_text": "Jordan Patel\nEmail: jordan.patel@example.com | GitHub: github.com/jordan-patel\nSUMMARY\nB.Tech Computer Science student with internship experience seeking Associate Backend Developer (Python) roles.\nSKILLS\npytest, FastAPI, Git, Python, Docker, PostgreSQL\nEXPERIENCE\nSoftware Engineering Trainee, Vertex Software (Jan 2026 - May 2026)\n- Worked on internal application modules and fixed bugs during QA testing.\n- Collaborated with 3 engineers using pytest and FastAPI.\nACADEMIC WORK\nTaskFlow API: Built a REST API service with Python and FastAPI handling 1500 daily requests with 84% pytest coverage.\nOrder Webhook Worker: Implemented background job queues and Docker setup for local testing across 3 microservices.\nEDUCATION\nB.Tech in Computer Science, Example State University (Expected 2027)",
+      "job_description": "Associate Backend Developer (Python) at FictionalTech Corp\nWe are hiring a Associate Backend Developer (Python) to build scalable backend services.\nRequirements:\n- Strong proficiency in Python and REST APIs using FastAPI.\n- Relational database experience with PostgreSQL and SQL query tuning.\n- Containerization with Docker, caching with Redis, and CI/CD via GitHub Actions.\n- Automated unit and integration testing using pytest and Git workflows.\n"
+    },
+    {
+      "pair_id": "pair_03",
+      "synthetic": true,
+      "anonymized": true,
+      "role_family": "python_backend",
+      "job_title": "Backend Software Engineer - APIs",
+      "target_keywords": [
+        "Python",
+        "FastAPI",
+        "PostgreSQL",
+        "Docker",
+        "REST APIs",
+        "pytest",
+        "Redis",
+        "SQL",
+        "Git",
+        "CI/CD"
+      ],
+      "kept_skills_in_original": [
+        "pytest",
+        "Python",
+        "SQL",
+        "PostgreSQL",
+        "Git",
+        "SQLite",
+        "Docker"
+      ],
+      "skills_present_in_original": [
+        "Python",
+        "FastAPI",
+        "PostgreSQL",
+        "Docker",
+        "pytest",
+        "SQL",
+        "Git"
+      ],
+      "intentionally_omitted_skills": [
+        "REST APIs",
+        "Redis",
+        "CI/CD"
+      ],
+      "resume_text": "Taylor Chen\nEmail: taylor.chen@example.com | GitHub: github.com/taylor-chen\nSUMMARY\nB.Tech Computer Science student with internship experience seeking Backend Software Engineer - APIs roles.\nSKILLS\npytest, Python, SQL, PostgreSQL, Git, SQLite, Docker\nEXPERIENCE\nSoftware Engineering Trainee, Harborview Labs (Jan 2026 - May 2026)\n- Developed internal application modules and fixed bugs during QA testing.\n- Collaborated with 3 engineers using pytest and Python.\nPROJECTS\nTaskFlow API: Built a REST API service with Python and FastAPI handling 1500 daily requests with 84% pytest coverage.\nInventory Sync Service: Worked on SQL queries and caching scripts that cut report time by 22% for 80 internal staff.\nEDUCATION\nB.Tech in Computer Science, Example State University (Expected 2026)",
+      "job_description": "Backend Software Engineer - APIs at FictionalTech Corp\nWe are hiring a Backend Software Engineer - APIs to build scalable backend services.\nRequirements:\n- Strong proficiency in Python and REST APIs using FastAPI.\n- Relational database experience with PostgreSQL and SQL query tuning.\n- Containerization with Docker, caching with Redis, and CI/CD via GitHub Actions.\n- Automated unit and integration testing using pytest and Git workflows.\n"
+    },
+    {
+      "pair_id": "pair_04",
+      "synthetic": true,
+      "anonymized": true,
+      "role_family": "python_backend",
+      "job_title": "Python Microservices Engineer",
+      "target_keywords": [
+        "Python",
+        "FastAPI",
+        "PostgreSQL",
+        "Docker",
+        "REST APIs",
+        "pytest",
+        "Redis",
+        "SQL",
+        "Git",
+        "CI/CD"
+      ],
+      "kept_skills_in_original": [
+        "HTML",
+        "SQLite",
+        "Python",
+        "Git",
+        "FastAPI"
+      ],
+      "skills_present_in_original": [
+        "Python",
+        "FastAPI",
+        "Docker",
+        "SQL",
+        "Git"
+      ],
+      "intentionally_omitted_skills": [
+        "PostgreSQL",
+        "REST APIs",
+        "pytest",
+        "Redis",
+        "CI/CD"
+      ],
+      "resume_text": "Morgan Kim\nEmail: morgan.kim@example.com | GitHub: github.com/morgan-kim\nSUMMARY\nB.Tech Computer Science student with internship experience seeking Python Microservices Engineer roles.\nSKILLS\nHTML, SQLite, Python, Git, FastAPI\nEXPERIENCE\nSoftware Engineering Trainee, SignalCraft Inc (Jan 2026 - May 2026)\n- Worked on internal application modules and fixed bugs during QA testing.\n- Collaborated with 3 engineers using HTML and SQLite.\nACADEMIC WORK\nOrder Webhook Worker: Implemented background job queues and Docker setup for local testing across 3 microservices.\nInventory Sync Service: Worked on SQL queries and caching scripts that cut report time by 22% for 80 internal staff.\nEDUCATION\nB.Tech in Computer Science, Example State University (Expected 2027)",
+      "job_description": "Python Microservices Engineer at FictionalTech Corp\nWe are hiring a Python Microservices Engineer to build scalable backend services.\nRequirements:\n- Strong proficiency in Python and REST APIs using FastAPI.\n- Relational database experience with PostgreSQL and SQL query tuning.\n- Containerization with Docker, caching with Redis, and CI/CD via GitHub Actions.\n- Automated unit and integration testing using pytest and Git workflows.\n"
+    },
+    {
+      "pair_id": "pair_05",
+      "synthetic": true,
+      "anonymized": true,
+      "role_family": "python_backend",
+      "job_title": "Entry-Level Platform Engineer (Python)",
+      "target_keywords": [
+        "Python",
+        "FastAPI",
+        "PostgreSQL",
+        "Docker",
+        "REST APIs",
+        "pytest",
+        "Redis",
+        "SQL",
+        "Git",
+        "CI/CD"
+      ],
+      "kept_skills_in_original": [
+        "PostgreSQL",
+        "SQLite",
+        "Flask",
+        "FastAPI",
+        "Docker",
+        "Python"
+      ],
+      "skills_present_in_original": [
+        "Python",
+        "FastAPI",
+        "PostgreSQL",
+        "Docker",
+        "pytest",
+        "SQL"
+      ],
+      "intentionally_omitted_skills": [
+        "REST APIs",
+        "Redis",
+        "Git",
+        "CI/CD"
+      ],
+      "resume_text": "Casey Nair\nEmail: casey.nair@example.com | GitHub: github.com/casey-nair\nSUMMARY\nB.Tech Computer Science student with internship experience seeking Entry-Level Platform Engineer (Python) roles.\nSKILLS\nPostgreSQL, SQLite, Flask, FastAPI, Docker, Python\nEXPERIENCE\nSoftware Engineering Trainee, Northstar Digital (Jan 2026 - May 2026)\n- Developed internal application modules and fixed bugs during QA testing.\n- Collaborated with 3 engineers using PostgreSQL and SQLite.\nPROJECTS\nTaskFlow API: Built a REST API service with Python and FastAPI handling 1500 daily requests with 84% pytest coverage.\nInventory Sync Service: Worked on SQL queries and caching scripts that cut report time by 22% for 80 internal staff.\nEDUCATION\nB.Tech in Computer Science, Example State University (Expected 2026)",
+      "job_description": "Entry-Level Platform Engineer (Python) at FictionalTech Corp\nWe are hiring a Entry-Level Platform Engineer (Python) to build scalable backend services.\nRequirements:\n- Strong proficiency in Python and REST APIs using FastAPI.\n- Relational database experience with PostgreSQL and SQL query tuning.\n- Containerization with Docker, caching with Redis, and CI/CD via GitHub Actions.\n- Automated unit and integration testing using pytest and Git workflows.\n"
+    },
+    {
+      "pair_id": "pair_06",
+      "synthetic": true,
+      "anonymized": true,
+      "role_family": "fullstack_js",
+      "job_title": "Junior Full-Stack Developer (React/Node)",
+      "target_keywords": [
+        "React",
+        "TypeScript",
+        "JavaScript",
+        "Node.js",
+        "Next.js",
+        "PostgreSQL",
+        "REST APIs",
+        "Tailwind CSS",
+        "Docker",
+        "Git"
+      ],
+      "kept_skills_in_original": [
+        "TypeScript",
+        "HTML",
+        "PostgreSQL",
+        "Next.js",
+        "React"
+      ],
+      "skills_present_in_original": [
+        "React",
+        "TypeScript",
+        "Node.js",
+        "Next.js",
+        "PostgreSQL",
+        "REST APIs"
+      ],
+      "intentionally_omitted_skills": [
+        "JavaScript",
+        "Tailwind CSS",
+        "Docker",
+        "Git"
+      ],
+      "resume_text": "Riley Brooks\nEmail: riley.brooks@example.com | GitHub: github.com/riley-brooks\nSUMMARY\nB.Tech Computer Science student with internship experience seeking Junior Full-Stack Developer (React/Node) roles.\nSKILLS\nTypeScript, HTML, PostgreSQL, Next.js, React\nEXPERIENCE\nSoftware Engineering Trainee, Oakridge Solutions (Jan 2026 - May 2026)\n- Developed internal application modules and fixed bugs during QA testing.\n- Collaborated with 3 engineers using TypeScript and HTML.\nPROJECTS\nPulseBoard Dashboard: Built a React and TypeScript analytics portal serving 250 active users with 28% faster initial render.\nCampus Event Hub: Developed full-stack REST APIs with Node.js and PostgreSQL supporting 12 student clubs.\nEDUCATION\nB.Tech in Computer Science, Example State University (Expected 2026)",
+      "job_description": "Junior Full-Stack Developer (React/Node) at Nimbus Web Labs\nJoin our product engineering team as a Junior Full-Stack Developer (React/Node).\nRequirements:\n- Production or project experience with React, TypeScript, Next.js, and JavaScript.\n- Backend development with Node.js, REST APIs, and PostgreSQL.\n- Responsive UI styling with Tailwind CSS, Dockerized dev workflows, and Git.\n"
+    },
+    {
+      "pair_id": "pair_07",
+      "synthetic": true,
+      "anonymized": true,
+      "role_family": "fullstack_js",
+      "job_title": "Frontend-Focused Full-Stack Engineer",
+      "target_keywords": [
+        "React",
+        "TypeScript",
+        "JavaScript",
+        "Node.js",
+        "Next.js",
+        "PostgreSQL",
+        "REST APIs",
+        "Tailwind CSS",
+        "Docker",
+        "Git"
+      ],
+      "kept_skills_in_original": [
+        "PostgreSQL",
+        "TypeScript",
+        "CSS",
+        "JavaScript",
+        "Next.js",
+        "React"
+      ],
+      "skills_present_in_original": [
+        "React",
+        "TypeScript",
+        "JavaScript",
+        "Node.js",
+        "Next.js",
+        "PostgreSQL",
+        "REST APIs",
+        "Tailwind CSS"
+      ],
+      "intentionally_omitted_skills": [
+        "Docker",
+        "Git"
+      ],
+      "resume_text": "Avery Diaz\nEmail: avery.diaz@example.com | GitHub: github.com/avery-diaz\nSUMMARY\nB.Tech Computer Science student with internship experience seeking Frontend-Focused Full-Stack Engineer roles.\nSKILLS\nPostgreSQL, TypeScript, CSS, JavaScript, Next.js, React\nEXPERIENCE\nSoftware Engineering Trainee, BrightPath Apps (Jan 2026 - May 2026)\n- Worked on internal application modules and fixed bugs during QA testing.\n- Collaborated with 3 engineers using PostgreSQL and TypeScript.\nACADEMIC WORK\nStorefront UI Kit: Styled 18 reusable components in Tailwind CSS and JavaScript, reducing UI bug reports by 35%.\nCampus Event Hub: Developed full-stack REST APIs with Node.js and PostgreSQL supporting 12 student clubs.\nEDUCATION\nB.Tech in Computer Science, Example State University (Expected 2027)",
+      "job_description": "Frontend-Focused Full-Stack Engineer at Nimbus Web Labs\nJoin our product engineering team as a Frontend-Focused Full-Stack Engineer.\nRequirements:\n- Production or project experience with React, TypeScript, Next.js, and JavaScript.\n- Backend development with Node.js, REST APIs, and PostgreSQL.\n- Responsive UI styling with Tailwind CSS, Dockerized dev workflows, and Git.\n"
+    },
+    {
+      "pair_id": "pair_08",
+      "synthetic": true,
+      "anonymized": true,
+      "role_family": "fullstack_js",
+      "job_title": "Associate Web Application Engineer",
+      "target_keywords": [
+        "React",
+        "TypeScript",
+        "JavaScript",
+        "Node.js",
+        "Next.js",
+        "PostgreSQL",
+        "REST APIs",
+        "Tailwind CSS",
+        "Docker",
+        "Git"
+      ],
+      "kept_skills_in_original": [
+        "Git",
+        "Node.js",
+        "TypeScript",
+        "JavaScript",
+        "HTML",
+        "Tailwind CSS",
+        "React"
+      ],
+      "skills_present_in_original": [
+        "React",
+        "TypeScript",
+        "JavaScript",
+        "Node.js",
+        "Tailwind CSS",
+        "Git"
+      ],
+      "intentionally_omitted_skills": [
+        "Next.js",
+        "PostgreSQL",
+        "REST APIs",
+        "Docker"
+      ],
+      "resume_text": "Quinn Singh\nEmail: quinn.singh@example.com | GitHub: github.com/quinn-singh\nSUMMARY\nB.Tech Computer Science student with internship experience seeking Associate Web Application Engineer roles.\nSKILLS\nGit, Node.js, TypeScript, JavaScript, HTML, Tailwind CSS, React\nEXPERIENCE\nSoftware Engineering Trainee, BluePeak Systems (Jan 2026 - May 2026)\n- Developed internal application modules and fixed bugs during QA testing.\n- Collaborated with 3 engineers using Git and Node.js.\nPROJECTS\nPulseBoard Dashboard: Built a React and TypeScript analytics portal serving 250 active users with 28% faster initial render.\nStorefront UI Kit: Styled 18 reusable components in Tailwind CSS and JavaScript, reducing UI bug reports by 35%.\nEDUCATION\nB.Tech in Computer Science, Example State University (Expected 2026)",
+      "job_description": "Associate Web Application Engineer at Nimbus Web Labs\nJoin our product engineering team as a Associate Web Application Engineer.\nRequirements:\n- Production or project experience with React, TypeScript, Next.js, and JavaScript.\n- Backend development with Node.js, REST APIs, and PostgreSQL.\n- Responsive UI styling with Tailwind CSS, Dockerized dev workflows, and Git.\n"
+    },
+    {
+      "pair_id": "pair_09",
+      "synthetic": true,
+      "anonymized": true,
+      "role_family": "fullstack_js",
+      "job_title": "TypeScript & React Software Engineer",
+      "target_keywords": [
+        "React",
+        "TypeScript",
+        "JavaScript",
+        "Node.js",
+        "Next.js",
+        "PostgreSQL",
+        "REST APIs",
+        "Tailwind CSS",
+        "Docker",
+        "Git"
+      ],
+      "kept_skills_in_original": [
+        "TypeScript",
+        "CSS",
+        "Next.js",
+        "Node.js",
+        "HTML"
+      ],
+      "skills_present_in_original": [
+        "React",
+        "TypeScript",
+        "Node.js",
+        "Next.js",
+        "PostgreSQL",
+        "REST APIs"
+      ],
+      "intentionally_omitted_skills": [
+        "JavaScript",
+        "Tailwind CSS",
+        "Docker",
+        "Git"
+      ],
+      "resume_text": "Skyler Meyer\nEmail: skyler.meyer@example.com | GitHub: github.com/skyler-meyer\nSUMMARY\nB.Tech Computer Science student with internship experience seeking TypeScript & React Software Engineer roles.\nSKILLS\nTypeScript, CSS, Next.js, Node.js, HTML\nEXPERIENCE\nSoftware Engineering Trainee, Crestline Tech (Jan 2026 - May 2026)\n- Worked on internal application modules and fixed bugs during QA testing.\n- Collaborated with 3 engineers using TypeScript and CSS.\nACADEMIC WORK\nCampus Event Hub: Developed full-stack REST APIs with Node.js and PostgreSQL supporting 12 student clubs.\nPulseBoard Dashboard: Built a React and TypeScript analytics portal serving 250 active users with 28% faster initial render.\nEDUCATION\nB.Tech in Computer Science, Example State University (Expected 2027)",
+      "job_description": "TypeScript & React Software Engineer at Nimbus Web Labs\nJoin our product engineering team as a TypeScript & React Software Engineer.\nRequirements:\n- Production or project experience with React, TypeScript, Next.js, and JavaScript.\n- Backend development with Node.js, REST APIs, and PostgreSQL.\n- Responsive UI styling with Tailwind CSS, Dockerized dev workflows, and Git.\n"
+    },
+    {
+      "pair_id": "pair_10",
+      "synthetic": true,
+      "anonymized": true,
+      "role_family": "fullstack_js",
+      "job_title": "Full-Stack Product Developer",
+      "target_keywords": [
+        "React",
+        "TypeScript",
+        "JavaScript",
+        "Node.js",
+        "Next.js",
+        "PostgreSQL",
+        "REST APIs",
+        "Tailwind CSS",
+        "Docker",
+        "Git"
+      ],
+      "kept_skills_in_original": [
+        "HTML",
+        "Git",
+        "Node.js",
+        "PostgreSQL",
+        "React",
+        "JavaScript"
+      ],
+      "skills_present_in_original": [
+        "React",
+        "TypeScript",
+        "JavaScript",
+        "Node.js",
+        "PostgreSQL",
+        "Tailwind CSS",
+        "Git"
+      ],
+      "intentionally_omitted_skills": [
+        "Next.js",
+        "REST APIs",
+        "Docker"
+      ],
+      "resume_text": "Cameron Okafor\nEmail: cameron.okafor@example.com | GitHub: github.com/cameron-okafor\nSUMMARY\nB.Tech Computer Science student with internship experience seeking Full-Stack Product Developer roles.\nSKILLS\nHTML, Git, Node.js, PostgreSQL, React, JavaScript\nEXPERIENCE\nSoftware Engineering Trainee, Oakridge Solutions (Jan 2026 - May 2026)\n- Developed internal application modules and fixed bugs during QA testing.\n- Collaborated with 3 engineers using HTML and Git.\nPROJECTS\nStorefront UI Kit: Styled 18 reusable components in Tailwind CSS and JavaScript, reducing UI bug reports by 35%.\nPulseBoard Dashboard: Built a React and TypeScript analytics portal serving 250 active users with 28% faster initial render.\nEDUCATION\nB.Tech in Computer Science, Example State University (Expected 2026)",
+      "job_description": "Full-Stack Product Developer at Nimbus Web Labs\nJoin our product engineering team as a Full-Stack Product Developer.\nRequirements:\n- Production or project experience with React, TypeScript, Next.js, and JavaScript.\n- Backend development with Node.js, REST APIs, and PostgreSQL.\n- Responsive UI styling with Tailwind CSS, Dockerized dev workflows, and Git.\n"
+    },
+    {
+      "pair_id": "pair_11",
+      "synthetic": true,
+      "anonymized": true,
+      "role_family": "ai_ml_engineer",
+      "job_title": "Junior Applied AI Engineer",
+      "target_keywords": [
+        "Python",
+        "PyTorch",
+        "LangGraph",
+        "RAG",
+        "FastAPI",
+        "Pydantic",
+        "Docker",
+        "LLMs",
+        "scikit-learn",
+        "SQL"
+      ],
+      "kept_skills_in_original": [
+        "Docker",
+        "LangChain",
+        "LangGraph",
+        "SQL",
+        "Pydantic"
+      ],
+      "skills_present_in_original": [
+        "PyTorch",
+        "LangGraph",
+        "Pydantic",
+        "Docker",
+        "SQL"
+      ],
+      "intentionally_omitted_skills": [
+        "Python",
+        "RAG",
+        "FastAPI",
+        "LLMs",
+        "scikit-learn"
+      ],
+      "resume_text": "Drew Sato\nEmail: drew.sato@example.com | GitHub: github.com/drew-sato\nSUMMARY\nB.Tech Computer Science student with internship experience seeking Junior Applied AI Engineer roles.\nSKILLS\nDocker, LangChain, LangGraph, SQL, Pydantic\nEXPERIENCE\nSoftware Engineering Trainee, Vertex Software (Jan 2026 - May 2026)\n- Developed internal application modules and fixed bugs during QA testing.\n- Collaborated with 3 engineers using Docker and LangChain.\nPROJECTS\nMedical Image Classifier: Trained a PyTorch CNN model achieving 91.4% validation accuracy on 3000 labeled scans.\nSupport Triage Agent: Built a multi-step LangGraph workflow with Pydantic validation across 120 test tickets.\nEDUCATION\nB.Tech in Computer Science, Example State University (Expected 2026)",
+      "job_description": "Junior Applied AI Engineer at VectorBridge AI\nLooking for a Junior Applied AI Engineer to build reliable LLM and ML applications.\nRequirements:\n- Solid Python foundations with PyTorch, scikit-learn, and FastAPI.\n- Experience building LLM workflows with LangGraph, RAG pipelines, and Pydantic structured outputs.\n- Containerized deployment with Docker and SQL data stores.\n"
+    },
+    {
+      "pair_id": "pair_12",
+      "synthetic": true,
+      "anonymized": true,
+      "role_family": "ai_ml_engineer",
+      "job_title": "Associate ML & LLM Systems Engineer",
+      "target_keywords": [
+        "Python",
+        "PyTorch",
+        "LangGraph",
+        "RAG",
+        "FastAPI",
+        "Pydantic",
+        "Docker",
+        "LLMs",
+        "scikit-learn",
+        "SQL"
+      ],
+      "kept_skills_in_original": [
+        "FastAPI",
+        "Python",
+        "LangChain",
+        "Pydantic",
+        "Docker",
+        "LangGraph"
+      ],
+      "skills_present_in_original": [
+        "Python",
+        "PyTorch",
+        "LangGraph",
+        "RAG",
+        "FastAPI",
+        "Pydantic",
+        "Docker"
+      ],
+      "intentionally_omitted_skills": [
+        "LLMs",
+        "scikit-learn",
+        "SQL"
+      ],
+      "resume_text": "Reese Rao\nEmail: reese.rao@example.com | GitHub: github.com/reese-rao\nSUMMARY\nB.Tech Computer Science student with internship experience seeking Associate ML & LLM Systems Engineer roles.\nSKILLS\nFastAPI, Python, LangChain, Pydantic, Docker, LangGraph\nEXPERIENCE\nSoftware Engineering Trainee, Harborview Labs (Jan 2026 - May 2026)\n- Worked on internal application modules and fixed bugs during QA testing.\n- Collaborated with 3 engineers using FastAPI and Python.\nACADEMIC WORK\nMedical Image Classifier: Trained a PyTorch CNN model achieving 91.4% validation accuracy on 3000 labeled scans.\nPolicy QA RAG Service: Implemented FastAPI document retrieval and chunking over 450 PDF pages with citation checks.\nEDUCATION\nB.Tech in Computer Science, Example State University (Expected 2027)",
+      "job_description": "Associate ML & LLM Systems Engineer at VectorBridge AI\nLooking for a Associate ML & LLM Systems Engineer to build reliable LLM and ML applications.\nRequirements:\n- Solid Python foundations with PyTorch, scikit-learn, and FastAPI.\n- Experience building LLM workflows with LangGraph, RAG pipelines, and Pydantic structured outputs.\n- Containerized deployment with Docker and SQL data stores.\n"
+    },
+    {
+      "pair_id": "pair_13",
+      "synthetic": true,
+      "anonymized": true,
+      "role_family": "ai_ml_engineer",
+      "job_title": "AI Application Developer",
+      "target_keywords": [
+        "Python",
+        "PyTorch",
+        "LangGraph",
+        "RAG",
+        "FastAPI",
+        "Pydantic",
+        "Docker",
+        "LLMs",
+        "scikit-learn",
+        "SQL"
+      ],
+      "kept_skills_in_original": [
+        "PyTorch",
+        "LangChain",
+        "FastAPI",
+        "SQL",
+        "scikit-learn",
+        "Docker",
+        "RAG"
+      ],
+      "skills_present_in_original": [
+        "PyTorch",
+        "RAG",
+        "FastAPI",
+        "Docker",
+        "scikit-learn",
+        "SQL"
+      ],
+      "intentionally_omitted_skills": [
+        "Python",
+        "LangGraph",
+        "Pydantic",
+        "LLMs"
+      ],
+      "resume_text": "Parker Bennett\nEmail: parker.bennett@example.com | GitHub: github.com/parker-bennett\nSUMMARY\nB.Tech Computer Science student with internship experience seeking AI Application Developer roles.\nSKILLS\nPyTorch, LangChain, FastAPI, SQL, scikit-learn, Docker, RAG\nEXPERIENCE\nSoftware Engineering Trainee, SignalCraft Inc (Jan 2026 - May 2026)\n- Developed internal application modules and fixed bugs during QA testing.\n- Collaborated with 3 engineers using PyTorch and LangChain.\nPROJECTS\nPolicy QA RAG Service: Implemented FastAPI document retrieval and chunking over 450 PDF pages with citation checks.\nMedical Image Classifier: Trained a PyTorch CNN model achieving 91.4% validation accuracy on 3000 labeled scans.\nEDUCATION\nB.Tech in Computer Science, Example State University (Expected 2026)",
+      "job_description": "AI Application Developer at VectorBridge AI\nLooking for a AI Application Developer to build reliable LLM and ML applications.\nRequirements:\n- Solid Python foundations with PyTorch, scikit-learn, and FastAPI.\n- Experience building LLM workflows with LangGraph, RAG pipelines, and Pydantic structured outputs.\n- Containerized deployment with Docker and SQL data stores.\n"
+    },
+    {
+      "pair_id": "pair_14",
+      "synthetic": true,
+      "anonymized": true,
+      "role_family": "ai_ml_engineer",
+      "job_title": "NLP & RAG Systems Engineer",
+      "target_keywords": [
+        "Python",
+        "PyTorch",
+        "LangGraph",
+        "RAG",
+        "FastAPI",
+        "Pydantic",
+        "Docker",
+        "LLMs",
+        "scikit-learn",
+        "SQL"
+      ],
+      "kept_skills_in_original": [
+        "LangGraph",
+        "RAG",
+        "SQL",
+        "PyTorch",
+        "FastAPI"
+      ],
+      "skills_present_in_original": [
+        "PyTorch",
+        "LangGraph",
+        "RAG",
+        "FastAPI",
+        "SQL"
+      ],
+      "intentionally_omitted_skills": [
+        "Python",
+        "Pydantic",
+        "Docker",
+        "LLMs",
+        "scikit-learn"
+      ],
+      "resume_text": "Rowan Kulkarni\nEmail: rowan.kulkarni@example.com | GitHub: github.com/rowan-kulkarni\nSUMMARY\nB.Tech Computer Science student with internship experience seeking NLP & RAG Systems Engineer roles.\nSKILLS\nLangGraph, RAG, SQL, PyTorch, FastAPI\nEXPERIENCE\nSoftware Engineering Trainee, Northstar Digital (Jan 2026 - May 2026)\n- Worked on internal application modules and fixed bugs during QA testing.\n- Collaborated with 3 engineers using LangGraph and RAG.\nACADEMIC WORK\nPolicy QA RAG Service: Implemented FastAPI document retrieval and chunking over 450 PDF pages with citation checks.\nMedical Image Classifier: Trained a PyTorch CNN model achieving 91.4% validation accuracy on 3000 labeled scans.\nEDUCATION\nB.Tech in Computer Science, Example State University (Expected 2027)",
+      "job_description": "NLP & RAG Systems Engineer at VectorBridge AI\nLooking for a NLP & RAG Systems Engineer to build reliable LLM and ML applications.\nRequirements:\n- Solid Python foundations with PyTorch, scikit-learn, and FastAPI.\n- Experience building LLM workflows with LangGraph, RAG pipelines, and Pydantic structured outputs.\n- Containerized deployment with Docker and SQL data stores.\n"
+    },
+    {
+      "pair_id": "pair_15",
+      "synthetic": true,
+      "anonymized": true,
+      "role_family": "ai_ml_engineer",
+      "job_title": "Entry-Level Machine Learning Engineer",
+      "target_keywords": [
+        "Python",
+        "PyTorch",
+        "LangGraph",
+        "RAG",
+        "FastAPI",
+        "Pydantic",
+        "Docker",
+        "LLMs",
+        "scikit-learn",
+        "SQL"
+      ],
+      "kept_skills_in_original": [
+        "SQL",
+        "Pydantic",
+        "Docker",
+        "LangGraph",
+        "PyTorch",
+        "FastAPI"
+      ],
+      "skills_present_in_original": [
+        "PyTorch",
+        "LangGraph",
+        "RAG",
+        "FastAPI",
+        "Pydantic",
+        "Docker",
+        "SQL"
+      ],
+      "intentionally_omitted_skills": [
+        "Python",
+        "LLMs",
+        "scikit-learn"
+      ],
+      "resume_text": "Sage Silva\nEmail: sage.silva@example.com | GitHub: github.com/sage-silva\nSUMMARY\nB.Tech Computer Science student with internship experience seeking Entry-Level Machine Learning Engineer roles.\nSKILLS\nSQL, Pydantic, Docker, LangGraph, PyTorch, FastAPI\nEXPERIENCE\nSoftware Engineering Trainee, Vertex Software (Jan 2026 - May 2026)\n- Developed internal application modules and fixed bugs during QA testing.\n- Collaborated with 3 engineers using SQL and Pydantic.\nPROJECTS\nPolicy QA RAG Service: Implemented FastAPI document retrieval and chunking over 450 PDF pages with citation checks.\nMedical Image Classifier: Trained a PyTorch CNN model achieving 91.4% validation accuracy on 3000 labeled scans.\nEDUCATION\nB.Tech in Computer Science, Example State University (Expected 2026)",
+      "job_description": "Entry-Level Machine Learning Engineer at VectorBridge AI\nLooking for a Entry-Level Machine Learning Engineer to build reliable LLM and ML applications.\nRequirements:\n- Solid Python foundations with PyTorch, scikit-learn, and FastAPI.\n- Experience building LLM workflows with LangGraph, RAG pipelines, and Pydantic structured outputs.\n- Containerized deployment with Docker and SQL data stores.\n"
+    },
+    {
+      "pair_id": "pair_16",
+      "synthetic": true,
+      "anonymized": true,
+      "role_family": "java_spring",
+      "job_title": "Junior Java Backend Developer",
+      "target_keywords": [
+        "Java",
+        "Spring Boot",
+        "MySQL",
+        "REST APIs",
+        "Docker",
+        "Maven",
+        "JUnit",
+        "JWT",
+        "Git",
+        "Microservices"
+      ],
+      "kept_skills_in_original": [
+        "Spring Boot",
+        "Java",
+        "SQL",
+        "Docker",
+        "Maven"
+      ],
+      "skills_present_in_original": [
+        "Java",
+        "Spring Boot",
+        "MySQL",
+        "Docker",
+        "Maven",
+        "JUnit",
+        "JWT"
+      ],
+      "intentionally_omitted_skills": [
+        "REST APIs",
+        "Git",
+        "Microservices"
+      ],
+      "resume_text": "Hayden Reed\nEmail: hayden.reed@example.com | GitHub: github.com/hayden-reed\nSUMMARY\nB.Tech Computer Science student with internship experience seeking Junior Java Backend Developer roles.\nSKILLS\nSpring Boot, Java, SQL, Docker, Maven\nEXPERIENCE\nSoftware Engineering Trainee, BrightPath Apps (Jan 2026 - May 2026)\n- Developed internal application modules and fixed bugs during QA testing.\n- Collaborated with 3 engineers using Spring Boot and Java.\nPROJECTS\nJudgeCore Platform: Built a Java and Spring Boot submission API with JWT role checks supporting 50 concurrent users.\nBilling Ledger Service: Designed 8 normalized MySQL tables and JUnit tests reaching 78% line coverage.\nEDUCATION\nB.Tech in Computer Science, Example State University (Expected 2026)",
+      "job_description": "Junior Java Backend Developer at Apex Ledger Systems\nWe are seeking a Junior Java Backend Developer for enterprise backend services.\nRequirements:\n- Core Java and Spring Boot development building secure REST APIs with JWT authentication.\n- Relational schema design in MySQL, automated tests with JUnit, and builds via Maven.\n- Familiarity with Microservices, Docker, and Git.\n"
+    },
+    {
+      "pair_id": "pair_17",
+      "synthetic": true,
+      "anonymized": true,
+      "role_family": "java_spring",
+      "job_title": "Associate Spring Boot Engineer",
+      "target_keywords": [
+        "Java",
+        "Spring Boot",
+        "MySQL",
+        "REST APIs",
+        "Docker",
+        "Maven",
+        "JUnit",
+        "JWT",
+        "Git",
+        "Microservices"
+      ],
+      "kept_skills_in_original": [
+        "SQL",
+        "Spring Boot",
+        "JUnit",
+        "REST APIs",
+        "JWT",
+        "Docker"
+      ],
+      "skills_present_in_original": [
+        "Spring Boot",
+        "MySQL",
+        "REST APIs",
+        "Docker",
+        "Maven",
+        "JUnit",
+        "JWT"
+      ],
+      "intentionally_omitted_skills": [
+        "Java",
+        "Git",
+        "Microservices"
+      ],
+      "resume_text": "Jamie Sharma\nEmail: jamie.sharma@example.com | GitHub: github.com/jamie-sharma\nSUMMARY\nB.Tech Computer Science student with internship experience seeking Associate Spring Boot Engineer roles.\nSKILLS\nSQL, Spring Boot, JUnit, REST APIs, JWT, Docker\nEXPERIENCE\nSoftware Engineering Trainee, BluePeak Systems (Jan 2026 - May 2026)\n- Worked on internal application modules and fixed bugs during QA testing.\n- Collaborated with 3 engineers using SQL and Spring Boot.\nACADEMIC WORK\nAuth Gateway Module: Packaged Spring Boot authentication service with Maven and Docker Compose.\nBilling Ledger Service: Designed 8 normalized MySQL tables and JUnit tests reaching 78% line coverage.\nEDUCATION\nB.Tech in Computer Science, Example State University (Expected 2027)",
+      "job_description": "Associate Spring Boot Engineer at Apex Ledger Systems\nWe are seeking a Associate Spring Boot Engineer for enterprise backend services.\nRequirements:\n- Core Java and Spring Boot development building secure REST APIs with JWT authentication.\n- Relational schema design in MySQL, automated tests with JUnit, and builds via Maven.\n- Familiarity with Microservices, Docker, and Git.\n"
+    },
+    {
+      "pair_id": "pair_18",
+      "synthetic": true,
+      "anonymized": true,
+      "role_family": "java_spring",
+      "job_title": "Java Microservices Developer",
+      "target_keywords": [
+        "Java",
+        "Spring Boot",
+        "MySQL",
+        "REST APIs",
+        "Docker",
+        "Maven",
+        "JUnit",
+        "JWT",
+        "Git",
+        "Microservices"
+      ],
+      "kept_skills_in_original": [
+        "Git",
+        "Java",
+        "Spring Boot",
+        "Maven",
+        "JWT",
+        "MySQL",
+        "JUnit"
+      ],
+      "skills_present_in_original": [
+        "Java",
+        "Spring Boot",
+        "MySQL",
+        "Maven",
+        "JUnit",
+        "JWT",
+        "Git",
+        "Microservices"
+      ],
+      "intentionally_omitted_skills": [
+        "REST APIs",
+        "Docker"
+      ],
+      "resume_text": "Logan Torres\nEmail: logan.torres@example.com | GitHub: github.com/logan-torres\nSUMMARY\nB.Tech Computer Science student with internship experience seeking Java Microservices Developer roles.\nSKILLS\nGit, Java, Spring Boot, Maven, JWT, MySQL, JUnit\nEXPERIENCE\nSoftware Engineering Trainee, Crestline Tech (Jan 2026 - May 2026)\n- Developed internal application modules and fixed bugs during QA testing.\n- Collaborated with 3 engineers using Git and Java.\nPROJECTS\nJudgeCore Platform: Built a Java and Spring Boot submission API with JWT role checks supporting 50 concurrent users.\nBilling Ledger Service: Designed 8 normalized MySQL tables and JUnit tests reaching 78% line coverage.\nEDUCATION\nB.Tech in Computer Science, Example State University (Expected 2026)",
+      "job_description": "Java Microservices Developer at Apex Ledger Systems\nWe are seeking a Java Microservices Developer for enterprise backend services.\nRequirements:\n- Core Java and Spring Boot development building secure REST APIs with JWT authentication.\n- Relational schema design in MySQL, automated tests with JUnit, and builds via Maven.\n- Familiarity with Microservices, Docker, and Git.\n"
+    },
+    {
+      "pair_id": "pair_19",
+      "synthetic": true,
+      "anonymized": true,
+      "role_family": "java_spring",
+      "job_title": "Backend Software Engineer (Java)",
+      "target_keywords": [
+        "Java",
+        "Spring Boot",
+        "MySQL",
+        "REST APIs",
+        "Docker",
+        "Maven",
+        "JUnit",
+        "JWT",
+        "Git",
+        "Microservices"
+      ],
+      "kept_skills_in_original": [
+        "JUnit",
+        "MySQL",
+        "Docker",
+        "Java",
+        "Maven"
+      ],
+      "skills_present_in_original": [
+        "Java",
+        "Spring Boot",
+        "MySQL",
+        "Docker",
+        "Maven",
+        "JUnit"
+      ],
+      "intentionally_omitted_skills": [
+        "REST APIs",
+        "JWT",
+        "Git",
+        "Microservices"
+      ],
+      "resume_text": "Peyton Gupta\nEmail: peyton.gupta@example.com | GitHub: github.com/peyton-gupta\nSUMMARY\nB.Tech Computer Science student with internship experience seeking Backend Software Engineer (Java) roles.\nSKILLS\nJUnit, MySQL, Docker, Java, Maven\nEXPERIENCE\nSoftware Engineering Trainee, Oakridge Solutions (Jan 2026 - May 2026)\n- Worked on internal application modules and fixed bugs during QA testing.\n- Collaborated with 3 engineers using JUnit and MySQL.\nACADEMIC WORK\nAuth Gateway Module: Packaged Spring Boot authentication service with Maven and Docker Compose.\nBilling Ledger Service: Designed 8 normalized MySQL tables and JUnit tests reaching 78% line coverage.\nEDUCATION\nB.Tech in Computer Science, Example State University (Expected 2027)",
+      "job_description": "Backend Software Engineer (Java) at Apex Ledger Systems\nWe are seeking a Backend Software Engineer (Java) for enterprise backend services.\nRequirements:\n- Core Java and Spring Boot development building secure REST APIs with JWT authentication.\n- Relational schema design in MySQL, automated tests with JUnit, and builds via Maven.\n- Familiarity with Microservices, Docker, and Git.\n"
+    },
+    {
+      "pair_id": "pair_20",
+      "synthetic": true,
+      "anonymized": true,
+      "role_family": "java_spring",
+      "job_title": "Graduate Enterprise Application Engineer",
+      "target_keywords": [
+        "Java",
+        "Spring Boot",
+        "MySQL",
+        "REST APIs",
+        "Docker",
+        "Maven",
+        "JUnit",
+        "JWT",
+        "Git",
+        "Microservices"
+      ],
+      "kept_skills_in_original": [
+        "Git",
+        "MySQL",
+        "Spring Boot",
+        "JUnit",
+        "Maven",
+        "SQL"
+      ],
+      "skills_present_in_original": [
+        "Java",
+        "Spring Boot",
+        "MySQL",
+        "Docker",
+        "Maven",
+        "JUnit",
+        "JWT",
+        "Git"
+      ],
+      "intentionally_omitted_skills": [
+        "REST APIs",
+        "Microservices"
+      ],
+      "resume_text": "Charlie Morales\nEmail: charlie.morales@example.com | GitHub: github.com/charlie-morales\nSUMMARY\nB.Tech Computer Science student with internship experience seeking Graduate Enterprise Application Engineer roles.\nSKILLS\nGit, MySQL, Spring Boot, JUnit, Maven, SQL\nEXPERIENCE\nSoftware Engineering Trainee, BrightPath Apps (Jan 2026 - May 2026)\n- Developed internal application modules and fixed bugs during QA testing.\n- Collaborated with 3 engineers using Git and MySQL.\nPROJECTS\nAuth Gateway Module: Packaged Spring Boot authentication service with Maven and Docker Compose.\nJudgeCore Platform: Built a Java and Spring Boot submission API with JWT role checks supporting 50 concurrent users.\nEDUCATION\nB.Tech in Computer Science, Example State University (Expected 2026)",
+      "job_description": "Graduate Enterprise Application Engineer at Apex Ledger Systems\nWe are seeking a Graduate Enterprise Application Engineer for enterprise backend services.\nRequirements:\n- Core Java and Spring Boot development building secure REST APIs with JWT authentication.\n- Relational schema design in MySQL, automated tests with JUnit, and builds via Maven.\n- Familiarity with Microservices, Docker, and Git.\n"
+    },
+    {
+      "pair_id": "pair_21",
+      "synthetic": true,
+      "anonymized": true,
+      "role_family": "data_analyst",
+      "job_title": "Junior Data Analyst",
+      "target_keywords": [
+        "SQL",
+        "Python",
+        "pandas",
+        "Power BI",
+        "Tableau",
+        "ETL",
+        "Excel",
+        "Statistics",
+        "PostgreSQL",
+        "Git"
+      ],
+      "kept_skills_in_original": [
+        "pandas",
+        "Tableau",
+        "Git",
+        "Power BI",
+        "Excel"
+      ],
+      "skills_present_in_original": [
+        "SQL",
+        "Python",
+        "pandas",
+        "Power BI",
+        "Tableau",
+        "Excel",
+        "Git"
+      ],
+      "intentionally_omitted_skills": [
+        "ETL",
+        "Statistics",
+        "PostgreSQL"
+      ],
+      "resume_text": "Devon Vargas\nEmail: devon.vargas@example.com | GitHub: github.com/devon-vargas\nSUMMARY\nB.Tech Computer Science student with internship experience seeking Junior Data Analyst roles.\nSKILLS\npandas, Tableau, Git, Power BI, Excel\nEXPERIENCE\nSoftware Engineering Trainee, Harborview Labs (Jan 2026 - May 2026)\n- Developed internal application modules and fixed bugs during QA testing.\n- Collaborated with 3 engineers using pandas and Tableau.\nPROJECTS\nRetail Churn Workbook: Analyzed 45000 customer rows using Python pandas and SQL, identifying 3 key retention segments.\nOps KPI Dashboard: Built Power BI and Excel reporting tracking 12 weekly logistics metrics, saving 4 hours per week.\nEDUCATION\nB.Tech in Computer Science, Example State University (Expected 2026)",
+      "job_description": "Junior Data Analyst at Meridian Insights\nHiring a Junior Data Analyst to turn product telemetry into clear decisions.\nRequirements:\n- Advanced SQL (PostgreSQL) and Python (pandas) for data cleaning and ETL workflows.\n- Dashboarding in Power BI or Tableau alongside Excel reporting.\n- Applied Statistics for funnel analysis and Git version control.\n"
+    },
+    {
+      "pair_id": "pair_22",
+      "synthetic": true,
+      "anonymized": true,
+      "role_family": "data_analyst",
+      "job_title": "Associate Business Intelligence Analyst",
+      "target_keywords": [
+        "SQL",
+        "Python",
+        "pandas",
+        "Power BI",
+        "Tableau",
+        "ETL",
+        "Excel",
+        "Statistics",
+        "PostgreSQL",
+        "Git"
+      ],
+      "kept_skills_in_original": [
+        "Statistics",
+        "SQL",
+        "Python",
+        "pandas",
+        "Excel",
+        "Git"
+      ],
+      "skills_present_in_original": [
+        "SQL",
+        "Python",
+        "pandas",
+        "ETL",
+        "Excel",
+        "Statistics",
+        "PostgreSQL",
+        "Git"
+      ],
+      "intentionally_omitted_skills": [
+        "Power BI",
+        "Tableau"
+      ],
+      "resume_text": "Emerson Bose\nEmail: emerson.bose@example.com | GitHub: github.com/emerson-bose\nSUMMARY\nB.Tech Computer Science student with internship experience seeking Associate Business Intelligence Analyst roles.\nSKILLS\nStatistics, SQL, Python, pandas, Excel, Git\nEXPERIENCE\nSoftware Engineering Trainee, SignalCraft Inc (Jan 2026 - May 2026)\n- Worked on internal application modules and fixed bugs during QA testing.\n- Collaborated with 3 engineers using Statistics and SQL.\nACADEMIC WORK\nRetail Churn Workbook: Analyzed 45000 customer rows using Python pandas and SQL, identifying 3 key retention segments.\nETL Pipeline Script: Automated PostgreSQL data ingestion scripts cutting manual CSV cleanup by 60%.\nEDUCATION\nB.Tech in Computer Science, Example State University (Expected 2027)",
+      "job_description": "Associate Business Intelligence Analyst at Meridian Insights\nHiring a Associate Business Intelligence Analyst to turn product telemetry into clear decisions.\nRequirements:\n- Advanced SQL (PostgreSQL) and Python (pandas) for data cleaning and ETL workflows.\n- Dashboarding in Power BI or Tableau alongside Excel reporting.\n- Applied Statistics for funnel analysis and Git version control.\n"
+    },
+    {
+      "pair_id": "pair_23",
+      "synthetic": true,
+      "anonymized": true,
+      "role_family": "data_analyst",
+      "job_title": "Product Analytics Engineer",
+      "target_keywords": [
+        "SQL",
+        "Python",
+        "pandas",
+        "Power BI",
+        "Tableau",
+        "ETL",
+        "Excel",
+        "Statistics",
+        "PostgreSQL",
+        "Git"
+      ],
+      "kept_skills_in_original": [
+        "Git",
+        "Python",
+        "ETL",
+        "Tableau",
+        "PostgreSQL",
+        "SQL",
+        "Statistics"
+      ],
+      "skills_present_in_original": [
+        "SQL",
+        "Python",
+        "pandas",
+        "Power BI",
+        "Tableau",
+        "ETL",
+        "Excel",
+        "Statistics",
+        "PostgreSQL",
+        "Git"
+      ],
+      "intentionally_omitted_skills": [],
+      "resume_text": "Finley Foster\nEmail: finley.foster@example.com | GitHub: github.com/finley-foster\nSUMMARY\nB.Tech Computer Science student with internship experience seeking Product Analytics Engineer roles.\nSKILLS\nGit, Python, ETL, Tableau, PostgreSQL, SQL, Statistics\nEXPERIENCE\nSoftware Engineering Trainee, Northstar Digital (Jan 2026 - May 2026)\n- Developed internal application modules and fixed bugs during QA testing.\n- Collaborated with 3 engineers using Git and Python.\nPROJECTS\nRetail Churn Workbook: Analyzed 45000 customer rows using Python pandas and SQL, identifying 3 key retention segments.\nOps KPI Dashboard: Built Power BI and Excel reporting tracking 12 weekly logistics metrics, saving 4 hours per week.\nEDUCATION\nB.Tech in Computer Science, Example State University (Expected 2026)",
+      "job_description": "Product Analytics Engineer at Meridian Insights\nHiring a Product Analytics Engineer to turn product telemetry into clear decisions.\nRequirements:\n- Advanced SQL (PostgreSQL) and Python (pandas) for data cleaning and ETL workflows.\n- Dashboarding in Power BI or Tableau alongside Excel reporting.\n- Applied Statistics for funnel analysis and Git version control.\n"
+    },
+    {
+      "pair_id": "pair_24",
+      "synthetic": true,
+      "anonymized": true,
+      "role_family": "data_analyst",
+      "job_title": "SQL & Python Data Analyst",
+      "target_keywords": [
+        "SQL",
+        "Python",
+        "pandas",
+        "Power BI",
+        "Tableau",
+        "ETL",
+        "Excel",
+        "Statistics",
+        "PostgreSQL",
+        "Git"
+      ],
+      "kept_skills_in_original": [
+        "ETL",
+        "pandas",
+        "Power BI",
+        "Statistics",
+        "Excel"
+      ],
+      "skills_present_in_original": [
+        "SQL",
+        "Python",
+        "pandas",
+        "Power BI",
+        "ETL",
+        "Excel",
+        "Statistics"
+      ],
+      "intentionally_omitted_skills": [
+        "Tableau",
+        "PostgreSQL",
+        "Git"
+      ],
+      "resume_text": "Kendall Iyer\nEmail: kendall.iyer@example.com | GitHub: github.com/kendall-iyer\nSUMMARY\nB.Tech Computer Science student with internship experience seeking SQL & Python Data Analyst roles.\nSKILLS\nETL, pandas, Power BI, Statistics, Excel\nEXPERIENCE\nSoftware Engineering Trainee, Vertex Software (Jan 2026 - May 2026)\n- Worked on internal application modules and fixed bugs during QA testing.\n- Collaborated with 3 engineers using ETL and pandas.\nACADEMIC WORK\nOps KPI Dashboard: Built Power BI and Excel reporting tracking 12 weekly logistics metrics, saving 4 hours per week.\nRetail Churn Workbook: Analyzed 45000 customer rows using Python pandas and SQL, identifying 3 key retention segments.\nEDUCATION\nB.Tech in Computer Science, Example State University (Expected 2027)",
+      "job_description": "SQL & Python Data Analyst at Meridian Insights\nHiring a SQL & Python Data Analyst to turn product telemetry into clear decisions.\nRequirements:\n- Advanced SQL (PostgreSQL) and Python (pandas) for data cleaning and ETL workflows.\n- Dashboarding in Power BI or Tableau alongside Excel reporting.\n- Applied Statistics for funnel analysis and Git version control.\n"
+    },
+    {
+      "pair_id": "pair_25",
+      "synthetic": true,
+      "anonymized": true,
+      "role_family": "data_analyst",
+      "job_title": "Operations Data Specialist",
+      "target_keywords": [
+        "SQL",
+        "Python",
+        "pandas",
+        "Power BI",
+        "Tableau",
+        "ETL",
+        "Excel",
+        "Statistics",
+        "PostgreSQL",
+        "Git"
+      ],
+      "kept_skills_in_original": [
+        "ETL",
+        "PostgreSQL",
+        "Power BI",
+        "Git",
+        "Tableau",
+        "pandas"
+      ],
+      "skills_present_in_original": [
+        "pandas",
+        "Power BI",
+        "Tableau",
+        "ETL",
+        "Excel",
+        "PostgreSQL",
+        "Git"
+      ],
+      "intentionally_omitted_skills": [
+        "SQL",
+        "Python",
+        "Statistics"
+      ],
+      "resume_text": "Blake Kaur\nEmail: blake.kaur@example.com | GitHub: github.com/blake-kaur\nSUMMARY\nB.Tech Computer Science student with internship experience seeking Operations Data Specialist roles.\nSKILLS\nETL, PostgreSQL, Power BI, Git, Tableau, pandas\nEXPERIENCE\nSoftware Engineering Trainee, Harborview Labs (Jan 2026 - May 2026)\n- Developed internal application modules and fixed bugs during QA testing.\n- Collaborated with 3 engineers using ETL and PostgreSQL.\nPROJECTS\nOps KPI Dashboard: Built Power BI and Excel reporting tracking 12 weekly logistics metrics, saving 4 hours per week.\nETL Pipeline Script: Automated PostgreSQL data ingestion scripts cutting manual CSV cleanup by 60%.\nEDUCATION\nB.Tech in Computer Science, Example State University (Expected 2026)",
+      "job_description": "Operations Data Specialist at Meridian Insights\nHiring a Operations Data Specialist to turn product telemetry into clear decisions.\nRequirements:\n- Advanced SQL (PostgreSQL) and Python (pandas) for data cleaning and ETL workflows.\n- Dashboarding in Power BI or Tableau alongside Excel reporting.\n- Applied Statistics for funnel analysis and Git version control.\n"
+    },
+    {
+      "pair_id": "pair_26",
+      "synthetic": true,
+      "anonymized": true,
+      "role_family": "devops_cloud",
+      "job_title": "Junior DevOps Engineer",
+      "target_keywords": [
+        "Docker",
+        "Kubernetes",
+        "AWS",
+        "Terraform",
+        "GitHub Actions",
+        "Linux",
+        "Python",
+        "CI/CD",
+        "Bash",
+        "Git"
+      ],
+      "kept_skills_in_original": [
+        "Linux",
+        "Python",
+        "CI/CD",
+        "Docker",
+        "Bash"
+      ],
+      "skills_present_in_original": [
+        "Docker",
+        "AWS",
+        "Terraform",
+        "GitHub Actions",
+        "Linux",
+        "Python",
+        "CI/CD",
+        "Bash"
+      ],
+      "intentionally_omitted_skills": [
+        "Kubernetes",
+        "Git"
+      ],
+      "resume_text": "Dakota Mendez\nEmail: dakota.mendez@example.com | GitHub: github.com/dakota-mendez\nSUMMARY\nB.Tech Computer Science student with internship experience seeking Junior DevOps Engineer roles.\nSKILLS\nLinux, Python, CI/CD, Docker, Bash\nEXPERIENCE\nSoftware Engineering Trainee, BluePeak Systems (Jan 2026 - May 2026)\n- Developed internal application modules and fixed bugs during QA testing.\n- Collaborated with 3 engineers using Linux and Python.\nPROJECTS\nCI Build Runner: Configured GitHub Actions CI/CD workflows running lint and unit tests across 6 repositories.\nCloud Provisioning Lab: Wrote Terraform and Bash scripts to deploy test EC2 and S3 environments on AWS.\nEDUCATION\nB.Tech in Computer Science, Example State University (Expected 2026)",
+      "job_description": "Junior DevOps Engineer at Stratosphere Cloud\nWe need a Junior DevOps Engineer to automate deployments and keep services reliable.\nRequirements:\n- Hands-on Linux, Bash, Python scripting, and Git.\n- Containerization with Docker and orchestration basics in Kubernetes.\n- CI/CD pipelines with GitHub Actions, Infrastructure-as-Code with Terraform, and AWS cloud services.\n"
+    },
+    {
+      "pair_id": "pair_27",
+      "synthetic": true,
+      "anonymized": true,
+      "role_family": "devops_cloud",
+      "job_title": "Associate Cloud & SRE Engineer",
+      "target_keywords": [
+        "Docker",
+        "Kubernetes",
+        "AWS",
+        "Terraform",
+        "GitHub Actions",
+        "Linux",
+        "Python",
+        "CI/CD",
+        "Bash",
+        "Git"
+      ],
+      "kept_skills_in_original": [
+        "Git",
+        "Python",
+        "Docker",
+        "Kubernetes",
+        "AWS",
+        "Terraform"
+      ],
+      "skills_present_in_original": [
+        "Docker",
+        "Kubernetes",
+        "AWS",
+        "Terraform",
+        "GitHub Actions",
+        "Python",
+        "CI/CD",
+        "Bash",
+        "Git"
+      ],
+      "intentionally_omitted_skills": [
+        "Linux"
+      ],
+      "resume_text": "Elliot Desai\nEmail: elliot.desai@example.com | GitHub: github.com/elliot-desai\nSUMMARY\nB.Tech Computer Science student with internship experience seeking Associate Cloud & SRE Engineer roles.\nSKILLS\nGit, Python, Docker, Kubernetes, AWS, Terraform\nEXPERIENCE\nSoftware Engineering Trainee, Crestline Tech (Jan 2026 - May 2026)\n- Worked on internal application modules and fixed bugs during QA testing.\n- Collaborated with 3 engineers using Git and Python.\nACADEMIC WORK\nCI Build Runner: Configured GitHub Actions CI/CD workflows running lint and unit tests across 6 repositories.\nCloud Provisioning Lab: Wrote Terraform and Bash scripts to deploy test EC2 and S3 environments on AWS.\nEDUCATION\nB.Tech in Computer Science, Example State University (Expected 2027)",
+      "job_description": "Associate Cloud & SRE Engineer at Stratosphere Cloud\nWe need a Associate Cloud & SRE Engineer to automate deployments and keep services reliable.\nRequirements:\n- Hands-on Linux, Bash, Python scripting, and Git.\n- Containerization with Docker and orchestration basics in Kubernetes.\n- CI/CD pipelines with GitHub Actions, Infrastructure-as-Code with Terraform, and AWS cloud services.\n"
+    },
+    {
+      "pair_id": "pair_28",
+      "synthetic": true,
+      "anonymized": true,
+      "role_family": "devops_cloud",
+      "job_title": "Build & Release Automation Engineer",
+      "target_keywords": [
+        "Docker",
+        "Kubernetes",
+        "AWS",
+        "Terraform",
+        "GitHub Actions",
+        "Linux",
+        "Python",
+        "CI/CD",
+        "Bash",
+        "Git"
+      ],
+      "kept_skills_in_original": [
+        "Docker",
+        "AWS",
+        "Linux",
+        "GitHub Actions",
+        "Kubernetes",
+        "Bash",
+        "Python"
+      ],
+      "skills_present_in_original": [
+        "Docker",
+        "Kubernetes",
+        "AWS",
+        "Terraform",
+        "GitHub Actions",
+        "Linux",
+        "Python",
+        "CI/CD",
+        "Bash"
+      ],
+      "intentionally_omitted_skills": [
+        "Git"
+      ],
+      "resume_text": "Harper Cole\nEmail: harper.cole@example.com | GitHub: github.com/harper-cole\nSUMMARY\nB.Tech Computer Science student with internship experience seeking Build & Release Automation Engineer roles.\nSKILLS\nDocker, AWS, Linux, GitHub Actions, Kubernetes, Bash, Python\nEXPERIENCE\nSoftware Engineering Trainee, Oakridge Solutions (Jan 2026 - May 2026)\n- Developed internal application modules and fixed bugs during QA testing.\n- Collaborated with 3 engineers using Docker and AWS.\nPROJECTS\nCI Build Runner: Configured GitHub Actions CI/CD workflows running lint and unit tests across 6 repositories.\nCloud Provisioning Lab: Wrote Terraform and Bash scripts to deploy test EC2 and S3 environments on AWS.\nEDUCATION\nB.Tech in Computer Science, Example State University (Expected 2026)",
+      "job_description": "Build & Release Automation Engineer at Stratosphere Cloud\nWe need a Build & Release Automation Engineer to automate deployments and keep services reliable.\nRequirements:\n- Hands-on Linux, Bash, Python scripting, and Git.\n- Containerization with Docker and orchestration basics in Kubernetes.\n- CI/CD pipelines with GitHub Actions, Infrastructure-as-Code with Terraform, and AWS cloud services.\n"
+    },
+    {
+      "pair_id": "pair_29",
+      "synthetic": true,
+      "anonymized": true,
+      "role_family": "devops_cloud",
+      "job_title": "Platform Infrastructure Trainee",
+      "target_keywords": [
+        "Docker",
+        "Kubernetes",
+        "AWS",
+        "Terraform",
+        "GitHub Actions",
+        "Linux",
+        "Python",
+        "CI/CD",
+        "Bash",
+        "Git"
+      ],
+      "kept_skills_in_original": [
+        "Git",
+        "Kubernetes",
+        "Python",
+        "Terraform",
+        "CI/CD"
+      ],
+      "skills_present_in_original": [
+        "Docker",
+        "Kubernetes",
+        "Terraform",
+        "GitHub Actions",
+        "Linux",
+        "Python",
+        "CI/CD",
+        "Git"
+      ],
+      "intentionally_omitted_skills": [
+        "AWS",
+        "Bash"
+      ],
+      "resume_text": "Kai Verma\nEmail: kai.verma@example.com | GitHub: github.com/kai-verma\nSUMMARY\nB.Tech Computer Science student with internship experience seeking Platform Infrastructure Trainee roles.\nSKILLS\nGit, Kubernetes, Python, Terraform, CI/CD\nEXPERIENCE\nSoftware Engineering Trainee, BrightPath Apps (Jan 2026 - May 2026)\n- Worked on internal application modules and fixed bugs during QA testing.\n- Collaborated with 3 engineers using Git and Kubernetes.\nACADEMIC WORK\nContainerized App Stack: Created multi-stage Docker images reducing image size by 42% on Linux hosts.\nCI Build Runner: Configured GitHub Actions CI/CD workflows running lint and unit tests across 6 repositories.\nEDUCATION\nB.Tech in Computer Science, Example State University (Expected 2027)",
+      "job_description": "Platform Infrastructure Trainee at Stratosphere Cloud\nWe need a Platform Infrastructure Trainee to automate deployments and keep services reliable.\nRequirements:\n- Hands-on Linux, Bash, Python scripting, and Git.\n- Containerization with Docker and orchestration basics in Kubernetes.\n- CI/CD pipelines with GitHub Actions, Infrastructure-as-Code with Terraform, and AWS cloud services.\n"
+    },
+    {
+      "pair_id": "pair_30",
+      "synthetic": true,
+      "anonymized": true,
+      "role_family": "devops_cloud",
+      "job_title": "Cloud Operations Engineer",
+      "target_keywords": [
+        "Docker",
+        "Kubernetes",
+        "AWS",
+        "Terraform",
+        "GitHub Actions",
+        "Linux",
+        "Python",
+        "CI/CD",
+        "Bash",
+        "Git"
+      ],
+      "kept_skills_in_original": [
+        "Linux",
+        "Git",
+        "Terraform",
+        "Bash",
+        "Python",
+        "AWS"
+      ],
+      "skills_present_in_original": [
+        "Docker",
+        "AWS",
+        "Terraform",
+        "GitHub Actions",
+        "Linux",
+        "Python",
+        "CI/CD",
+        "Bash",
+        "Git"
+      ],
+      "intentionally_omitted_skills": [
+        "Kubernetes"
+      ],
+      "resume_text": "Nico Park\nEmail: nico.park@example.com | GitHub: github.com/nico-park\nSUMMARY\nB.Tech Computer Science student with internship experience seeking Cloud Operations Engineer roles.\nSKILLS\nLinux, Git, Terraform, Bash, Python, AWS\nEXPERIENCE\nSoftware Engineering Trainee, BluePeak Systems (Jan 2026 - May 2026)\n- Developed internal application modules and fixed bugs during QA testing.\n- Collaborated with 3 engineers using Linux and Git.\nPROJECTS\nContainerized App Stack: Created multi-stage Docker images reducing image size by 42% on Linux hosts.\nCI Build Runner: Configured GitHub Actions CI/CD workflows running lint and unit tests across 6 repositories.\nEDUCATION\nB.Tech in Computer Science, Example State University (Expected 2026)",
+      "job_description": "Cloud Operations Engineer at Stratosphere Cloud\nWe need a Cloud Operations Engineer to automate deployments and keep services reliable.\nRequirements:\n- Hands-on Linux, Bash, Python scripting, and Git.\n- Containerization with Docker and orchestration basics in Kubernetes.\n- CI/CD pipelines with GitHub Actions, Infrastructure-as-Code with Terraform, and AWS cloud services.\n"
+    }
+  ]
+}

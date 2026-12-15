@@ -1,0 +1,272 @@
+{
+  "metadata": {
+    "timestamp_utc": "2026-12-15T06:30:22.148290+00:00",
+    "git_commit": "e9003f0dff6b3f96e9ffaf07053855dbd0bb727a",
+    "mode": "live",
+    "model": "openai/gpt-oss-120b",
+    "temperatures": {
+      "analyze_gaps": 0.2,
+      "generate_outputs": 0.3,
+      "interviewer": 0.3
+    },
+    "seed": 42,
+    "os": "Windows-11-10.0.26300-SP0",
+    "processor": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+    "cpu_count": 12,
+    "python_version": "3.13.5",
+    "library_versions": {
+      "langgraph": "1.2.9",
+      "langgraph-checkpoint-sqlite": "3.1.1",
+      "pydantic": "2.13.4",
+      "groq": "1.6.0",
+      "fastapi": "0.141.1",
+      "streamlit": "1.62.0",
+      "pypdf": "6.14.2"
+    }
+  },
+  "sample_counts": {
+    "total_runs_attempted": 30,
+    "completed_runs": 2,
+    "failed_runs": 28,
+    "run_failure_rate": 0.9333,
+    "total_api_retries": 7,
+    "retry_rate_per_run": 0.2333,
+    "unique_pairs": 30,
+    "total_llm_calls_attempted": 95,
+    "total_pacing_sleep_s": 1455.85
+  },
+  "node_schema_validity": {
+    "parse_resume": {
+      "attempted": 30,
+      "valid": 30,
+      "schema_valid_rate": 1.0
+    },
+    "analyze_gaps": {
+      "attempted": 30,
+      "valid": 30,
+      "schema_valid_rate": 1.0
+    },
+    "generate_outputs": {
+      "attempted": 30,
+      "valid": 28,
+      "schema_valid_rate": 0.9333
+    },
+    "interviewer": {
+      "attempted": 28,
+      "valid": 2,
+      "schema_valid_rate": 0.0714
+    }
+  },
+  "ats_metrics": {
+    "baseline_ats_score": {
+      "mean": 58.0,
+      "min": 52,
+      "max": 64
+    },
+    "tailored_ats_score": {
+      "mean": 74.0,
+      "min": 73,
+      "max": 75
+    },
+    "ats_score_delta": {
+      "mean": 16.0,
+      "min": 11,
+      "max": 21
+    },
+    "baseline_jd_keyword_coverage": {
+      "mean": 0.65,
+      "min": 0.6,
+      "max": 0.7
+    },
+    "tailored_jd_keyword_coverage": {
+      "mean": 0.85,
+      "min": 0.8,
+      "max": 0.9
+    },
+    "jd_keyword_coverage_delta": {
+      "mean": 0.2,
+      "min": 0.2,
+      "max": 0.2
+    },
+    "valid_markdown_structure_rate": 1.0
+  },
+  "automated_lexical_fabrication_check": {
+    "runs_adding_omitted_jd_skills": 2,
+    "rate": 1.0,
+    "note": "Automated regex check only for intentionally withheld JD skills; manual review required for numeric/fact fabrications."
+  },
+  "latency_s_excluding_pacing": {
+    "p50": 9.3708,
+    "p95": 9.4578,
+    "mean": 9.3708,
+    "min": 9.2741,
+    "max": 9.4675
+  },
+  "tokens_and_cost": {
+    "prompt_tokens_per_run": {
+      "mean": 3010.0,
+      "min": 3006,
+      "max": 3014
+    },
+    "completion_tokens_per_run": {
+      "mean": 3645.0,
+      "min": 3501,
+      "max": 3789
+    },
+    "total_tokens_per_run": {
+      "mean": 6655.0,
+      "min": 6515,
+      "max": 6795
+    },
+    "total_tokens_all_runs": 13310,
+    "estimated_on_demand_cost_per_run_usd": 0.003581,
+    "cost_note": "Estimated at Groq published on-demand rates ($0.33/1M in, $0.71/1M out); actual billed cost on Developer Free Tier is $0.00."
+  },
+  "repeat_variance": {
+    "pairs_with_multiple_repeats": 0,
+    "mean_ats_score_span_across_repeats": null,
+    "per_pair": []
+  },
+  "failures": [
+    {
+      "pair_id": "pair_01",
+      "repeat": 1,
+      "reason": "interviewer: ValidationError: 5 validation errors for InterviewerAssessment\nanticipated_interview_questions.0.recommended_focus\n  Field required [type=missing, input_value={'question': 'Explain how...ation, and testability'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/missing\nanticipated_interview_questions.1.recommended_focus\n  Field required [type=missing, input_value={'question': 'How would y... EXPLAIN ANALYZE usage'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/missing\nanticipated_interview_questions.2.recommended_focus\n  Field required [type=missing, input_value={'question': 'Describe th...n, handling stale data'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/missing\nanticipated_interview_questions.3.recommended_focus\n  Field required [type=missing, input_value={'question': 'Walk me thr...conditional deployment'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/missing\nanticipated_interview_questions.4.recommended_focus\n  Field required [type=missing, input_value={'question': \"Tell me abo... root\u2011cause analysis'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/missing"
+    },
+    {
+      "pair_id": "pair_02",
+      "repeat": 1,
+      "reason": "interviewer: ValidationError: 5 validation errors for InterviewerAssessment\nanticipated_interview_questions.0.recommended_focus\n  Field required [type=missing, input_value={'question': 'Can you wal...g or retry mechanisms.'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/missing\nanticipated_interview_questions.1.recommended_focus\n  Field required [type=missing, input_value={'question': 'Describe a ...up or underlying code.'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/missing\nanticipated_interview_questions.2.recommended_focus\n  Field required [type=missing, input_value={'question': 'How would y... and monitoring tools.'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/missing\nanticipated_interview_questions.3.recommended_focus\n  Field required [type=missing, input_value={'question': 'We use Redi...and secret management.'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/missing\nanticipated_interview_questions.4.recommended_focus\n  Field required [type=missing, input_value={'question': 'Tell me abo... quality and teamwork.'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/missing"
+    },
+    {
+      "pair_id": "pair_03",
+      "repeat": 1,
+      "reason": "interviewer: ValidationError: 5 validation errors for InterviewerAssessment\nanticipated_interview_questions.0.recommended_focus\n  Field required [type=missing, input_value={'question': 'Describe ho...r before/after metrics'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/missing\nanticipated_interview_questions.1.recommended_focus\n  Field required [type=missing, input_value={'question': 'Walk us thr...ndling, CI integration'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/missing\nanticipated_interview_questions.2.recommended_focus\n  Field required [type=missing, input_value={'question': 'Explain you...Actions workflow steps'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/missing\nanticipated_interview_questions.3.recommended_focus\n  Field required [type=missing, input_value={'question': 'The role re...istency considerations'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/missing\nanticipated_interview_questions.4.recommended_focus\n  Field required [type=missing, input_value={'question': 'Tell me abo..., improvement outcomes'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/missing"
+    },
+    {
+      "pair_id": "pair_04",
+      "repeat": 1,
+      "reason": "interviewer: ValidationError: 5 validation errors for InterviewerAssessment\nanticipated_interview_questions.0.recommended_focus\n  Field required [type=missing, input_value={'question': 'Describe ho...th checks, and logging'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/missing\nanticipated_interview_questions.1.recommended_focus\n  Field required [type=missing, input_value={'question': 'What steps ..., and monitoring tools'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/missing\nanticipated_interview_questions.2.recommended_focus\n  Field required [type=missing, input_value={'question': 'Explain a c...ta, and fallback to DB'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/missing\nanticipated_interview_questions.3.recommended_focus\n  Field required [type=missing, input_value={'question': 'Walk me thr...ional deployment steps'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/missing\nanticipated_interview_questions.4.recommended_focus\n  Field required [type=missing, input_value={'question': 'Tell me abo... measuring improvement'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/missing"
+    },
+    {
+      "pair_id": "pair_05",
+      "repeat": 1,
+      "reason": "interviewer: ValidationError: 5 validation errors for InterviewerAssessment\nanticipated_interview_questions.0.recommended_focus\n  Field required [type=missing, input_value={'question': 'Describe ho...er scaling, monitoring'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/missing\nanticipated_interview_questions.1.recommended_focus\n  Field required [type=missing, input_value={'question': 'Walk me thr..., before/after timings'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/missing\nanticipated_interview_questions.2.recommended_focus\n  Field required [type=missing, input_value={'question': 'Explain how...orage, secret handling'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/missing\nanticipated_interview_questions.3.recommended_focus\n  Field required [type=missing, input_value={'question': 'What challe...e handling, networking'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/missing\nanticipated_interview_questions.4.recommended_focus\n  Field required [type=missing, input_value={'question': 'Tell me abo...measurable improvement'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/missing"
+    },
+    {
+      "pair_id": "pair_06",
+      "repeat": 1,
+      "reason": "interviewer: ValidationError: 5 validation errors for InterviewerAssessment\nanticipated_interview_questions.0.recommended_focus\n  Field required [type=missing, input_value={'question': 'Walk me thr...for onboarding and CI.'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/missing\nanticipated_interview_questions.1.recommended_focus\n  Field required [type=missing, input_value={'question': 'Describe a ...ing a regression test.'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/missing\nanticipated_interview_questions.2.recommended_focus\n  Field required [type=missing, input_value={'question': 'How would y... and basic monitoring.'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/missing\nanticipated_interview_questions.3.recommended_focus\n  Field required [type=missing, input_value={'question': 'What techni...uring with Lighthouse.'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/missing\nanticipated_interview_questions.4.recommended_focus\n  Field required [type=missing, input_value={'question': 'Tell me abo...n on future practices.'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/missing"
+    },
+    {
+      "pair_id": "pair_07",
+      "repeat": 1,
+      "reason": "interviewer: ValidationError: 5 validation errors for InterviewerAssessment\nanticipated_interview_questions.0.recommended_focus\n  Field required [type=missing, input_value={'question': 'Explain how...l static regeneration.'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/missing\nanticipated_interview_questions.1.recommended_focus\n  Field required [type=missing, input_value={'question': 'Describe a ...pact, lessons learned.'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/missing\nanticipated_interview_questions.2.recommended_focus\n  Field required [type=missing, input_value={'question': 'How do you ...sting with Lighthouse.'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/missing\nanticipated_interview_questions.3.recommended_focus\n  Field required [type=missing, input_value={'question': 'Walk me thr...l deployment triggers.'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/missing\nanticipated_interview_questions.4.recommended_focus\n  Field required [type=missing, input_value={'question': 'Tell me abo...view process, outcome.'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/missing"
+    },
+    {
+      "pair_id": "pair_08",
+      "repeat": 1,
+      "reason": "interviewer: ValidationError: 5 validation errors for InterviewerAssessment\nanticipated_interview_questions.0.recommended_focus\n  Field required [type=missing, input_value={'question': 'Describe ho...pes, testing strategy.'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/missing\nanticipated_interview_questions.1.recommended_focus\n  Field required [type=missing, input_value={'question': 'Walk me thr...ormance optimizations.'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/missing\nanticipated_interview_questions.2.recommended_focus\n  Field required [type=missing, input_value={'question': 'How have yo...component abstraction.'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/missing\nanticipated_interview_questions.3.recommended_focus\n  Field required [type=missing, input_value={'question': 'Explain a s...kdown, and QA metrics.'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/missing\nanticipated_interview_questions.4.recommended_focus\n  Field required [type=missing, input_value={'question': 'What is you...environment variables.'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/missing"
+    },
+    {
+      "pair_id": "pair_09",
+      "repeat": 1,
+      "reason": "interviewer: ValidationError: 5 validation errors for InterviewerAssessment\nanticipated_interview_questions.0.recommended_focus\n  Field required [type=missing, input_value={'question': 'Can you wal...d and 30% latency drop'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/missing\nanticipated_interview_questions.1.recommended_focus\n  Field required [type=missing, input_value={'question': 'Describe ho...or deployment failures'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/missing\nanticipated_interview_questions.2.recommended_focus\n  Field required [type=missing, input_value={'question': 'In your Cam... maintain 99.9% uptime'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/missing\nanticipated_interview_questions.3.recommended_focus\n  Field required [type=missing, input_value={'question': 'Tailwind CS...ess to upskill quickly'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/missing\nanticipated_interview_questions.4.recommended_focus\n  Field required [type=missing, input_value={'question': 'Tell me abo...ty or code reliability'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/missing"
+    },
+    {
+      "pair_id": "pair_10",
+      "repeat": 1,
+      "reason": "interviewer: ValidationError: 5 validation errors for InterviewerAssessment\nanticipated_interview_questions.0.recommended_focus\n  Field required [type=missing, input_value={'question': 'Can you wal...agination, and logging'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/missing\nanticipated_interview_questions.1.recommended_focus\n  Field required [type=missing, input_value={'question': 'Your resume...r Next.js page routing'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/missing\nanticipated_interview_questions.2.recommended_focus\n  Field required [type=missing, input_value={'question': 'Describe ho...ment variable handling'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/missing\nanticipated_interview_questions.3.recommended_focus\n  Field required [type=missing, input_value={'question': 'Tell me abo...measurable improvement'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/missing\nanticipated_interview_questions.4.recommended_focus\n  Field required [type=missing, input_value={'question': 'Explain a s...ctoring, documentation'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/missing"
+    },
+    {
+      "pair_id": "pair_11",
+      "repeat": 1,
+      "reason": "interviewer: ValidationError: 5 validation errors for InterviewerAssessment\nanticipated_interview_questions.0.recommended_focus\n  Field required [type=missing, input_value={'question': 'Describe ho...tion, testing strategy'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/missing\nanticipated_interview_questions.1.recommended_focus\n  Field required [type=missing, input_value={'question': 'Walk me thr..., logging, retry logic'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/missing\nanticipated_interview_questions.2.recommended_focus\n  Field required [type=missing, input_value={'question': 'Explain how...lls, relevance scoring'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/missing\nanticipated_interview_questions.3.recommended_focus\n  Field required [type=missing, input_value={'question': 'Tell me abo...lanning, post\u2011mortem'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/missing\nanticipated_interview_questions.4.recommended_focus\n  Field required [type=missing, input_value={'question': 'Your model...s, validation strategy'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/missing"
+    },
+    {
+      "pair_id": "pair_12",
+      "repeat": 1,
+      "reason": "interviewer: ValidationError: 5 validation errors for InterviewerAssessment\nanticipated_interview_questions.0.recommended_focus\n  Field required [type=missing, input_value={'question': 'Describe th... and schema validation'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/missing\nanticipated_interview_questions.1.recommended_focus\n  Field required [type=missing, input_value={'question': 'How did you...n, and troubleshooting'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/missing\nanticipated_interview_questions.2.recommended_focus\n  Field required [type=missing, input_value={'question': 'Your medica...c endpoints, profiling'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/missing\nanticipated_interview_questions.3.recommended_focus\n  Field required [type=missing, input_value={'question': 'Can you com...loyment, and ecosystem'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/missing\nanticipated_interview_questions.4.recommended_focus\n  Field required [type=missing, input_value={'question': 'Tell us abo...impact on code quality'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/missing"
+    },
+    {
+      "pair_id": "pair_13",
+      "repeat": 1,
+      "reason": "interviewer: ValidationError: 5 validation errors for InterviewerAssessment\nanticipated_interview_questions.0.recommended_focus\n  Field required [type=missing, input_value={'question': 'Can you wal... sub\u2011second response'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/missing\nanticipated_interview_questions.1.recommended_focus\n  Field required [type=missing, input_value={'question': 'Describe th...s steps for build/push'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/missing\nanticipated_interview_questions.2.recommended_focus\n  Field required [type=missing, input_value={'question': 'You mention...ion with feedback loop'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/missing\nanticipated_interview_questions.3.recommended_focus\n  Field required [type=missing, input_value={'question': 'Tell me abo...s accelerated delivery'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/missing\nanticipated_interview_questions.4.recommended_focus\n  Field required [type=missing, input_value={'question': 'How do you ...g of validation errors'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/missing"
+    },
+    {
+      "pair_id": "pair_14",
+      "repeat": 1,
+      "reason": "interviewer: ValidationError: 5 validation errors for InterviewerAssessment\nanticipated_interview_questions.0.recommended_focus\n  Field required [type=missing, input_value={'question': 'Describe th...rest\u2011neighbor search'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/missing\nanticipated_interview_questions.1.recommended_focus\n  Field required [type=missing, input_value={'question': 'Walk me thr... and potential caching'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/missing\nanticipated_interview_questions.2.recommended_focus\n  Field required [type=missing, input_value={'question': 'If you were...compose or Kubernetes'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/missing\nanticipated_interview_questions.3.recommended_focus\n  Field required [type=missing, input_value={'question': 'Tell me abo...act on release cadence'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/missing\nanticipated_interview_questions.4.recommended_focus\n  Field required [type=missing, input_value={'question': 'How do you ... of data preprocessing'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/missing"
+    },
+    {
+      "pair_id": "pair_15",
+      "repeat": 1,
+      "reason": "interviewer: ValidationError: 5 validation errors for InterviewerAssessment\nanticipated_interview_questions.0.recommended_focus\n  Field required [type=missing, input_value={'question': 'Describe th...ing or batch retrieval'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/missing\nanticipated_interview_questions.1.recommended_focus\n  Field required [type=missing, input_value={'question': 'Walk me thr... validation monitoring'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/missing\nanticipated_interview_questions.2.recommended_focus\n  Field required [type=missing, input_value={'question': 'How did you...ts, pushes to registry'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/missing\nanticipated_interview_questions.3.recommended_focus\n  Field required [type=missing, input_value={'question': 'Give an exa...impact on data quality'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/missing\nanticipated_interview_questions.4.recommended_focus\n  Field required [type=missing, input_value={'question': 'Your resume...th Dockerized services'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/missing"
+    },
+    {
+      "pair_id": "pair_16",
+      "repeat": 1,
+      "reason": "interviewer: ValidationError: 5 validation errors for InterviewerAssessment\nanticipated_interview_questions.0.recommended_focus\n  Field required [type=missing, input_value={'question': 'Can you wal...ble performance gains.'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/missing\nanticipated_interview_questions.1.recommended_focus\n  Field required [type=missing, input_value={'question': 'Describe ho...s, and error handling.'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/missing\nanticipated_interview_questions.2.recommended_focus\n  Field required [type=missing, input_value={'question': 'Explain a s... coverage thresholds).'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/missing\nanticipated_interview_questions.3.recommended_focus\n  Field required [type=missing, input_value={'question': 'Microservic...DevOps considerations.'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/missing\nanticipated_interview_questions.4.recommended_focus\n  Field required [type=missing, input_value={'question': 'Tell me abo...mproving code quality.'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/missing"
+    },
+    {
+      "pair_id": "pair_17",
+      "repeat": 1,
+      "reason": "interviewer: ValidationError: 5 validation errors for InterviewerAssessment\nanticipated_interview_questions.0.recommended_focus\n  Field required [type=missing, input_value={'question': 'Can you wal..., and refresh strategy'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/missing\nanticipated_interview_questions.1.recommended_focus\n  Field required [type=missing, input_value={'question': 'Describe ho...s and indexing choices'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/missing\nanticipated_interview_questions.2.recommended_focus\n  Field required [type=missing, input_value={'question': 'How do you ... isolation and mocking'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/missing\nanticipated_interview_questions.3.recommended_focus\n  Field required [type=missing, input_value={'question': 'Tell me abo...ion, and post\u2011mortem'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/missing\nanticipated_interview_questions.4.recommended_focus\n  Field required [type=missing, input_value={'question': 'In a small ... mentorship activities'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/missing"
+    },
+    {
+      "pair_id": "pair_18",
+      "repeat": 1,
+      "reason": "interviewer: ValidationError: 5 validation errors for InterviewerAssessment\nanticipated_interview_questions.0.recommended_focus\n  Field required [type=missing, input_value={'question': 'Can you wal... and testing strategy.'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/missing\nanticipated_interview_questions.1.recommended_focus\n  Field required [type=missing, input_value={'question': 'Describe ho...ypes, custom queries).'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/missing\nanticipated_interview_questions.2.recommended_focus\n  Field required [type=missing, input_value={'question': 'What does y...sts or build failures.'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/missing\nanticipated_interview_questions.3.recommended_focus\n  Field required [type=missing, input_value={'question': 'Tell me abo...lity or team dynamics.'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/missing\nanticipated_interview_questions.4.recommended_focus\n  Field required [type=missing, input_value={'question': 'Given your ...rogramming strategies.'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/missing"
+    },
+    {
+      "pair_id": "pair_20",
+      "repeat": 1,
+      "reason": "interviewer: ValidationError: 5 validation errors for InterviewerAssessment\nanticipated_interview_questions.0.recommended_focus\n  Field required [type=missing, input_value={'question': 'Can you wal...vice is tested locally'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/missing\nanticipated_interview_questions.1.recommended_focus\n  Field required [type=missing, input_value={'question': 'How do you ...earer responsibilities'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/missing\nanticipated_interview_questions.2.recommended_focus\n  Field required [type=missing, input_value={'question': 'Describe a ... to prevent recurrence'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/missing\nanticipated_interview_questions.3.recommended_focus\n  Field required [type=missing, input_value={'question': 'Explain how...rall API response time'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/missing\nanticipated_interview_questions.4.recommended_focus\n  Field required [type=missing, input_value={'question': 'As a recent...ove existing pipelines'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/missing"
+    },
+    {
+      "pair_id": "pair_22",
+      "repeat": 1,
+      "reason": "interviewer: ValidationError: 5 validation errors for InterviewerAssessment\nanticipated_interview_questions.0.recommended_focus\n  Field required [type=missing, input_value={'question': 'Can you wal... idempotency measures.'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/missing\nanticipated_interview_questions.1.recommended_focus\n  Field required [type=missing, input_value={'question': 'Explain how...rialized view tactics.'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/missing\nanticipated_interview_questions.2.recommended_focus\n  Field required [type=missing, input_value={'question': 'The role re...ls from data analysis.'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/missing\nanticipated_interview_questions.3.recommended_focus\n  Field required [type=missing, input_value={'question': 'Describe a ...stakeholder alignment.'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/missing\nanticipated_interview_questions.4.recommended_focus\n  Field required [type=missing, input_value={'question': 'Statistical...cated to stakeholders.'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/missing"
+    },
+    {
+      "pair_id": "pair_23",
+      "repeat": 1,
+      "reason": "interviewer: ValidationError: 5 validation errors for InterviewerAssessment\nanticipated_interview_questions.0.recommended_focus\n  Field required [type=missing, input_value={'question': 'Describe yo...operations or chunking'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/missing\nanticipated_interview_questions.1.recommended_focus\n  Field required [type=missing, input_value={'question': 'Walk me thr...tion time improvements'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/missing\nanticipated_interview_questions.2.recommended_focus\n  Field required [type=missing, input_value={'question': 'Explain the...ct size interpretation'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/missing\nanticipated_interview_questions.3.recommended_focus\n  Field required [type=missing, input_value={'question': 'Give an exa...s, and lessons learned'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/missing\nanticipated_interview_questions.4.recommended_focus\n  Field required [type=missing, input_value={'question': 'How do you ...erative feedback loops'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/missing"
+    },
+    {
+      "pair_id": "pair_24",
+      "repeat": 1,
+      "reason": "interviewer: ValidationError: 5 validation errors for InterviewerAssessment\nanticipated_interview_questions.0.recommended_focus\n  Field required [type=missing, input_value={'question': 'Describe th...ctorized ops vs loops.'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/missing\nanticipated_interview_questions.1.recommended_focus\n  Field required [type=missing, input_value={'question': 'Write a SQL...andling of date logic.'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/missing\nanticipated_interview_questions.2.recommended_focus\n  Field required [type=missing, input_value={'question': 'In your Ret..., interpret p\u2011value.'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/missing\nanticipated_interview_questions.3.recommended_focus\n  Field required [type=missing, input_value={'question': 'Explain how... performance analyzer.'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/missing\nanticipated_interview_questions.4.recommended_focus\n  Field required [type=missing, input_value={'question': 'Tell me abo...of fix, post\u2011mortem.'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/missing"
+    },
+    {
+      "pair_id": "pair_25",
+      "repeat": 1,
+      "reason": "interviewer: ValidationError: 5 validation errors for InterviewerAssessment\nanticipated_interview_questions.0.recommended_focus\n  Field required [type=missing, input_value={'question': 'Describe th...gging, and monitoring.'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/missing\nanticipated_interview_questions.1.recommended_focus\n  Field required [type=missing, input_value={'question': 'Walk me thr...titative impact story.'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/missing\nanticipated_interview_questions.2.recommended_focus\n  Field required [type=missing, input_value={'question': 'Give an exa...unication of findings.'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/missing\nanticipated_interview_questions.3.recommended_focus\n  Field required [type=missing, input_value={'question': 'How do you ...t on release timeline.'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/missing\nanticipated_interview_questions.4.recommended_focus\n  Field required [type=missing, input_value={'question': 'Beyond the ...d plans to apply them.'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/missing"
+    },
+    {
+      "pair_id": "pair_26",
+      "repeat": 1,
+      "reason": "interviewer: ValidationError: 5 validation errors for InterviewerAssessment\nanticipated_interview_questions.0.recommended_focus\n  Field required [type=missing, input_value={'question': 'Describe ho...res and state locking.'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/missing\nanticipated_interview_questions.1.recommended_focus\n  Field required [type=missing, input_value={'question': 'Explain the...plan, version pinning.'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/missing\nanticipated_interview_questions.2.recommended_focus\n  Field required [type=missing, input_value={'question': 'Walk me thr...ror handling, logging.'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/missing\nanticipated_interview_questions.3.recommended_focus\n  Field required [type=missing, input_value={'question': 'Tell me abo..., documenting the fix.'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/missing\nanticipated_interview_questions.4.recommended_focus\n  Field required [type=missing, input_value={'question': 'What is you...for managed offerings.'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/missing"
+    },
+    {
+      "pair_id": "pair_27",
+      "repeat": 1,
+      "reason": "interviewer: ValidationError: 5 validation errors for InterviewerAssessment\nanticipated_interview_questions.0.recommended_focus\n  Field required [type=missing, input_value={'question': 'Describe th..., and status reporting'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/missing\nanticipated_interview_questions.1.recommended_focus\n  Field required [type=missing, input_value={'question': 'How do you ..., and state versioning'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/missing\nanticipated_interview_questions.2.recommended_focus\n  Field required [type=missing, input_value={'question': 'Explain a s... and fixing root cause'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/missing\nanticipated_interview_questions.3.recommended_focus\n  Field required [type=missing, input_value={'question': 'What are th...Helm chart or K8s YAML'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/missing\nanticipated_interview_questions.4.recommended_focus\n  Field required [type=missing, input_value={'question': 'Tell me abo...delivery verification'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/missing"
+    },
+    {
+      "pair_id": "pair_28",
+      "repeat": 1,
+      "reason": "interviewer: ValidationError: 5 validation errors for InterviewerAssessment\nanticipated_interview_questions.0.recommended_focus\n  Field required [type=missing, input_value={'question': 'Explain how...es, and failure gating'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/missing\nanticipated_interview_questions.1.recommended_focus\n  Field required [type=missing, input_value={'question': 'Describe yo...t detection/correction'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/missing\nanticipated_interview_questions.2.recommended_focus\n  Field required [type=missing, input_value={'question': 'When a Dock... and using debug flags'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/missing\nanticipated_interview_questions.3.recommended_focus\n  Field required [type=missing, input_value={'question': 'Tell me abo...ved or error reduction'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/missing\nanticipated_interview_questions.4.recommended_focus\n  Field required [type=missing, input_value={'question': 'How do you ...tizing critical checks'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.13/v/missing"
+    },
+    {
+      "pair_id": "pair_29",
+      "repeat": 1,
+      "reason": "generate_outputs: RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kygytp89e5rayh57q4kzepkc` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 196306, Requested 3978. Please try again in 2m2.688s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+    },
+    {
+      "pair_id": "pair_30",
+      "repeat": 1,
+      "reason": "generate_outputs: RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01kygytp89e5rayh57q4kzepkc` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 197569, Requested 3951. Please try again in 10m56.64s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+    }
+  ]
+}

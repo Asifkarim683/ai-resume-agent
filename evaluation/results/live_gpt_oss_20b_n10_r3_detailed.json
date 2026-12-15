@@ -1,0 +1,237 @@
+{
+  "model": "openai/gpt-oss-20b",
+  "source_jsonl": "evaluation\\results\\live_gpt_oss_20b_n10_r3_runs.jsonl",
+  "counts": {
+    "total_runs_attempted": 25,
+    "unique_pairs": 10,
+    "generate_outputs_valid_runs": 12,
+    "full_pipeline_valid_runs": 0,
+    "end_to_end_run_failure_rate": 1.0,
+    "total_api_retries": 44,
+    "total_llm_calls_including_retries": 103,
+    "api_retry_rate_per_call": 0.4272,
+    "api_retry_rate_per_run": 1.76
+  },
+  "node_schema_validity": {
+    "parse_resume": {
+      "attempted": 25,
+      "valid": 25,
+      "failed": 0,
+      "schema_valid_rate": 1.0,
+      "error_summary": {}
+    },
+    "analyze_gaps": {
+      "attempted": 25,
+      "valid": 18,
+      "failed": 7,
+      "schema_valid_rate": 0.72,
+      "error_summary": {
+        "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organizati": 3
+      }
+    },
+    "generate_outputs": {
+      "attempted": 22,
+      "valid": 12,
+      "failed": 10,
+      "schema_valid_rate": 0.5455,
+      "error_summary": {
+        "BadRequestError: Error code: 400 - {'error': {'message': \"Failed to generate JSON. Please adjust your prompt. See 'faile": 3,
+        "BadRequestError: Error code: 400 - {'error': {'message': \"Failed to validate JSON. Please adjust your prompt. See 'faile": 4,
+        "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organizati": 3
+      }
+    },
+    "interviewer": {
+      "attempted": 12,
+      "valid": 0,
+      "failed": 12,
+      "schema_valid_rate": 0.0,
+      "error_summary": {
+        "ValidationError: 5 validation errors for InterviewerAssessment": 1,
+        "ValidationError: 10 validation errors for InterviewerAssessment": 10,
+        "ValidationError: 12 validation errors for InterviewerAssessment": 1
+      }
+    }
+  },
+  "ats_and_rewriting_metrics_over_valid_tailored_runs": {
+    "sample_size_runs": 12,
+    "baseline_ats_score": {
+      "n": 12,
+      "mean": 59.3333,
+      "min": 52,
+      "max": 64,
+      "p50": 60.0,
+      "p95": 64.0
+    },
+    "tailored_ats_score": {
+      "n": 12,
+      "mean": 74.8333,
+      "min": 64,
+      "max": 86,
+      "p50": 75.0,
+      "p95": 83.25
+    },
+    "ats_score_delta": {
+      "n": 12,
+      "mean": 15.5,
+      "min": 3,
+      "max": 34,
+      "p50": 13.0,
+      "p95": 26.85
+    },
+    "baseline_jd_keyword_coverage": {
+      "n": 12,
+      "mean": 0.675,
+      "min": 0.4,
+      "max": 0.9,
+      "p50": 0.7,
+      "p95": 0.845
+    },
+    "tailored_jd_keyword_coverage": {
+      "n": 12,
+      "mean": 0.8417,
+      "min": 0.4,
+      "max": 1.0,
+      "p50": 0.9,
+      "p95": 1.0
+    },
+    "jd_keyword_coverage_delta": {
+      "n": 12,
+      "mean": 0.1667,
+      "min": 0.0,
+      "max": 0.6,
+      "p50": 0.2,
+      "p95": 0.435
+    },
+    "valid_markdown_structure_count": 11,
+    "valid_markdown_structure_rate": 0.9167,
+    "automated_omitted_jd_skill_added_runs": 8,
+    "automated_omitted_jd_skill_added_rate": 0.6667
+  },
+  "latency_s_excluding_pacing_3call_runs": {
+    "n": 12,
+    "mean": 12.7668,
+    "min": 6.0233,
+    "max": 22.9408,
+    "p50": 8.5532,
+    "p95": 22.9341
+  },
+  "per_node_latency_s": {
+    "parse_resume": {
+      "n": 25,
+      "mean": 0.0308,
+      "min": 0.0011,
+      "max": 0.6887,
+      "p50": 0.0026,
+      "p95": 0.0144
+    },
+    "analyze_gaps": {
+      "n": 22,
+      "mean": 6.5376,
+      "min": 1.2201,
+      "max": 18.9396,
+      "p50": 2.8011,
+      "p95": 18.8623
+    },
+    "generate_outputs": {
+      "n": 12,
+      "mean": 3.7406,
+      "min": 1.6596,
+      "max": 16.9998,
+      "p50": 2.5076,
+      "p95": 10.0809
+    },
+    "interviewer": {
+      "n": 12,
+      "mean": 1.8,
+      "min": 1.1357,
+      "max": 2.9501,
+      "p50": 1.7292,
+      "p95": 2.5854
+    }
+  },
+  "tokens_3call_runs": {
+    "prompt_tokens": {
+      "n": 12,
+      "mean": 2689.9167,
+      "min": 2248,
+      "max": 3198,
+      "p50": 2679.0,
+      "p95": 3177.1
+    },
+    "completion_tokens": {
+      "n": 12,
+      "mean": 4678.0,
+      "min": 3690,
+      "max": 5425,
+      "p50": 4820.5,
+      "p95": 5368.9
+    },
+    "total_tokens": {
+      "n": 12,
+      "mean": 7367.9167,
+      "min": 6514,
+      "max": 8157,
+      "p50": 7434.0,
+      "p95": 7945.25
+    },
+    "estimated_on_demand_cost_per_run_usd": 0.002141
+  },
+  "tokens_all_runs_including_early_failures": {
+    "total_prompt_tokens": 37028,
+    "total_completion_tokens": 74446,
+    "total_tokens": 111474
+  },
+  "repeat_variance": {
+    "pairs_with_multiple_valid_repeats": 3,
+    "mean_ats_score_range": 10.0,
+    "max_ats_score_range": 22,
+    "mean_keyword_coverage_range": 0.2667,
+    "per_pair": [
+      {
+        "pair_id": "pair_01",
+        "repeats_valid": 2,
+        "ats_score_mean": 75.0,
+        "ats_score_min": 64,
+        "ats_score_max": 86,
+        "ats_score_range": 22,
+        "cov_mean": 0.7,
+        "cov_min": 0.4,
+        "cov_max": 1.0,
+        "cov_range": 0.6,
+        "latency_mean_s": 6.598,
+        "latency_range_s": 0.714,
+        "tokens_mean": 7547.0
+      },
+      {
+        "pair_id": "pair_16",
+        "repeats_valid": 2,
+        "ats_score_mean": 76.0,
+        "ats_score_min": 75,
+        "ats_score_max": 77,
+        "ats_score_range": 2,
+        "cov_mean": 0.9,
+        "cov_min": 0.9,
+        "cov_max": 0.9,
+        "cov_range": 0.0,
+        "latency_mean_s": 21.082,
+        "latency_range_s": 3.694,
+        "tokens_mean": 7343.0
+      },
+      {
+        "pair_id": "pair_22",
+        "repeats_valid": 2,
+        "ats_score_mean": 76.0,
+        "ats_score_min": 73,
+        "ats_score_max": 79,
+        "ats_score_range": 6,
+        "cov_mean": 0.9,
+        "cov_min": 0.8,
+        "cov_max": 1.0,
+        "cov_range": 0.2,
+        "latency_mean_s": 22.01,
+        "latency_range_s": 1.862,
+        "tokens_mean": 7835.0
+      }
+    ]
+  }
+}

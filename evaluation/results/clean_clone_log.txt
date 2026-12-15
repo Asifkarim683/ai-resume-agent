@@ -1,0 +1,59 @@
+=== CLEAN CLONE TEST: 2026-12-15T11:24:15.9756343+05:30 ===
+Commit: e9003f0dff6b3f96e9ffaf07053855dbd0bb727a
+Files in clean clone:
+venv, .dockerignore, .env, .gitignore, agent_state.py, api.py, app.py, ats_checker.py, Dockerfile, generator.py, graph.py, interviewer.py, job_scraper.py, PRD_web_deployment.md, README.md, reasoning.py, requirements.txt, resume_parser.py, run_app.py, test_app.py, test_e2e_ats.py
+
+--- Step: test_app.py ---
+.\venv\Scripts\python.exe : ........
+At line:10 char:1
++ .\venv\Scripts\python.exe test_app.py 2>&1 | Tee-Object -FilePath $lo ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (........:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+----------------------------------------------------------------------
+Ran 8 tests in 0.127s
+
+OK
+' FastAPI /api/ats-check Endpoint Test Passed: Score=42
+' FastAPI Health Check Test Passed: {'status': 'healthy', 'service': 'ResuForge AI Studio', 'version': '1.0.0', 'groq_configured': True, 'database_connected': True}
+' FastAPI History Test Passed: 0 runs recorded.
+' ATS Scoring Engine Test Passed: Score=42, Grade=D (Low Match - Substantial Skill/Keyword Gaps)
+' LangGraph Node Architecture Test Passed: ['__start__', 'parse_resume', 'scrape_job', 'analyze_gaps', 'generate_outputs', 'human_approval', 'handle_error']
+' Interviewer Assessment Schema Validation Test Passed.
+' Pydantic Schema Validation Test Passed (with ATS keywords and Markdown resume).
+�&� my_resume.pdf not found; skipping file test.
+test_app exit code: 0
+
+--- Step: test_e2e_ats.py ---
+Starting E2E ATS & Interviewer Test...
+.\venv\Scripts\python.exe : Traceback (most recent call last):
+At line:14 char:1
++ .\venv\Scripts\python.exe test_e2e_ats.py 2>&1 | Tee-Object -FilePath ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Traceback (most recent call last)::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  File "C:\Users\asifk\AppData\Local\Temp\resuforge-clean-eval\ai-resume-agent\test_e2e_ats.py", line 16, in <module>
+    resume_text = extract_resume_text('my_resume.pdf')
+  File "C:\Users\asifk\AppData\Local\Temp\resuforge-clean-eval\ai-resume-agent\resume_parser.py", line 16, in 
+extract_resume_text
+    reader = PdfReader(source)
+  File 
+"C:\Users\asifk\AppData\Local\Temp\resuforge-clean-eval\ai-resume-agent\venv\Lib\site-packages\pypdf\_reader.py", line 
+168, in __init__
+    self._initialize_stream(stream)
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^
+  File 
+"C:\Users\asifk\AppData\Local\Temp\resuforge-clean-eval\ai-resume-agent\venv\Lib\site-packages\pypdf\_reader.py", line 
+189, in _initialize_stream
+    with open(stream, "rb") as fh:
+         ~~~~^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'my_resume.pdf'
+test_e2e_ats exit code: 1
+
+--- Step: run_app.py & HTTP endpoints ---
+GET /api/health -> 200 {"status":"healthy","service":"ResuForge AI Studio","version":"1.0.0","groq_configured":true,"database_connected":true}
+GET /docs -> 200
+GET /api/history -> 200 {"history":[]}
+GET http://localhost:8501 -> 200

@@ -1,0 +1,40 @@
+{
+  "mode": "mock",
+  "model": "MOCKED_OFFLINE",
+  "timestamp_utc": "2026-12-15T05:58:07.294236+00:00",
+  "thread_id": "eval-ckpt-77a17052",
+  "steps": {
+    "pause_at_interrupt": {
+      "passed": true,
+      "next_nodes": [
+        "human_approval"
+      ],
+      "iteration_count": 1,
+      "has_tailored_resume": true,
+      "has_ats_score": true,
+      "has_interviewer_assessment": true
+    },
+    "reload_from_sqlite_after_close": {
+      "passed": true
+    },
+    "reject_with_feedback_loop": {
+      "passed": true,
+      "iteration_count": 2,
+      "next_nodes": [
+        "human_approval"
+      ]
+    },
+    "approve_and_complete": {
+      "passed": true,
+      "approved": true,
+      "final_next": [],
+      "final_iteration_count": 2
+    }
+  },
+  "all_passed": true,
+  "mock_llm_calls": {
+    "gaps": 1,
+    "gen": 2,
+    "interviewer": 2
+  }
+}

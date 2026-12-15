@@ -1,0 +1,20 @@
+[
+  {
+    "url": "https://www.python.org/jobs/8240/",
+    "ok": true,
+    "chars": 3270,
+    "latency_s": 0.243
+  },
+  {
+    "url": "https://www.python.org/jobs/8239/",
+    "ok": true,
+    "chars": 1717,
+    "latency_s": 0.46
+  },
+  {
+    "url": "https://www.python.org/jobs/8126/",
+    "ok": false,
+    "error": "404 Client Error: Not Found for url: https://www.python.org/jobs/8126/",
+    "latency_s": 0.586
+  }
+]

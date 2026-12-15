@@ -22,12 +22,11 @@ from api import app
 
 class TestAIResumeAgent(unittest.TestCase):
     def test_resume_parser_with_sample(self):
-        if os.path.exists("my_resume.pdf"):
-            text = extract_resume_text("my_resume.pdf")
-            self.assertTrue(len(text) > 50, "Extracted resume text is too short")
-            print(f"✅ PDF Parser Test Passed: extracted {len(text)} characters.")
-        else:
-            print("⚠️ my_resume.pdf not found; skipping file test.")
+        sample_path = "my_resume.pdf" if os.path.exists("my_resume.pdf") else os.path.join("evaluation", "samples", "sample_resume.pdf")
+        self.assertTrue(os.path.exists(sample_path), f"No sample resume PDF found at {sample_path}")
+        text = extract_resume_text(sample_path)
+        self.assertTrue(len(text) > 50, "Extracted resume text is too short")
+        print(f"✅ PDF Parser Test Passed ({sample_path}): extracted {len(text)} characters.")
 
     def test_pydantic_schema(self):
         sample = TailoredOutput(
